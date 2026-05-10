@@ -180,8 +180,9 @@
     margin-top:35px;
     padding-top:20px;
     display:flex;
-    justify-content:space-between;
-    gap:20px;
+    align-items:center;
+    justify-content:center;
+    gap:22px;
     flex-wrap:wrap;
     font-size:14px;
 }
@@ -190,9 +191,18 @@
     margin:0;
 }
 
+.footer-bottom-links{
+    display:flex;
+    align-items:center;
+    gap:0;
+    flex-wrap:wrap;
+}
+
 .footer-bottom a{
     color:#222;
-    margin-left:18px;
+    margin:0;
+    padding:0 18px;
+    border-left:1px solid #E79B2D;
 }
 
 .footer-bottom a:hover{
@@ -212,8 +222,7 @@
     }
 
     .footer-bottom a{
-        display:block;
-        margin:8px 0 0;
+        margin-top:8px;
     }
 }
 

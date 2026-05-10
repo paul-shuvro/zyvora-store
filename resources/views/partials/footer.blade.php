@@ -45,11 +45,12 @@
     <a href="#">Lifestyle</a>
 </div>
 
+        </div>
 
         <div class="footer-bottom">
             <p>&copy; 2026 Zyvora. All Rights Reserved.</p>
 
-            <div>
+            <div class="footer-bottom-links">
                 <a href="#">Privacy Policy</a>
                 <a href="#">Terms & Conditions</a>
                 <a href="#">Shipping Policy</a>
