@@ -194,6 +194,12 @@
     color:#222;
     margin-left:18px;
 }
+
+.footer-bottom a:hover{
+    color:#ff6600;
+}
+
+
 @media (max-width: 991px){
     .footer-main{
         grid-template-columns:1fr 1fr;
@@ -202,12 +208,8 @@
 
 @media (max-width: 575px){
     .footer-main{
-    display:grid;
-    grid-template-columns:1fr 1.4fr 1.4fr 0.8fr;
-    gap:55px;
-    align-items:start;
-}
-
+        grid-template-columns:1fr;
+    }
 
     .footer-bottom a{
         display:block;
