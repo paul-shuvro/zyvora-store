@@ -97,7 +97,7 @@
 
         .footer-image-section{
             background:#F3EFD9;
-            margin-top:60px;
+            margin-top:40px;
             overflow:hidden;
         }
 
