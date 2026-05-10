@@ -6,7 +6,9 @@
             <!-- Logo -->
             <div class="col-lg-2">
                 <a href="/" class="logo">
-                    <img src="{{ asset('assets/images/zyvora-logo.png') }}" alt="Zyvora" class="logo-img">
+                    <img src="{{ asset('assets/images/zyvora-logo.png') }}" 
+                       alt="Zyvora" 
+                       class="logo-img">
                 </a>
             </div>
 
