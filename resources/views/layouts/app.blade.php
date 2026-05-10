@@ -40,9 +40,9 @@
         }
 
         .logo-img{
-            width: 190px;
-            height: 120px;
-            object-fit: contain;
+            width: 180px;
+            height: auto;
+            display:block;
         }
 
 
