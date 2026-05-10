@@ -42,8 +42,8 @@
         }
 
         .logo-img{
-            width: 160px;
-            height: 70px;
+            width: 190px;
+            height: 130px;
             object-fit: contain;
         }
 
