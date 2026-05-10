@@ -8,7 +8,7 @@
         </p>
 
         <p>
-            © 2026 Zyvora. All Rights Reserved.
+            &copy; 2026 Zyvora. All Rights Reserved.
         </p>
 
     </div>
