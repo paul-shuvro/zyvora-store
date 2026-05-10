@@ -12,8 +12,9 @@
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <style>
+        html,
         body{
-            background:#f5f5f5;
+            background:#F3EFD9;
             font-family: Arial, sans-serif;
         }
 
@@ -29,7 +30,7 @@
         }
 
         .main-header{
-            background:#fff;
+            background:#F3EFD9;
             padding:18px 0;
             border-bottom:1px solid #ddd;
         }
@@ -73,7 +74,7 @@
         }
 
         .navbar-area{
-            background:#fff;
+            background:#F3EFD9;
             border-bottom:1px solid #ddd;
         }
 

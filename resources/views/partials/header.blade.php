@@ -1,18 +1,3 @@
-<!-- Top Bar -->
-<div class="top-bar">
-    <div class="container">
-        <div class="d-flex justify-content-between">
-            <div>
-                Beyond Shopping
-            </div>
-
-            <div>
-                Free Shipping Over $100
-            </div>
-        </div>
-    </div>
-</div>
-
 <!-- Main Header -->
 <div class="main-header">
     <div class="container">
