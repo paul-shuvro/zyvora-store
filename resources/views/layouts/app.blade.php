@@ -202,8 +202,12 @@
 
 @media (max-width: 575px){
     .footer-main{
-        grid-template-columns:1fr;
-    }
+    display:grid;
+    grid-template-columns:1fr 1.4fr 1.4fr 0.8fr;
+    gap:55px;
+    align-items:start;
+}
+
 
     .footer-bottom a{
         display:block;
@@ -212,11 +216,25 @@
 }
 
 .footer-logo{
-    width:220px;
+    width:230px;
     max-width:100%;
     height:auto;
     display:block;
     margin-bottom:20px;
+}
+.footer-about .footer-description{
+    margin-bottom:22px;
+}
+
+.follow-title{
+    margin-top:10px;
+    margin-bottom:14px;
+}
+.footer-contact p{
+    display:flex;
+    align-items:flex-start;
+    gap:12px;
+    margin-bottom:16px;
 }
 
     </style>
