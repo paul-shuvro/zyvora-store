@@ -41,6 +41,13 @@
             color:#111;
         }
 
+        .logo-img{
+            width: 160px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+
         .logo span{
             color:#ff6600;
         }
