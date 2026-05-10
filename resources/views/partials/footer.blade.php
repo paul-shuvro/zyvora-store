@@ -4,8 +4,10 @@
         <div class="footer-main">
 
             <div class="footer-brand">
-                <h2>Zyvora</h2>
-                <p class="footer-tagline">Beyond Shopping</p>
+                <img src="{{ asset('assets/images/zyvora-logo.png') }}"
+                          alt="Zyvora"
+                          class="footer-logo">
+
 
                 <p class="footer-description">
                     Zyvora is a modern global eCommerce destination built for smart shopping,

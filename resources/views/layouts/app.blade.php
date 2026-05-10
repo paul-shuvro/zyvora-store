@@ -211,6 +211,14 @@
     }
 }
 
+.footer-logo{
+    width:220px;
+    max-width:100%;
+    height:auto;
+    display:block;
+    margin-bottom:20px;
+}
+
     </style>
 </head>
 <body>
