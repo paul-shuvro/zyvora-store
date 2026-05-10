@@ -36,9 +36,7 @@
         }
 
         .logo{
-            font-size:34px;
-            font-weight:800;
-            color:#111;
+            display:inline-block;
         }
 
         .logo-img{
