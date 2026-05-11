@@ -3,8 +3,6 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Support\Facades\Storage;
-
 class HeroSection extends Model
 {
     public const DEFAULT_IMAGES = [
@@ -24,7 +22,7 @@ class HeroSection extends Model
         $path = $this->{$field};
 
         if ($path) {
-            return Storage::disk('public')->url($path);
+            return asset('storage/'.$path);
         }
 
         return self::DEFAULT_IMAGES[$field] ?? '';
