@@ -10,6 +10,13 @@ use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
+    private const IMAGE_RULES = [
+        'nullable',
+        'file',
+        'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
+        'max:4096',
+    ];
+
     public function edit(): View
     {
         return view('admin.categories.edit', [
@@ -29,7 +36,7 @@ class CategoryController extends Controller
             'categories.*.sort_order' => ['required', 'integer', 'min:0'],
             'categories.*.status' => ['nullable', 'boolean'],
             'images' => ['nullable', 'array'],
-            'images.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'images.*' => self::IMAGE_RULES,
         ]);
 
         foreach ($validated['categories'] as $categoryId => $categoryData) {
