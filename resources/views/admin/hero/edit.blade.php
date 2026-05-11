@@ -9,9 +9,15 @@
                 <p class="text-muted mb-0">Upload images for each homepage hero banner.</p>
             </div>
 
-            <a href="{{ route('home') }}" class="btn btn-outline-dark">
-                View Home
-            </a>
+            <div class="d-flex gap-2">
+                <a href="{{ route('admin.categories.edit') }}" class="btn btn-outline-secondary">
+                    Categories
+                </a>
+
+                <a href="{{ route('home') }}" class="btn btn-outline-dark">
+                    View Home
+                </a>
+            </div>
         </div>
 
         @if (session('success'))
