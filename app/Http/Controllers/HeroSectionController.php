@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\HeroSection;
+use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -24,6 +25,12 @@ class HeroSectionController extends Controller
             'heroSection' => HeroSection::query()->first() ?? new HeroSection(),
             'categories' => Category::query()
                 ->where('status', true)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
+            'trendingProducts' => Product::query()
+                ->where('status', true)
+                ->where('is_trending', true)
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get(),
