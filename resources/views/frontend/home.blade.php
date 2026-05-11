@@ -20,11 +20,11 @@
 
                     <div class="zyvora-hero-content">
                         <span class="zyvora-hero-badge">
-                            New Collection 2026
+                            Step Into Summer 2026
                         </span>
 
                         <h1>
-                            Premium Shopping Starts With Zyvora
+                            Elevate Your Lifestyle With Zyvora
                         </h1>
 
                         <p>
