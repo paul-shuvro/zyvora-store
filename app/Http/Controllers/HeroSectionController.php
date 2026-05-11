@@ -11,6 +11,13 @@ use Illuminate\View\View;
 
 class HeroSectionController extends Controller
 {
+    private const IMAGE_RULES = [
+        'nullable',
+        'file',
+        'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
+        'max:4096',
+    ];
+
     public function home(): View
     {
         return view('frontend.home', [
@@ -33,9 +40,9 @@ class HeroSectionController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'main_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
-            'electronics_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
-            'fashion_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'main_image' => self::IMAGE_RULES,
+            'electronics_image' => self::IMAGE_RULES,
+            'fashion_image' => self::IMAGE_RULES,
         ]);
 
         $heroSection = HeroSection::query()->first() ?? new HeroSection();

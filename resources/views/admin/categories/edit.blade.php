@@ -28,7 +28,7 @@
 
         @if ($errors->any())
             <div class="alert alert-danger">
-                Please check the category details and upload valid JPG, PNG, or WEBP images up to 4MB.
+                Please check the category details and upload a valid image file up to 4MB.
             </div>
         @endif
 
