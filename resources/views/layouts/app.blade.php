@@ -578,6 +578,176 @@
     }
 
 }
+
+/* ================================
+   TRENDING PRODUCTS
+================================ */
+
+.zyvora-products-section{
+    padding:35px 0 80px;
+}
+
+.zyvora-product-card{
+    background:#fff;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 14px 35px rgba(0,0,0,0.10);
+    transition:0.35s ease;
+    height:100%;
+}
+
+.zyvora-product-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+}
+
+.zyvora-product-image{
+    height:270px;
+    position:relative;
+    overflow:hidden;
+    background:#f6f6f6;
+}
+
+.zyvora-product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.6s ease;
+}
+
+.zyvora-product-card:hover .zyvora-product-image img{
+    transform:scale(1.08);
+}
+
+.zyvora-discount-badge{
+    position:absolute;
+    top:18px;
+    left:18px;
+    background:#ff6600;
+    color:#fff;
+    padding:7px 13px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:800;
+}
+
+.zyvora-wishlist-btn{
+    position:absolute;
+    top:16px;
+    right:16px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:none;
+    background:#fff;
+    color:#111;
+    font-size:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:0.3s ease;
+}
+
+.zyvora-wishlist-btn:hover{
+    background:#ff6600;
+    color:#fff;
+}
+
+.zyvora-product-info{
+    padding:22px;
+}
+
+.zyvora-product-category{
+    color:#ff6600;
+    font-size:13px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.zyvora-product-title{
+    font-size:20px;
+    font-weight:900;
+    color:#111;
+    margin:10px 0;
+    line-height:1.3;
+}
+
+.zyvora-product-rating{
+    color:#ffb400;
+    font-size:14px;
+    margin-bottom:12px;
+}
+
+.zyvora-product-rating span{
+    color:#777;
+    margin-left:6px;
+    font-weight:600;
+}
+
+.zyvora-product-price{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+}
+
+.new-price{
+    color:#111;
+    font-size:20px;
+    font-weight:900;
+}
+
+.old-price{
+    color:#999;
+    font-size:15px;
+    text-decoration:line-through;
+    font-weight:600;
+}
+
+.zyvora-cart-btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    background:#111;
+    color:#fff;
+    padding:13px 20px;
+    border-radius:40px;
+    font-weight:800;
+    transition:0.3s ease;
+}
+
+.zyvora-cart-btn:hover{
+    background:#ff6600;
+    color:#fff;
+}
+
+.zyvora-view-all-btn{
+    display:inline-block;
+    background:#ff6600;
+    color:#fff;
+    padding:16px 38px;
+    border-radius:40px;
+    font-weight:800;
+    transition:0.3s ease;
+}
+
+.zyvora-view-all-btn:hover{
+    background:#111;
+    color:#fff;
+}
+
+@media(max-width:576px){
+    .zyvora-product-image{
+        height:240px;
+    }
+
+    .zyvora-product-title{
+        font-size:18px;
+    }
+}
+
+
     </style>
 </head>
 <body>
