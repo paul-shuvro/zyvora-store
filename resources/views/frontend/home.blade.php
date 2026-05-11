@@ -12,7 +12,7 @@
             <div class="col-lg-8">
                 <div class="zyvora-hero-main">
 
-                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600"
+                    <img src="{{ $heroSection->imageUrl('main_image') }}"
                          alt="Zyvora Premium Shopping"
                          class="zyvora-hero-img">
 
@@ -49,7 +49,7 @@
             <div class="col-lg-4">
 
                 <div class="zyvora-side-banner mb-4">
-                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1000"
+                    <img src="{{ $heroSection->imageUrl('electronics_image') }}"
                          alt="Electronics"
                          class="zyvora-side-img">
 
@@ -63,7 +63,7 @@
                 </div>
 
                 <div class="zyvora-side-banner">
-                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000"
+                    <img src="{{ $heroSection->imageUrl('fashion_image') }}"
                          alt="Fashion"
                          class="zyvora-side-img">
 
