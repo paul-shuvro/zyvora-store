@@ -20,7 +20,7 @@
 
                     <div class="zyvora-hero-content">
                         <span class="zyvora-hero-badge">
-                            Step Into Summer 2026
+                            Step Into 2026
                         </span>
 
                         <h1>
