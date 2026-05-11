@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Category;
 use App\Models\HeroSection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,6 +15,11 @@ class HeroSectionController extends Controller
     {
         return view('frontend.home', [
             'heroSection' => HeroSection::query()->first() ?? new HeroSection(),
+            'categories' => Category::query()
+                ->where('status', true)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
         ]);
     }
 
