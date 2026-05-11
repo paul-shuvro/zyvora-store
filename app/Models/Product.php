@@ -44,6 +44,11 @@ class Product extends Model
         return asset('storage/'.$this->image);
     }
 
+    public function hasLocalImage(): bool
+    {
+        return $this->image && ! Str::startsWith($this->image, ['http://', 'https://']);
+    }
+
     public function discountPercentage(): ?int
     {
         if (! $this->old_price || $this->old_price <= $this->price) {

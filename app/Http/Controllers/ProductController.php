@@ -1,0 +1,71 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+class ProductController extends Controller
+{
+    private const IMAGE_RULES = [
+        'nullable',
+        'file',
+        'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
+        'max:4096',
+    ];
+
+    public function edit(): View
+    {
+        return view('admin.products.edit', [
+            'products' => Product::query()
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
+        ]);
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'products' => ['required', 'array'],
+            'products.*.name' => ['required', 'string', 'max:255'],
+            'products.*.category_name' => ['required', 'string', 'max:255'],
+            'products.*.price' => ['required', 'numeric', 'min:0'],
+            'products.*.old_price' => ['nullable', 'numeric', 'min:0'],
+            'products.*.rating' => ['required', 'numeric', 'min:0', 'max:5'],
+            'products.*.sort_order' => ['required', 'integer', 'min:0'],
+            'products.*.is_trending' => ['nullable', 'boolean'],
+            'images' => ['nullable', 'array'],
+            'images.*' => self::IMAGE_RULES,
+        ]);
+
+        foreach ($validated['products'] as $productId => $productData) {
+            $product = Product::query()->findOrFail($productId);
+
+            $product->fill([
+                'name' => $productData['name'],
+                'category_name' => $productData['category_name'],
+                'price' => $productData['price'],
+                'old_price' => $productData['old_price'] ?? null,
+                'rating' => $productData['rating'],
+                'sort_order' => $productData['sort_order'],
+                'is_trending' => (bool) ($productData['is_trending'] ?? false),
+            ]);
+
+            if ($request->hasFile("images.$productId")) {
+                if ($product->hasLocalImage()) {
+                    Storage::disk('public')->delete($product->image);
+                }
+
+                $product->image = $request->file("images.$productId")->store('products', 'public');
+            }
+
+            $product->save();
+        }
+
+        return back()->with('success', 'Products updated successfully.');
+    }
+}

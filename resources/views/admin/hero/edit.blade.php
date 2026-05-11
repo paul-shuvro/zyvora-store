@@ -10,6 +10,10 @@
             </div>
 
             <div class="d-flex gap-2">
+                <a href="{{ route('admin.products.edit') }}" class="btn btn-outline-secondary">
+                    Products
+                </a>
+
                 <a href="{{ route('admin.categories.edit') }}" class="btn btn-outline-secondary">
                     Categories
                 </a>
