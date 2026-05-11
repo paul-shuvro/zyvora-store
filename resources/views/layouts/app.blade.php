@@ -248,6 +248,222 @@
     margin-bottom:16px;
 }
 
+/* ================================
+   ZYVORA HERO SECTION
+================================ */
+
+.zyvora-hero-section{
+    padding:55px 0;
+}
+
+.zyvora-hero-main{
+    height:560px;
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    box-shadow:0 18px 45px rgba(0,0,0,0.12);
+}
+
+.zyvora-hero-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.7s ease;
+}
+
+.zyvora-hero-main:hover .zyvora-hero-img{
+    transform:scale(1.06);
+}
+
+.zyvora-hero-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        90deg,
+        rgba(0,0,0,0.78),
+        rgba(0,0,0,0.42),
+        rgba(0,0,0,0.05)
+    );
+}
+
+.zyvora-hero-content{
+    position:absolute;
+    top:50%;
+    left:55px;
+    transform:translateY(-50%);
+    color:#fff;
+    max-width:560px;
+    z-index:2;
+}
+
+.zyvora-hero-badge{
+    display:inline-block;
+    background:#ff6600;
+    color:#fff;
+    padding:9px 20px;
+    border-radius:40px;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:22px;
+}
+
+.zyvora-hero-content h1{
+    font-size:56px;
+    line-height:1.08;
+    font-weight:900;
+    margin-bottom:22px;
+}
+
+.zyvora-hero-content p{
+    font-size:18px;
+    line-height:1.7;
+    color:#f2f2f2;
+    margin-bottom:32px;
+}
+
+.zyvora-hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.zyvora-btn-primary{
+    background:#ff6600;
+    color:#fff;
+    padding:14px 34px;
+    border-radius:40px;
+    font-weight:800;
+    transition:0.3s;
+}
+
+.zyvora-btn-primary:hover{
+    background:#111;
+    color:#fff;
+}
+
+.zyvora-btn-light{
+    background:#fff;
+    color:#111;
+    padding:14px 34px;
+    border-radius:40px;
+    font-weight:800;
+    transition:0.3s;
+}
+
+.zyvora-btn-light:hover{
+    background:#ff6600;
+    color:#fff;
+}
+
+.zyvora-side-banner{
+    height:268px;
+    position:relative;
+    overflow:hidden;
+    border-radius:22px;
+    box-shadow:0 18px 45px rgba(0,0,0,0.12);
+}
+
+.zyvora-side-img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:0.7s ease;
+}
+
+.zyvora-side-banner:hover .zyvora-side-img{
+    transform:scale(1.08);
+}
+
+.zyvora-side-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(
+        180deg,
+        rgba(0,0,0,0.1),
+        rgba(0,0,0,0.75)
+    );
+}
+
+.zyvora-side-content{
+    position:absolute;
+    left:30px;
+    right:30px;
+    bottom:28px;
+    color:#fff;
+    z-index:2;
+}
+
+.zyvora-side-content span{
+    display:inline-block;
+    background:#ff6600;
+    padding:6px 14px;
+    border-radius:30px;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.zyvora-side-content h3{
+    font-size:27px;
+    font-weight:900;
+    margin-bottom:10px;
+}
+
+.zyvora-side-content a{
+    color:#fff;
+    font-weight:800;
+    border-bottom:2px solid #ff6600;
+}
+
+/* Responsive */
+@media(max-width:991px){
+    .zyvora-hero-main{
+        height:500px;
+    }
+
+    .zyvora-hero-content h1{
+        font-size:42px;
+    }
+
+    .zyvora-side-banner{
+        height:260px;
+    }
+}
+
+@media(max-width:576px){
+    .zyvora-hero-section{
+        padding:35px 0;
+    }
+
+    .zyvora-hero-main{
+        height:470px;
+        border-radius:16px;
+    }
+
+    .zyvora-hero-content{
+        left:25px;
+        right:25px;
+    }
+
+    .zyvora-hero-content h1{
+        font-size:34px;
+    }
+
+    .zyvora-hero-content p{
+        font-size:15px;
+    }
+
+    .zyvora-btn-primary,
+    .zyvora-btn-light{
+        padding:12px 24px;
+        font-size:14px;
+    }
+
+    .zyvora-side-banner{
+        height:230px;
+        border-radius:16px;
+    }
+}
     </style>
 </head>
 <body>
