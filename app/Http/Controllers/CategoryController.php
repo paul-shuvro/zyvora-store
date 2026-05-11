@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Category;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+
+class CategoryController extends Controller
+{
+    public function edit(): View
+    {
+        return view('admin.categories.edit', [
+            'categories' => Category::query()
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get(),
+        ]);
+    }
+
+    public function update(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'categories' => ['required', 'array'],
+            'categories.*.name' => ['required', 'string', 'max:255'],
+            'categories.*.product_count' => ['required', 'integer', 'min:0'],
+            'categories.*.sort_order' => ['required', 'integer', 'min:0'],
+            'categories.*.status' => ['nullable', 'boolean'],
+            'images' => ['nullable', 'array'],
+            'images.*' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
+
+        foreach ($validated['categories'] as $categoryId => $categoryData) {
+            $category = Category::query()->findOrFail($categoryId);
+
+            $category->fill([
+                'name' => $categoryData['name'],
+                'product_count' => $categoryData['product_count'],
+                'sort_order' => $categoryData['sort_order'],
+                'status' => (bool) ($categoryData['status'] ?? false),
+            ]);
+
+            if ($request->hasFile("images.$categoryId")) {
+                if ($category->hasLocalImage()) {
+                    Storage::disk('public')->delete($category->image);
+                }
+
+                $category->image = $request->file("images.$categoryId")->store('categories', 'public');
+            }
+
+            $category->save();
+        }
+
+        return back()->with('success', 'Featured categories updated successfully.');
+    }
+}
