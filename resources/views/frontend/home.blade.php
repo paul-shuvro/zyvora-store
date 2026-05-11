@@ -28,7 +28,7 @@
                         </h1>
 
                         <p>
-                            Discover fashion, electronics, lifestyle products and more with a modern global shopping experience.
+                            Step into a new era of premium fashion where refined craftsmanship, contemporary design, and timeless elegance define every collection.
                         </p>
 
                         <div class="zyvora-hero-buttons">
