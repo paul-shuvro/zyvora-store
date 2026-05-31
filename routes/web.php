@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\HeroSectionController;
+use App\Http\Controllers\HomepageSectionController;
 use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,3 +16,6 @@ Route::post('/admin/categories', [CategoryController::class, 'update'])->name('a
 
 Route::get('/admin/products', [ProductController::class, 'edit'])->name('admin.products.edit');
 Route::post('/admin/products', [ProductController::class, 'update'])->name('admin.products.update');
+
+Route::get('/admin/homepage-sections', [HomepageSectionController::class, 'edit'])->name('admin.homepage-sections.edit');
+Route::post('/admin/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
