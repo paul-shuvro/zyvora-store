@@ -188,29 +188,42 @@
 
 </section>
 
+@php
+    $bestSellersSection = $homepageProductSections->get('best-sellers');
+    $newArrivalsSection = $homepageProductSections->get('new-arrivals');
+@endphp
+
+@if ($bestSellersSection)
 <!-- BEST SELLERS SECTION -->
-<section class="zyvora-products-section zyvora-best-sellers">
+<section class="zyvora-products-section {{ $bestSellersSection->css_class }}">
 
     <div class="container">
 
         <div class="zyvora-section-header">
 
             <span class="zyvora-section-subtitle">
-                Customer Favorites
+                {{ $bestSellersSection->subtitle }}
             </span>
 
             <h2 class="zyvora-section-title">
-                Best Sellers
+                {{ $bestSellersSection->title }}
             </h2>
 
             <p class="zyvora-section-text">
-                Explore top-selling products loved by Zyvora shoppers.
+                {{ $bestSellersSection->description }}
             </p>
 
         </div>
 
         <div class="row g-4">
 
+            @foreach ($bestSellersSection->products as $product)
+                <div class="col-lg-3 col-md-6">
+                    <x-product-card :product="$product" badge="Best" />
+                </div>
+            @endforeach
+
+            @if (false)
             <!-- Product 1 -->
             <div class="col-lg-3 col-md-6">
                 <div class="zyvora-product-card">
@@ -387,41 +400,52 @@
                 </div>
             </div>
 
+            @endif
+
         </div>
 
         <div class="text-center mt-5">
             <a href="#" class="zyvora-view-all-btn">
-                View Best Sellers
+                {{ $bestSellersSection->button_text }}
             </a>
         </div>
 
     </div>
 
 </section>
+@endif
 
+@if ($newArrivalsSection)
 <!-- NEW ARRIVALS SECTION -->
-<section class="zyvora-products-section zyvora-new-arrivals">
+<section class="zyvora-products-section {{ $newArrivalsSection->css_class }}">
 
     <div class="container">
 
         <div class="zyvora-section-header">
 
             <span class="zyvora-section-subtitle">
-                Fresh Drops
+                {{ $newArrivalsSection->subtitle }}
             </span>
 
             <h2 class="zyvora-section-title">
-                New Arrivals
+                {{ $newArrivalsSection->title }}
             </h2>
 
             <p class="zyvora-section-text">
-                Explore the latest products newly added to Zyvora.
+                {{ $newArrivalsSection->description }}
             </p>
 
         </div>
 
         <div class="row g-4">
 
+            @foreach ($newArrivalsSection->products as $product)
+                <div class="col-lg-3 col-md-6">
+                    <x-product-card :product="$product" badge="New" />
+                </div>
+            @endforeach
+
+            @if (false)
             <!-- Product 1 -->
             <div class="col-lg-3 col-md-6">
                 <div class="zyvora-product-card">
@@ -598,16 +622,19 @@
                 </div>
             </div>
 
+            @endif
+
         </div>
 
         <div class="text-center mt-5">
             <a href="#" class="zyvora-view-all-btn">
-                View New Arrivals
+                {{ $newArrivalsSection->button_text }}
             </a>
         </div>
 
     </div>
 
 </section>
+@endif
 
 @endsection
