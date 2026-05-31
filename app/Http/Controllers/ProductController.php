@@ -38,6 +38,8 @@ class ProductController extends Controller
             'products.*.rating' => ['required', 'numeric', 'min:0', 'max:5'],
             'products.*.sort_order' => ['required', 'integer', 'min:0'],
             'products.*.is_trending' => ['nullable', 'boolean'],
+            'products.*.is_best_seller' => ['nullable', 'boolean'],
+            'products.*.is_new_arrival' => ['nullable', 'boolean'],
             'images' => ['nullable', 'array'],
             'images.*' => self::IMAGE_RULES,
         ]);
@@ -53,6 +55,8 @@ class ProductController extends Controller
                 'rating' => $productData['rating'],
                 'sort_order' => $productData['sort_order'],
                 'is_trending' => (bool) ($productData['is_trending'] ?? false),
+                'is_best_seller' => (bool) ($productData['is_best_seller'] ?? false),
+                'is_new_arrival' => (bool) ($productData['is_new_arrival'] ?? false),
             ]);
 
             if ($request->hasFile("images.$productId")) {
