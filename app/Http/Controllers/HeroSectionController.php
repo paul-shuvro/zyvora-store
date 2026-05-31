@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\HeroSection;
+use App\Models\HomepageSection;
 use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -22,7 +23,7 @@ class HeroSectionController extends Controller
     public function home(): View
     {
         return view('frontend.home', [
-            'heroSection' => HeroSection::query()->first() ?? new HeroSection(),
+            'heroSection' => HeroSection::query()->first() ?? new HeroSection,
             'categories' => Category::query()
                 ->where('status', true)
                 ->orderBy('sort_order')
@@ -34,13 +35,23 @@ class HeroSectionController extends Controller
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get(),
+            'homepageProductSections' => HomepageSection::query()
+                ->whereIn('slug', ['best-sellers', 'new-arrivals'])
+                ->where('status', true)
+                ->with([
+                    'products' => fn ($query) => $query->where('products.status', true),
+                ])
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->get()
+                ->keyBy('slug'),
         ]);
     }
 
     public function edit(): View
     {
         return view('admin.hero.edit', [
-            'heroSection' => HeroSection::query()->first() ?? new HeroSection(),
+            'heroSection' => HeroSection::query()->first() ?? new HeroSection,
         ]);
     }
 
@@ -52,7 +63,7 @@ class HeroSectionController extends Controller
             'fashion_image' => self::IMAGE_RULES,
         ]);
 
-        $heroSection = HeroSection::query()->first() ?? new HeroSection();
+        $heroSection = HeroSection::query()->first() ?? new HeroSection;
 
         foreach (array_keys($validated) as $field) {
             if (! $request->hasFile($field)) {
