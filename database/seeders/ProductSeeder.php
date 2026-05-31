@@ -8,10 +8,24 @@ use Illuminate\Database\Seeder;
 class ProductSeeder extends Seeder
 {
     /**
-     * Seed the homepage trending products.
+     * Seed the homepage products.
      */
     public function run(): void
     {
+        $bestSellerSlugs = [
+            'modern-smart-watch',
+            'premium-running-shoes',
+            'wireless-headphones',
+            'stylish-sunglasses',
+        ];
+
+        $newArrivalSlugs = [
+            'premium-fashion-hoodie',
+            'luxury-beauty-kit',
+            'modern-bedroom-lamp',
+            'premium-travel-backpack',
+        ];
+
         $products = [
             [
                 'category_name' => 'Sports',
@@ -100,6 +114,8 @@ class ProductSeeder extends Seeder
                 ['slug' => $product['slug']],
                 $product + [
                     'is_trending' => true,
+                    'is_best_seller' => in_array($product['slug'], $bestSellerSlugs, true),
+                    'is_new_arrival' => in_array($product['slug'], $newArrivalSlugs, true),
                     'status' => true,
                 ],
             );
