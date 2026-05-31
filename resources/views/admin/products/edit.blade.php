@@ -5,8 +5,8 @@
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
             <div>
-                <h1 class="h3 fw-bold mb-1">Trending Products</h1>
-                <p class="text-muted mb-0">Manage homepage product cards, pricing, ratings, order, and images.</p>
+                <h1 class="h3 fw-bold mb-1">Homepage Products</h1>
+                <p class="text-muted mb-0">Manage homepage product cards, pricing, ratings, order, images, and sections.</p>
             </div>
 
             <div class="d-flex gap-2">
@@ -125,6 +125,30 @@
                                            @checked(old("products.{$product->id}.is_trending", $product->is_trending))>
                                     <label for="product_{{ $product->id }}_is_trending" class="form-check-label">
                                         Show in Trending Products
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-switch mt-2">
+                                    <input type="checkbox"
+                                           name="products[{{ $product->id }}][is_best_seller]"
+                                           value="1"
+                                           id="product_{{ $product->id }}_is_best_seller"
+                                           class="form-check-input"
+                                           @checked(old("products.{$product->id}.is_best_seller", $product->is_best_seller))>
+                                    <label for="product_{{ $product->id }}_is_best_seller" class="form-check-label">
+                                        Show in Best Sellers
+                                    </label>
+                                </div>
+
+                                <div class="form-check form-switch mt-2">
+                                    <input type="checkbox"
+                                           name="products[{{ $product->id }}][is_new_arrival]"
+                                           value="1"
+                                           id="product_{{ $product->id }}_is_new_arrival"
+                                           class="form-check-input"
+                                           @checked(old("products.{$product->id}.is_new_arrival", $product->is_new_arrival))>
+                                    <label for="product_{{ $product->id }}_is_new_arrival" class="form-check-label">
+                                        Show in New Arrivals
                                     </label>
                                 </div>
 
