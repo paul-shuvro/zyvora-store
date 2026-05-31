@@ -18,6 +18,10 @@
                     Hero Images
                 </a>
 
+                <a href="{{ route('admin.homepage-sections.edit') }}" class="btn btn-outline-secondary">
+                    Sections
+                </a>
+
                 <a href="{{ route('home') }}" class="btn btn-outline-dark">
                     View Home
                 </a>
