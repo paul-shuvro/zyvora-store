@@ -747,6 +747,13 @@
     }
 }
 
+/* ================================
+   BEST SELLERS SECTION
+================================ */
+
+.zyvora-best-sellers{
+    padding-top:20px;
+}
 
     </style>
 </head>
