@@ -211,6 +211,14 @@
 
         <div class="row g-4">
 
+            @if ($bestSellerProducts->isNotEmpty())
+                @foreach ($bestSellerProducts as $product)
+                    <div class="col-lg-3 col-md-6">
+                        <x-product-card :product="$product" badge="Best" />
+                    </div>
+                @endforeach
+            @else
+
             <!-- Product 1 -->
             <div class="col-lg-3 col-md-6">
                 <div class="zyvora-product-card">
@@ -387,6 +395,8 @@
                 </div>
             </div>
 
+            @endif
+
         </div>
 
         <div class="text-center mt-5">
@@ -421,6 +431,14 @@
         </div>
 
         <div class="row g-4">
+
+            @if ($newArrivalProducts->isNotEmpty())
+                @foreach ($newArrivalProducts as $product)
+                    <div class="col-lg-3 col-md-6">
+                        <x-product-card :product="$product" badge="New" />
+                    </div>
+                @endforeach
+            @else
 
             <!-- Product 1 -->
             <div class="col-lg-3 col-md-6">
@@ -597,6 +615,8 @@
 
                 </div>
             </div>
+
+            @endif
 
         </div>
 
