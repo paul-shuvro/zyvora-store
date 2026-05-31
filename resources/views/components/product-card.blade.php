@@ -1,11 +1,13 @@
-@props(['product'])
+@props(['product', 'badge' => null])
 
 <div class="zyvora-product-card">
 
     <div class="zyvora-product-image">
         <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
 
-        @if ($product->discountPercentage())
+        @if ($badge)
+            <span class="zyvora-discount-badge">{{ $badge }}</span>
+        @elseif ($product->discountPercentage())
             <span class="zyvora-discount-badge">-{{ $product->discountPercentage() }}%</span>
         @endif
 
