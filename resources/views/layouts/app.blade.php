@@ -619,6 +619,20 @@
     transform:scale(1.08);
 }
 
+.zyvora-product-image-placeholder{
+    width:100%;
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:24px;
+    color:#777;
+    font-size:18px;
+    font-weight:700;
+    text-align:center;
+    background:#f3f3f3;
+}
+
 .zyvora-discount-badge{
     position:absolute;
     top:18px;

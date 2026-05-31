@@ -38,7 +38,7 @@ class Product extends Model
         }
 
         if (Str::startsWith($this->image, ['http://', 'https://'])) {
-            return $this->image;
+            return '';
         }
 
         return asset('storage/'.$this->image);

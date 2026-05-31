@@ -43,7 +43,13 @@
                 @foreach ($products as $product)
                     <div class="col-lg-3 col-md-6">
                         <div class="card h-100">
-                            <img src="{{ $product->imageUrl() }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="{{ $product->name }} preview">
+                            @if ($product->imageUrl())
+                                <img src="{{ $product->imageUrl() }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="{{ $product->name }} preview">
+                            @else
+                                <div class="card-img-top d-flex align-items-center justify-content-center text-center text-muted bg-light px-3" style="height: 220px;">
+                                    No manual image uploaded
+                                </div>
+                            @endif
 
                             <div class="card-body">
                                 <div class="mb-3">

@@ -3,7 +3,13 @@
 <div class="zyvora-product-card">
 
     <div class="zyvora-product-image">
-        <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+        @if ($product->imageUrl())
+            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+        @else
+            <div class="zyvora-product-image-placeholder">
+                {{ $product->name }}
+            </div>
+        @endif
 
         @if ($product->discountPercentage())
             <span class="zyvora-discount-badge">-{{ $product->discountPercentage() }}%</span>

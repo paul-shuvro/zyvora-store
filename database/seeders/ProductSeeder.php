@@ -96,6 +96,8 @@ class ProductSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
+            unset($product['image']);
+
             Product::query()->updateOrCreate(
                 ['slug' => $product['slug']],
                 $product + [
