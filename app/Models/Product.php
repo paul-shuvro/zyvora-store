@@ -16,6 +16,8 @@ class Product extends Model
         'old_price',
         'rating',
         'is_trending',
+        'is_best_seller',
+        'is_new_arrival',
         'status',
         'sort_order',
     ];
@@ -27,6 +29,8 @@ class Product extends Model
             'old_price' => 'decimal:2',
             'rating' => 'decimal:1',
             'is_trending' => 'boolean',
+            'is_best_seller' => 'boolean',
+            'is_new_arrival' => 'boolean',
             'status' => 'boolean',
         ];
     }
