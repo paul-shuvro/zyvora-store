@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Support\Str;
 
 class Product extends Model
@@ -47,6 +48,13 @@ class Product extends Model
     public function hasLocalImage(): bool
     {
         return $this->image && ! Str::startsWith($this->image, ['http://', 'https://']);
+    }
+
+    public function homepageSections(): BelongsToMany
+    {
+        return $this->belongsToMany(HomepageSection::class, 'homepage_section_product')
+            ->withPivot('sort_order')
+            ->withTimestamps();
     }
 
     public function discountPercentage(): ?int
