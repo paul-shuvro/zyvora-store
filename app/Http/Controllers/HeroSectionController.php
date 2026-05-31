@@ -34,18 +34,6 @@ class HeroSectionController extends Controller
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->get(),
-            'bestSellerProducts' => Product::query()
-                ->where('status', true)
-                ->where('is_best_seller', true)
-                ->orderBy('sort_order')
-                ->orderBy('name')
-                ->get(),
-            'newArrivalProducts' => Product::query()
-                ->where('status', true)
-                ->where('is_new_arrival', true)
-                ->orderBy('sort_order')
-                ->orderBy('name')
-                ->get(),
         ]);
     }
 
