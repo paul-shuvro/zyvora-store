@@ -46,7 +46,29 @@ public function show(Product $product): View
     ]);
 }
 
+public function search(Request $request): View
+{
+    $query = trim((string) $request->query('q'));
 
+    $products = Product::query()
+        ->where('status', true)
+        ->when($query !== '', function ($productQuery) use ($query) {
+            $productQuery->where(function ($searchQuery) use ($query) {
+                $searchQuery
+                    ->where('name', 'like', "%{$query}%")
+                    ->orWhere('category_name', 'like', "%{$query}%");
+            });
+        })
+        ->orderBy('sort_order')
+        ->orderBy('name')
+        ->paginate(12)
+        ->withQueryString();
+
+    return view('frontend.products.search', [
+        'query' => $query,
+        'products' => $products,
+    ]);
+}
     public function edit(): View
     {
         return view('admin.products.edit', [
