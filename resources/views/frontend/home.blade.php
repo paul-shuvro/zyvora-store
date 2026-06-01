@@ -32,12 +32,12 @@
                         </p>
 
                         <div class="zyvora-hero-buttons">
-                            <a href="#" class="zyvora-btn-primary">
-                                Shop Now
+                            <a href="{{ route('products.index') }}" class="zyvora-btn-primary">
+                                     Shop Now
                             </a>
 
-                            <a href="#" class="zyvora-btn-light">
-                                Explore Deals
+                            <a href="{{ route('products.index') }}" class="zyvora-btn-light">
+                                     Explore Deals
                             </a>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                     <div class="zyvora-side-content">
                         <span>Hot Deal</span>
                         <h3>Premium Electronics</h3>
-                        <a href="#">Shop Electronics</a>
+                        <a href="{{ route('categories.show', 'electronics') }}">Shop Electronics</a>
                     </div>
                 </div>
 
@@ -72,7 +72,7 @@
                     <div class="zyvora-side-content">
                         <span>Trending</span>
                         <h3>Fashion Essentials</h3>
-                        <a href="#">Explore Fashion</a>
+                        <a href="{{ route('categories.show', 'fashion') }}">Explore Fashion</a>
                     </div>
                 </div>
 
@@ -300,7 +300,7 @@
                     Discover premium products across fashion, electronics, beauty and lifestyle categories.
                 </p>
 
-                <a href="#" class="zyvora-promo-btn">
+                <a href="{{ route('products.index') }}" class="zyvora-promo-btn">
                     Shop The Sale
                 </a>
 
