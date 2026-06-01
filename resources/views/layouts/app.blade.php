@@ -769,6 +769,113 @@
     padding-top:20px;
 }
 
+/* ================================
+   PROMO BANNER
+================================ */
+
+.zyvora-promo-section{
+    padding:30px 0 80px;
+}
+
+.zyvora-promo-banner{
+    background:linear-gradient(
+        135deg,
+        #111,
+        #2d2d2d
+    );
+    border-radius:24px;
+    padding:90px 60px;
+    text-align:center;
+    color:#fff;
+    overflow:hidden;
+}
+
+.zyvora-promo-content span{
+    display:inline-block;
+    background:#ff6600;
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.zyvora-promo-content h2{
+    font-size:54px;
+    font-weight:900;
+    margin-bottom:20px;
+}
+
+.zyvora-promo-content p{
+    max-width:700px;
+    margin:auto;
+    font-size:18px;
+    color:#ddd;
+    margin-bottom:35px;
+}
+
+.zyvora-promo-btn{
+    display:inline-block;
+    background:#ff6600;
+    color:#fff;
+    padding:16px 40px;
+    border-radius:40px;
+    font-weight:800;
+}
+
+.zyvora-promo-btn:hover{
+    background:#fff;
+    color:#111;
+}
+
+@media(max-width:768px){
+
+    .zyvora-promo-banner{
+        padding:60px 25px;
+    }
+
+    .zyvora-promo-content h2{
+        font-size:36px;
+    }
+
+}
+/* ================================
+   BRAND SHOWCASE
+================================ */
+
+.zyvora-brand-section{
+    padding:30px 0 80px;
+}
+
+.zyvora-brand-card{
+    background:#fff;
+    height:120px;
+    border-radius:22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 14px 35px rgba(0,0,0,0.10);
+    transition:0.35s ease;
+    border:1px solid rgba(0,0,0,0.04);
+}
+
+.zyvora-brand-card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 50px rgba(0,0,0,0.15);
+    background:#111;
+}
+
+.zyvora-brand-card h4{
+    margin:0;
+    font-size:24px;
+    font-weight:900;
+    color:#111;
+    transition:0.3s ease;
+}
+
+.zyvora-brand-card:hover h4{
+    color:#fff;
+}
     </style>
 </head>
 <body>
