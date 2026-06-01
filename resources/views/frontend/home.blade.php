@@ -637,4 +637,100 @@
 </section>
 @endif
 
+<!-- PROMOTIONAL BANNER -->
+<section class="zyvora-promo-section">
+
+    <div class="container">
+
+        <div class="zyvora-promo-banner">
+
+            <div class="zyvora-promo-content">
+
+                <span>LIMITED TIME OFFER</span>
+
+                <h2>
+                    Mega Sale Up To 60% Off
+                </h2>
+
+                <p>
+                    Discover premium products across fashion, electronics, beauty and lifestyle categories.
+                </p>
+
+                <a href="#" class="zyvora-promo-btn">
+                    Shop The Sale
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BRAND SHOWCASE SECTION -->
+<section class="zyvora-brand-section">
+
+    <div class="container">
+
+        <div class="zyvora-section-header">
+
+            <span class="zyvora-section-subtitle">
+                Trusted Brands
+            </span>
+
+            <h2 class="zyvora-section-title">
+                Shop By Premium Brands
+            </h2>
+
+            <p class="zyvora-section-text">
+                Explore collections from top global brands across fashion, electronics and lifestyle.
+            </p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Apple</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Samsung</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Nike</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Adidas</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Sony</h4>
+                </div>
+            </div>
+
+            <div class="col-lg-2 col-md-4 col-6">
+                <div class="zyvora-brand-card">
+                    <h4>Puma</h4>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
 @endsection
