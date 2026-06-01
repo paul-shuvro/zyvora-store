@@ -16,7 +16,17 @@ class ProductController extends Controller
         'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
         'max:4096',
     ];
-
+    
+    public function index(): View
+{
+    return view('frontend.products.index', [
+        'products' => Product::query()
+            ->where('status', true)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->paginate(12),
+    ]);
+}
     public function edit(): View
     {
         return view('admin.products.edit', [
