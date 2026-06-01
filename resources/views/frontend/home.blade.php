@@ -125,8 +125,8 @@
 
                             <h3>{{ $category->name }}</h3>
 
-                            <a href="#">
-                                Explore Category
+                            <a href="{{ route('categories.show', $category) }}">
+                                     Explore Category
                             </a>
 
                         </div>
