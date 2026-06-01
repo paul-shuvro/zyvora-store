@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class CategoryController extends Controller
@@ -17,29 +18,30 @@ class CategoryController extends Controller
         'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
         'max:4096',
     ];
-    
     public function show(Category $category): View
-{
-    $categoryNames = collect([
-        $category->name,
-        str_replace('&', '', $category->name),
-        str_replace(' & ', ' ', $category->name),
-    ])
-        ->map(fn (string $name) => trim(preg_replace('/\s+/', ' ', $name)))
-        ->unique()
-        ->values()
-        ->all();
+    {
+        $categoryNames = collect([
+            $category->name,
+            Str::title(str_replace('-', ' ', $category->slug)),
+            str_replace('&', '', $category->name),
+            str_replace(' & ', ' ', $category->name),
+        ])
+            ->map(fn (string $name) => trim(preg_replace('/\s+/', ' ', $name)))
+            ->unique()
+            ->values()
+            ->all();
 
-    return view('frontend.categories.show', [
-        'category' => $category,
-        'products' => Product::query()
-            ->where('status', true)
-            ->whereIn('category_name', $categoryNames)
-            ->orderBy('sort_order')
-            ->orderBy('name')
-            ->paginate(12),
-    ]);
-}
+        return view('frontend.categories.show', [
+            'category' => $category,
+            'products' => Product::query()
+                ->where('status', true)
+                ->whereIn('category_name', $categoryNames)
+                ->orderBy('sort_order')
+                ->orderBy('name')
+                ->paginate(12),
+        ]);
+    }
+
     public function edit(): View
     {
         return view('admin.categories.edit', [
