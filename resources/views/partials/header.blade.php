@@ -14,15 +14,17 @@
 
             <!-- Search -->
             <div class="col-lg-6">
-                <div class="search-box">
-                    <input type="text"
-                           class="form-control"
-                           placeholder="Search products...">
+                <form action="{{ route('products.search') }}" method="GET" class="search-box">
+                          <input type="text"
+                                 name="q"
+                                 value="{{ request('q') }}"
+                                 class="form-control"
+                                 placeholder="Search products...">
 
-                    <button class="search-btn">
-                        <i class="bi bi-search"></i>
+                          <button class="search-btn" type="submit" aria-label="Search products">
+                                 <i class="bi bi-search"></i>
                     </button>
-                </div>
+                </form>
             </div>
 
             <!-- Icons -->
