@@ -732,5 +732,52 @@
     </div>
 
 </section>
+<!-- NEWSLETTER SECTION -->
+<section class="zyvora-newsletter-section">
+
+    <div class="container">
+
+        <div class="zyvora-newsletter-box">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 mb-4 mb-lg-0">
+
+                    <span class="zyvora-newsletter-subtitle">
+                        Join Zyvora
+                    </span>
+
+                    <h2>
+                        Get Premium Deals First
+                    </h2>
+
+                    <p>
+                        Subscribe to receive exclusive offers, new arrivals, and shopping updates.
+                    </p>
+
+                </div>
+
+                <div class="col-lg-6">
+
+                    <form class="zyvora-newsletter-form">
+
+                        <input type="email"
+                               placeholder="Enter your email address">
+
+                        <button type="submit">
+                            Subscribe
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 @endsection
