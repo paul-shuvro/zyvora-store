@@ -5,7 +5,7 @@
 
             <!-- Logo -->
             <div class="col-lg-2">
-                <a href="/" class="logo">
+                <a href="{{ route('home') }}" class="logo">
                     <img src="{{ asset('assets/images/zyvora-logo.png') }}" 
                        alt="Zyvora" 
                        class="logo-img">
@@ -69,27 +69,27 @@
                 <ul class="navbar-nav mx-auto">
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Home</a>
+                        <a class="nav-link" href="{{ route('home') }}">Home</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Fashion</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'fashion') }}">Fashion</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Electronics</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'electronics') }}">Electronics</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Beauty</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'beauty') }}">Beauty</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Sports</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'sports') }}">Sports</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="#">Lifestyle</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
                     </li>
 
                 </ul>
