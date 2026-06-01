@@ -3,13 +3,15 @@
 <div class="zyvora-product-card">
 
     <div class="zyvora-product-image">
-        @if ($product->imageUrl())
-            <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
-        @else
-            <div class="zyvora-product-image-placeholder">
-                {{ $product->name }}
-            </div>
-        @endif
+        <a href="{{ route('products.show', $product) }}" class="d-block h-100 text-reset">
+            @if ($product->imageUrl())
+                <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+            @else
+                <div class="zyvora-product-image-placeholder">
+                    {{ $product->name }}
+                </div>
+            @endif
+        </a>
 
         @if ($badge)
             <span class="zyvora-discount-badge">{{ $badge }}</span>
@@ -17,7 +19,7 @@
             <span class="zyvora-discount-badge">-{{ $product->discountPercentage() }}%</span>
         @endif
 
-        <button class="zyvora-wishlist-btn">
+        <button class="zyvora-wishlist-btn" type="button">
             <i class="bi bi-heart"></i>
         </button>
     </div>
@@ -26,7 +28,9 @@
         <span class="zyvora-product-category">{{ $product->category_name }}</span>
 
         <h3 class="zyvora-product-title">
-            {{ $product->name }}
+            <a href="{{ route('products.show', $product) }}" class="text-reset">
+                {{ $product->name }}
+            </a>
         </h3>
 
         <div class="zyvora-product-rating">
