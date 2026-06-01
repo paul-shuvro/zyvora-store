@@ -39,10 +39,10 @@
 <div class="footer-links">
     <h5>Shop</h5>
 
-    <a href="#">Fashion</a>
-    <a href="#">Electronics</a>
-    <a href="#">Beauty</a>
-    <a href="#">Lifestyle</a>
+    <a href="{{ route('categories.show', 'fashion') }}">Fashion</a>
+    <a href="{{ route('categories.show', 'electronics') }}">Electronics</a>
+    <a href="{{ route('categories.show', 'beauty') }}">Beauty</a>
+    <a href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
 </div>
 
         </div>
