@@ -27,6 +27,26 @@ class ProductController extends Controller
             ->paginate(12),
     ]);
 }
+
+
+public function show(Product $product): View
+{
+    abort_unless($product->status, 404);
+
+    return view('frontend.products.show', [
+        'product' => $product,
+        'relatedProducts' => Product::query()
+            ->where('status', true)
+            ->where('id', '!=', $product->id)
+            ->where('category_name', $product->category_name)
+            ->orderBy('sort_order')
+            ->orderBy('name')
+            ->limit(4)
+            ->get(),
+    ]);
+}
+
+
     public function edit(): View
     {
         return view('admin.products.edit', [
