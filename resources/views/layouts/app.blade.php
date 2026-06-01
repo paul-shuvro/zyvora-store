@@ -876,6 +876,95 @@
 .zyvora-brand-card:hover h4{
     color:#fff;
 }
+/* ================================
+   NEWSLETTER SECTION
+================================ */
+
+.zyvora-newsletter-section{
+    padding:20px 0 90px;
+}
+
+.zyvora-newsletter-box{
+    background:#111;
+    border-radius:26px;
+    padding:65px;
+    color:#fff;
+    box-shadow:0 18px 45px rgba(0,0,0,0.18);
+}
+
+.zyvora-newsletter-subtitle{
+    display:inline-block;
+    background:#ff6600;
+    padding:8px 18px;
+    border-radius:30px;
+    font-size:14px;
+    font-weight:800;
+    margin-bottom:18px;
+}
+
+.zyvora-newsletter-box h2{
+    font-size:44px;
+    font-weight:900;
+    margin-bottom:16px;
+}
+
+.zyvora-newsletter-box p{
+    color:#ddd;
+    font-size:17px;
+    margin:0;
+}
+
+.zyvora-newsletter-form{
+    display:flex;
+    background:#fff;
+    padding:8px;
+    border-radius:60px;
+}
+
+.zyvora-newsletter-form input{
+    flex:1;
+    border:none;
+    outline:none;
+    padding:0 22px;
+    font-size:16px;
+    border-radius:60px;
+}
+
+.zyvora-newsletter-form button{
+    border:none;
+    background:#ff6600;
+    color:#fff;
+    padding:16px 34px;
+    border-radius:50px;
+    font-weight:800;
+    transition:0.3s ease;
+}
+
+.zyvora-newsletter-form button:hover{
+    background:#111;
+}
+
+@media(max-width:768px){
+
+    .zyvora-newsletter-box{
+        padding:45px 25px;
+    }
+
+    .zyvora-newsletter-box h2{
+        font-size:32px;
+    }
+
+    .zyvora-newsletter-form{
+        flex-direction:column;
+        border-radius:18px;
+        gap:10px;
+    }
+
+    .zyvora-newsletter-form input{
+        height:52px;
+    }
+
+}
     </style>
 </head>
 <body>
