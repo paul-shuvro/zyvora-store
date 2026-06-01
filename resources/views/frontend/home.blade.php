@@ -177,8 +177,8 @@
 
         <div class="text-center mt-5">
 
-            <a href="#" class="zyvora-view-all-btn">
-                View All Products
+            <a href="{{ route('products.index') }}" class="zyvora-view-all-btn">
+                      View All Products
             </a>
 
         </div>
