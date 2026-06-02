@@ -82,13 +82,18 @@ public function search(Request $request): View
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
-            'products' => ['required', 'array'],
             'products.*.name' => ['required', 'string', 'max:255'],
             'products.*.category_name' => ['required', 'string', 'max:255'],
+            'products.*.sku' => ['nullable', 'string', 'max:255'],
+            'products.*.brand' => ['nullable', 'string', 'max:255'],
+            'products.*.short_description' => ['nullable', 'string', 'max:255'],
+            'products.*.description' => ['nullable', 'string', 'max:2000'],
+            'products.*.stock_quantity' => ['required', 'integer', 'min:0'],
             'products.*.price' => ['required', 'numeric', 'min:0'],
             'products.*.old_price' => ['nullable', 'numeric', 'min:0'],
             'products.*.rating' => ['required', 'numeric', 'min:0', 'max:5'],
             'products.*.sort_order' => ['required', 'integer', 'min:0'],
+            'products.*.featured' => ['nullable', 'boolean'],
             'products.*.is_trending' => ['nullable', 'boolean'],
             'images' => ['nullable', 'array'],
             'images.*' => self::IMAGE_RULES,
