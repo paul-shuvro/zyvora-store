@@ -1,1 +1,88 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
+
+.pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.page-item .page-link {
+    min-width: 44px;
+    height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(17, 17, 17, 0.1);
+    border-radius: 999px;
+    background: #fff;
+    color: #111;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.08);
+    transition: 0.25s ease;
+}
+
+.page-item:first-child .page-link,
+.page-item:last-child .page-link {
+    min-width: 104px;
+    padding: 0 20px;
+}
+
+.page-item .page-link:hover {
+    border-color: #ff6600;
+    background: #ff6600;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.page-item.active .page-link {
+    border-color: #111;
+    background: #111;
+    color: #fff;
+}
+
+.page-item.disabled .page-link {
+    border-color: rgba(17, 17, 17, 0.08);
+    background: rgba(255, 255, 255, 0.58);
+    color: #9a9a9a;
+    box-shadow: none;
+    transform: none;
+}
+
+.pagination + p,
+nav[role="navigation"] p {
+    margin: 14px 0 0;
+    color: #666;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+}
+
+nav[role="navigation"] > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@media (max-width: 576px) {
+    .pagination {
+        gap: 6px;
+        flex-wrap: wrap;
+    }
+
+    .page-item .page-link {
+        min-width: 38px;
+        height: 38px;
+        font-size: 14px;
+    }
+
+    .page-item:first-child .page-link,
+    .page-item:last-child .page-link {
+        min-width: 88px;
+        padding: 0 14px;
+    }
+}
