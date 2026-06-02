@@ -32,7 +32,9 @@
                 <div class="header-icons">
 
                     <a href="#">
-                        <i class="bi bi-person"></i>
+                        <img src="{{ asset('assets/images/account-icon.svg') }}"
+                             alt="Account"
+                             class="header-account-icon">
                     </a>
 
                     <a href="#">
