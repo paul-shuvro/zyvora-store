@@ -79,7 +79,42 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>
+                                <div class="row g-3">
+    <div class="col-6">
+        <label for="product_{{ $product->id }}_sku" class="form-label fw-bold">SKU</label>
+        <input type="text"
+               name="products[{{ $product->id }}][sku]"
+               id="product_{{ $product->id }}_sku"
+               value="{{ old("products.{$product->id}.sku", $product->sku) }}"
+               class="form-control @error("products.{$product->id}.sku") is-invalid @enderror">
+    </div>
 
+    <div class="col-6">
+        <label for="product_{{ $product->id }}_brand" class="form-label fw-bold">Brand</label>
+        <input type="text"
+               name="products[{{ $product->id }}][brand]"
+               id="product_{{ $product->id }}_brand"
+               value="{{ old("products.{$product->id}.brand", $product->brand) }}"
+               class="form-control @error("products.{$product->id}.brand") is-invalid @enderror">
+    </div>
+</div>
+
+<div class="mb-3 mt-3">
+    <label for="product_{{ $product->id }}_short_description" class="form-label fw-bold">Short Description</label>
+    <input type="text"
+           name="products[{{ $product->id }}][short_description]"
+           id="product_{{ $product->id }}_short_description"
+           value="{{ old("products.{$product->id}.short_description", $product->short_description) }}"
+           class="form-control @error("products.{$product->id}.short_description") is-invalid @enderror">
+</div>
+
+<div class="mb-3">
+    <label for="product_{{ $product->id }}_description" class="form-label fw-bold">Description</label>
+    <textarea name="products[{{ $product->id }}][description]"
+              id="product_{{ $product->id }}_description"
+              rows="3"
+              class="form-control @error("products.{$product->id}.description") is-invalid @enderror">{{ old("products.{$product->id}.description", $product->description) }}</textarea>
+</div>
                                 <div class="row g-3">
                                     <div class="col-6">
                                         <label for="product_{{ $product->id }}_price" class="form-label fw-bold">Price</label>
