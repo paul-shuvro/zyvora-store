@@ -28,20 +28,30 @@
 
             <div class="col-lg-6">
                 <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
-    <span class="zyvora-section-subtitle mb-0">
-        {{ $product->category_name }}
-    </span>
+                    <span class="zyvora-section-subtitle mb-0">
+                        {{ $product->category_name }}
+                    </span>
 
-    @if ($product->featured)
-        <span class="zyvora-section-subtitle mb-0">
-            Featured
-        </span>
-    @endif
-</div>
+                    @if ($product->featured)
+                        <span class="zyvora-section-subtitle mb-0">
+                            Featured
+                        </span>
+                    @endif
 
-<h1 class="zyvora-section-title text-start mb-3">
-    {{ $product->name }}
-</h1>
+                    @if ($product->stock_quantity > 0)
+                        <span class="zyvora-section-subtitle mb-0 bg-success">
+                            In Stock
+                        </span>
+                    @else
+                        <span class="zyvora-section-subtitle mb-0 bg-danger">
+                            Out of Stock
+                        </span>
+                    @endif
+                </div>
+
+                <h1 class="zyvora-section-title text-start mb-3">
+                    {{ $product->name }}
+                </h1>
 
                 <div class="zyvora-product-rating mb-3">
                     @for ($star = 1; $star <= 5; $star++)
@@ -69,26 +79,78 @@
                 </div>
 
                 @if ($product->short_description)
-    <p class="zyvora-section-text text-start mx-0 mb-4">
-        {{ $product->short_description }}
-    </p>
-@else
-    <p class="zyvora-section-text text-start mx-0 mb-4">
-        Discover {{ $product->name }} from Zyvora's premium {{ $product->category_name }} collection.
-    </p>
-@endif
+                    <p class="zyvora-section-text text-start mx-0 mb-4">
+                        {{ $product->short_description }}
+                    </p>
+                @else
+                    <p class="zyvora-section-text text-start mx-0 mb-4">
+                        Discover {{ $product->name }} from Zyvora's premium {{ $product->category_name }} collection.
+                    </p>
+                @endif
+
+                <div class="row g-3 mb-4">
+                    @if ($product->brand)
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-white border rounded">
+                                <div class="text-muted small">Brand</div>
+                                <div class="fw-bold">{{ $product->brand }}</div>
+                            </div>
+                        </div>
+                    @endif
+
+                    @if ($product->sku)
+                        <div class="col-sm-6">
+                            <div class="p-3 bg-white border rounded">
+                                <div class="text-muted small">SKU</div>
+                                <div class="fw-bold">{{ $product->sku }}</div>
+                            </div>
+                        </div>
+                    @endif
+
+                    <div class="col-sm-6">
+                        <div class="p-3 bg-white border rounded">
+                            <div class="text-muted small">Availability</div>
+
+                            @if ($product->stock_quantity > 0)
+                                <div class="fw-bold text-success">
+                                    In Stock ({{ $product->stock_quantity }})
+                                </div>
+                            @else
+                                <div class="fw-bold text-danger">
+                                    Out of Stock
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
 
                 <div class="d-flex flex-wrap gap-3 mb-4">
-                    <a href="#" class="zyvora-cart-btn px-4">
-                        <i class="bi bi-cart3"></i>
-                        Add to Cart
-                    </a>
+                    @if ($product->stock_quantity > 0)
+                        <a href="#" class="zyvora-cart-btn px-4">
+                            <i class="bi bi-cart3"></i>
+                            Add to Cart
+                        </a>
+                    @else
+                        <span class="zyvora-cart-btn px-4 bg-secondary">
+                            <i class="bi bi-cart3"></i>
+                            Out of Stock
+                        </span>
+                    @endif
 
                     <a href="#" class="zyvora-btn-light px-4">
                         <i class="bi bi-heart"></i>
                         Wishlist
                     </a>
                 </div>
+
+                @if ($product->description)
+                    <div class="mb-4">
+                        <h2 class="h5 fw-bold mb-2">Product Details</h2>
+                        <p class="text-muted lh-lg mb-0">
+                            {{ $product->description }}
+                        </p>
+                    </div>
+                @endif
 
                 <a href="{{ route('products.index') }}" class="zyvora-view-all-btn">
                     Back to Products
