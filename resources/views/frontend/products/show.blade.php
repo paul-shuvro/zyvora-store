@@ -126,10 +126,14 @@
 
                 <div class="d-flex flex-wrap gap-3 mb-4">
                     @if ($product->stock_quantity > 0)
-                        <a href="#" class="zyvora-cart-btn px-4">
-                            <i class="bi bi-cart3"></i>
-                            Add to Cart
-                        </a>
+                        <form action="{{ route('cart.store', $product) }}" method="POST">
+                            @csrf
+
+                            <button type="submit" class="zyvora-cart-btn px-4">
+                                <i class="bi bi-cart3"></i>
+                                Add to Cart
+                            </button>
+                        </form>
                     @else
                         <span class="zyvora-cart-btn px-4 bg-secondary">
                             <i class="bi bi-cart3"></i>
