@@ -31,7 +31,7 @@ class CategorySeeder extends Seeder
                 'name' => 'Beauty',
                 'slug' => 'beauty',
                 'image' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=1200',
-                'product_count' => 60,
+                'product_count' => 50,
                 'sort_order' => 3,
             ],
             [
@@ -40,6 +40,14 @@ class CategorySeeder extends Seeder
                 'image' => 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200',
                 'product_count' => 90,
                 'sort_order' => 4,
+            ],
+            [
+                'name' => 'Kits',
+                'slug' => 'kits',
+                'image' => null,
+                'product_count' => 50,
+                'sort_order' => 7,
+                'status' => false,
             ],
             [
                 'name' => 'Home & Living',
@@ -60,7 +68,7 @@ class CategorySeeder extends Seeder
         foreach ($categories as $category) {
             Category::query()->updateOrCreate(
                 ['slug' => $category['slug']],
-                $category + ['status' => true],
+                $category + ['status' => ($category['status'] ?? true)],
             );
         }
     }
