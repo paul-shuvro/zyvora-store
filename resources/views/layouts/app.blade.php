@@ -370,6 +370,10 @@
     transition:0.7s ease;
 }
 
+.zyvora-side-img-fashion{
+    object-position:center 24%;
+}
+
 .zyvora-side-banner:hover .zyvora-side-img{
     transform:scale(1.08);
 }
