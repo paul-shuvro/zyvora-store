@@ -36,11 +36,15 @@
                     </a>
 
                     <a href="#">
-                        <i class="bi bi-heart"></i>
+                        <img src="{{ asset('assets/images/wishlist-icon.svg') }}"
+                             alt="Wishlist"
+                             class="header-wishlist-icon">
                     </a>
 
                     <a href="#">
-                        <i class="bi bi-cart3"></i>
+                        <img src="{{ asset('assets/images/cart-icon.svg') }}"
+                             alt="Cart"
+                             class="header-cart-icon">
                     </a>
 
                 </div>
