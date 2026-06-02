@@ -78,6 +78,28 @@
             margin-left:20px;
         }
 
+        .header-cart-link{
+            position:relative;
+            display:inline-block;
+        }
+
+        .header-cart-count{
+            position:absolute;
+            top:-8px;
+            right:-10px;
+            min-width:20px;
+            height:20px;
+            padding:0 6px;
+            border-radius:999px;
+            background:#ff6600;
+            color:#fff;
+            border:2px solid #F3EFD9;
+            font-size:12px;
+            font-weight:900;
+            line-height:16px;
+            text-align:center;
+        }
+
         .header-cart-icon{
             width:38px;
             height:38px;
@@ -783,13 +805,209 @@
     color:#fff;
     padding:13px 20px;
     border-radius:40px;
+    border:0;
     font-weight:800;
     transition:0.3s ease;
+    width:100%;
 }
 
 .zyvora-cart-btn:hover{
     background:#ff6600;
     color:#fff;
+}
+
+.zyvora-cart-form{
+    margin:0;
+}
+
+.zyvora-flash-wrap{
+    position:fixed;
+    top:18px;
+    right:18px;
+    z-index:10000;
+    display:grid;
+    gap:10px;
+    max-width:min(360px, calc(100vw - 36px));
+}
+
+.zyvora-flash{
+    padding:14px 18px;
+    border-radius:14px;
+    background:#111;
+    color:#fff;
+    font-size:15px;
+    font-weight:800;
+    box-shadow:0 18px 40px rgba(0,0,0,.18);
+}
+
+.zyvora-flash-error{
+    background:#b42318;
+}
+
+.zyvora-cart-page{
+    padding:70px 0;
+}
+
+.zyvora-cart-panel{
+    display:grid;
+    grid-template-columns:1fr 360px;
+    gap:26px;
+    align-items:start;
+}
+
+.zyvora-cart-items,
+.zyvora-cart-summary{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:18px;
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+}
+
+.zyvora-cart-item{
+    display:grid;
+    grid-template-columns:110px 1fr auto;
+    gap:18px;
+    padding:20px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.zyvora-cart-item:last-child{
+    border-bottom:0;
+}
+
+.zyvora-cart-item-image{
+    width:110px;
+    height:110px;
+    border-radius:14px;
+    overflow:hidden;
+    background:#f4f4f4;
+}
+
+.zyvora-cart-item-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.zyvora-cart-item-title{
+    font-size:20px;
+    font-weight:900;
+    margin:0 0 8px;
+    color:#111;
+}
+
+.zyvora-cart-item-meta{
+    color:#666;
+    font-size:14px;
+    font-weight:700;
+    margin-bottom:12px;
+}
+
+.zyvora-cart-actions{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    align-items:center;
+}
+
+.zyvora-cart-quantity{
+    width:86px;
+    height:42px;
+    border:1px solid rgba(0,0,0,.14);
+    border-radius:12px;
+    padding:0 12px;
+    font-weight:800;
+}
+
+.zyvora-cart-update,
+.zyvora-cart-remove{
+    border:0;
+    border-radius:999px;
+    padding:10px 16px;
+    font-size:13px;
+    font-weight:900;
+}
+
+.zyvora-cart-update{
+    background:#111;
+    color:#fff;
+}
+
+.zyvora-cart-remove{
+    background:#f4e7df;
+    color:#b42318;
+}
+
+.zyvora-cart-item-price{
+    text-align:right;
+    min-width:120px;
+}
+
+.zyvora-cart-item-price strong{
+    display:block;
+    color:#111;
+    font-size:20px;
+}
+
+.zyvora-cart-item-price span{
+    color:#666;
+    font-size:13px;
+    font-weight:700;
+}
+
+.zyvora-cart-summary{
+    padding:24px;
+    position:sticky;
+    top:18px;
+}
+
+.zyvora-cart-summary-row{
+    display:flex;
+    justify-content:space-between;
+    gap:18px;
+    padding:13px 0;
+    border-bottom:1px solid rgba(0,0,0,.08);
+    font-weight:800;
+}
+
+.zyvora-cart-summary-total{
+    font-size:24px;
+    color:#ff6600;
+    border-bottom:0;
+}
+
+.zyvora-empty-cart{
+    background:#fff;
+    border-radius:18px;
+    padding:60px 24px;
+    text-align:center;
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+}
+
+@media(max-width:991px){
+    .zyvora-cart-panel{
+        grid-template-columns:1fr;
+    }
+
+    .zyvora-cart-summary{
+        position:static;
+    }
+}
+
+@media(max-width:576px){
+    .zyvora-cart-item{
+        grid-template-columns:88px 1fr;
+    }
+
+    .zyvora-cart-item-image{
+        width:88px;
+        height:88px;
+    }
+
+    .zyvora-cart-item-price{
+        grid-column:1 / -1;
+        text-align:left;
+    }
 }
 
 .zyvora-view-all-btn{
@@ -1027,6 +1245,16 @@
 
 <div class="zyvora-page-loader" data-page-loader aria-hidden="true">
     <img src="{{ asset('assets/images/refresh-icon.svg') }}" alt="">
+</div>
+
+<div class="zyvora-flash-wrap">
+    @if (session('success'))
+        <div class="zyvora-flash">{{ session('success') }}</div>
+    @endif
+
+    @if (session('error'))
+        <div class="zyvora-flash zyvora-flash-error">{{ session('error') }}</div>
+    @endif
 </div>
 
 @include('partials.header')
