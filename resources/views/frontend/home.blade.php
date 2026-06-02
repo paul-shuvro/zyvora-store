@@ -65,7 +65,7 @@
                 <div class="zyvora-side-banner">
                     <img src="{{ $heroSection->imageUrl('fashion_image') }}"
                          alt="Fashion"
-                         class="zyvora-side-img">
+                         class="zyvora-side-img zyvora-side-img-fashion">
 
                     <div class="zyvora-side-overlay"></div>
 
