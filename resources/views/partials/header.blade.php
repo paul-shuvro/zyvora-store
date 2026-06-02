@@ -43,10 +43,18 @@
                              class="header-wishlist-icon">
                     </a>
 
-                    <a href="#">
+                    <a href="{{ route('cart.index') }}" class="header-cart-link">
                         <img src="{{ asset('assets/images/cart-icon.svg') }}"
                              alt="Cart"
                              class="header-cart-icon">
+
+                        @php
+                            $cartCount = collect(session('cart', []))->sum();
+                        @endphp
+
+                        @if ($cartCount > 0)
+                            <span class="header-cart-count">{{ $cartCount }}</span>
+                        @endif
                     </a>
 
                 </div>
