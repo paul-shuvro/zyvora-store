@@ -1,5 +1,30 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
+:root {
+    --zyvora-heading-font: 'Playfair Display', Georgia, serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.zyvora-hero-content h1,
+.zyvora-side-content h3,
+.zyvora-section-title,
+.zyvora-section-subtitle,
+.zyvora-category-content h3,
+.zyvora-product-title,
+.zyvora-promo-content h2,
+.zyvora-brand-card h4,
+.zyvora-newsletter-box h2,
+.footer-brand h2,
+.site-footer h5,
+.follow-title {
+    font-family: var(--zyvora-heading-font);
+}
+
 .pagination {
     display: flex;
     align-items: center;
