@@ -1,0 +1,245 @@
+@extends('layouts.app')
+
+@section('content')
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
+            <div>
+                <h1 class="h3 fw-bold mb-1">{{ $formTitle }}</h1>
+                <p class="text-muted mb-0">Add or update product details, pricing, stock, and image.</p>
+            </div>
+
+            <div class="d-flex gap-2">
+                <a href="{{ route('admin.products.edit') }}" class="btn btn-outline-secondary">
+                    Products
+                </a>
+
+                @if ($product->exists)
+                    <a href="{{ route('products.show', $product) }}" class="btn btn-outline-dark">
+                        View Product
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                Please check the product details and upload a valid image file up to 4MB.
+            </div>
+        @endif
+
+        <form action="{{ $formAction }}" method="POST" enctype="multipart/form-data">
+            @csrf
+
+            @if ($formMethod !== 'POST')
+                @method($formMethod)
+            @endif
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card">
+                        @if ($product->imageUrl())
+                            <img src="{{ $product->imageUrl() }}"
+                                 class="card-img-top object-fit-cover"
+                                 style="height: 260px;"
+                                 alt="{{ $product->name }} preview">
+                        @else
+                            <div class="card-img-top d-flex align-items-center justify-content-center text-center text-muted bg-light px-3"
+                                 style="height: 260px;">
+                                No product image uploaded
+                            </div>
+                        @endif
+
+                        <div class="card-body">
+                            <label for="image" class="form-label fw-bold">Product Image</label>
+                            <input type="file"
+                                   name="image"
+                                   id="image"
+                                   class="form-control @error('image') is-invalid @enderror"
+                                   accept="image/*">
+                            @error('image')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="name" class="form-label fw-bold">Product Title</label>
+                                    <input type="text"
+                                           name="name"
+                                           id="name"
+                                           value="{{ old('name', $product->name) }}"
+                                           class="form-control @error('name') is-invalid @enderror">
+                                    @error('name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="category_name" class="form-label fw-bold">Category Label</label>
+                                    <input type="text"
+                                           name="category_name"
+                                           id="category_name"
+                                           value="{{ old('category_name', $product->category_name) }}"
+                                           class="form-control @error('category_name') is-invalid @enderror">
+                                    @error('category_name')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="sku" class="form-label fw-bold">SKU</label>
+                                    <input type="text"
+                                           name="sku"
+                                           id="sku"
+                                           value="{{ old('sku', $product->sku) }}"
+                                           class="form-control @error('sku') is-invalid @enderror">
+                                    @error('sku')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="brand" class="form-label fw-bold">Brand</label>
+                                    <input type="text"
+                                           name="brand"
+                                           id="brand"
+                                           value="{{ old('brand', $product->brand) }}"
+                                           class="form-control @error('brand') is-invalid @enderror">
+                                    @error('brand')
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="short_description" class="form-label fw-bold">Short Description</label>
+                                    <input type="text"
+                                           name="short_description"
+                                           id="short_description"
+                                           value="{{ old('short_description', $product->short_description) }}"
+                                           class="form-control @error('short_description') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="description" class="form-label fw-bold">Description</label>
+                                    <textarea name="description"
+                                              id="description"
+                                              rows="5"
+                                              class="form-control @error('description') is-invalid @enderror">{{ old('description', $product->description) }}</textarea>
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="price" class="form-label fw-bold">Price</label>
+                                    <input type="number"
+                                           min="0"
+                                           step="0.01"
+                                           name="price"
+                                           id="price"
+                                           value="{{ old('price', $product->price) }}"
+                                           class="form-control @error('price') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="old_price" class="form-label fw-bold">Old Price</label>
+                                    <input type="number"
+                                           min="0"
+                                           step="0.01"
+                                           name="old_price"
+                                           id="old_price"
+                                           value="{{ old('old_price', $product->old_price) }}"
+                                           class="form-control @error('old_price') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label for="stock_quantity" class="form-label fw-bold">Stock</label>
+                                    <input type="number"
+                                           min="0"
+                                           name="stock_quantity"
+                                           id="stock_quantity"
+                                           value="{{ old('stock_quantity', $product->stock_quantity) }}"
+                                           class="form-control @error('stock_quantity') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="rating" class="form-label fw-bold">Rating</label>
+                                    <input type="number"
+                                           min="0"
+                                           max="5"
+                                           step="0.1"
+                                           name="rating"
+                                           id="rating"
+                                           value="{{ old('rating', $product->rating) }}"
+                                           class="form-control @error('rating') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="sort_order" class="form-label fw-bold">Order</label>
+                                    <input type="number"
+                                           min="0"
+                                           name="sort_order"
+                                           id="sort_order"
+                                           value="{{ old('sort_order', $product->sort_order) }}"
+                                           class="form-control @error('sort_order') is-invalid @enderror">
+                                </div>
+
+                                <div class="col-12 d-flex flex-wrap gap-4">
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox"
+                                               name="status"
+                                               value="1"
+                                               id="status"
+                                               class="form-check-input"
+                                               @checked(old('status', $product->status))>
+                                        <label for="status" class="form-check-label">
+                                            Active product
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox"
+                                               name="featured"
+                                               value="1"
+                                               id="featured"
+                                               class="form-check-input"
+                                               @checked(old('featured', $product->featured))>
+                                        <label for="featured" class="form-check-label">
+                                            Mark as Featured
+                                        </label>
+                                    </div>
+
+                                    <div class="form-check form-switch">
+                                        <input type="checkbox"
+                                               name="is_trending"
+                                               value="1"
+                                               id="is_trending"
+                                               class="form-check-input"
+                                               @checked(old('is_trending', $product->is_trending))>
+                                        <label for="is_trending" class="form-check-label">
+                                            Show in Trending Products
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 d-flex gap-3">
+                        <button type="submit" class="btn btn-dark px-4">
+                            Save Product
+                        </button>
+
+                        <a href="{{ route('admin.products.edit') }}" class="btn btn-outline-secondary px-4">
+                            Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+@endsection
