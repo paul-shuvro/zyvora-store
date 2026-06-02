@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" role="img" aria-labelledby="wishlistIconTitle">
+  <title id="wishlistIconTitle">Wishlist</title>
+  <defs>
+    <linearGradient id="phoneFrame" x1="58" y1="32" x2="302" y2="332" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ff7878"/>
+      <stop offset="1" stop-color="#ff4f67"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#111" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+    <path d="M95 24h152c32 0 57 26 54 58l-19 230c-2 20-18 36-38 36H86c-25 0-44-22-41-47L68 58c2-20 17-34 37-34Z" fill="url(#phoneFrame)"/>
+    <path d="M119 47h119c8 0 14 6 13 14l-2 22c-1 8-8 14-16 14H104c-8 0-14-6-13-14l2-22c1-8 8-14 16-14Z" fill="#2b2b2b"/>
+    <path d="M89 92h190l-21 250H67L89 92Z" fill="#2f2f2f"/>
+    <path d="M93 123h175l-17 205H76l17-205Z" fill="#ffc857"/>
+    <path d="M260 95c-22 0-29 18-29 18s-4-18-25-18h-8l-5 42h66l5-42h-4Z" fill="#fff4df" stroke="none"/>
+    <path d="M94 98h45l-3 37H90zM143 98h45l-3 37h-45zM191 98h45l-3 37h-45zM240 98h45l-3 37h-45z" fill="#ff5f66"/>
+    <path d="M116 169h63l-7 61h-63z" fill="#5aa2ff"/>
+    <path d="M109 247h63l-7 61h-63z" fill="#5aa2ff"/>
+    <path d="M100 305h63l-4 34h-63z" fill="#ff6875"/>
+    <path d="M191 171h78M187 197h69M184 224h53M181 257h77M178 284h76M174 314h56" stroke="#fff" stroke-width="14"/>
+    <path d="M128 179c9-12 28-12 36 0l-7 28h-44l15-28Z" fill="#67a8ff"/>
+    <path d="M119 261c12-10 31-10 42 0l-3 34h-45l6-34Z" fill="#ffbf43"/>
+    <path d="M115 326c9-14 35-14 45 0l-2 20h-48l5-20Z" fill="#222"/>
+    <path d="M292 182h14M287 224h14M283 266h14" stroke="#222"/>
+  </g>
+  <g>
+    <circle cx="267" cy="282" r="61" fill="#fff8e8" stroke="#fff1d3" stroke-width="8"/>
+    <path d="M267 307c-28-19-43-34-43-53 0-15 11-26 26-26 9 0 16 5 21 12 5-7 13-12 22-12 15 0 26 11 26 26 0 19-16 34-52 53Z" fill="#ff6c74"/>
+  </g>
+</svg>
