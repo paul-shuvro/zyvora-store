@@ -85,11 +85,49 @@
             vertical-align:middle;
         }
 
+        .header-account-icon{
+            width:38px;
+            height:38px;
+            object-fit:contain;
+            vertical-align:middle;
+        }
+
         .header-wishlist-icon{
             width:38px;
             height:38px;
             object-fit:contain;
             vertical-align:middle;
+        }
+
+        .zyvora-page-loader{
+            position:fixed;
+            inset:0;
+            z-index:9999;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            background:rgba(243,239,217,.86);
+            backdrop-filter:blur(5px);
+            transition:opacity .22s ease, visibility .22s ease;
+        }
+
+        .zyvora-page-loader.is-hidden{
+            opacity:0;
+            visibility:hidden;
+            pointer-events:none;
+        }
+
+        .zyvora-page-loader img{
+            width:78px;
+            height:78px;
+            object-fit:contain;
+            animation:zyvora-refresh-spin 1s linear infinite;
+        }
+
+        @keyframes zyvora-refresh-spin{
+            to{
+                transform:rotate(360deg);
+            }
         }
 
         .navbar-area{
@@ -986,6 +1024,10 @@
     </style>
 </head>
 <body>
+
+<div class="zyvora-page-loader" data-page-loader aria-hidden="true">
+    <img src="{{ asset('assets/images/refresh-icon.svg') }}" alt="">
+</div>
 
 @include('partials.header')
 
