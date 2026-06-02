@@ -6,6 +6,8 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class ProductController extends Controller
@@ -68,66 +70,164 @@ class ProductController extends Controller
         ]);
     }
 
-    public function edit(): View
+    public function edit(Request $request): View
     {
+        $search = trim((string) $request->query('search'));
+        $category = trim((string) $request->query('category'));
+
         return view('admin.products.edit', [
             'products' => Product::query()
+                ->when($search !== '', function ($query) use ($search) {
+                    $query->where(function ($searchQuery) use ($search) {
+                        $searchQuery
+                            ->where('name', 'like', "%{$search}%")
+                            ->orWhere('sku', 'like', "%{$search}%")
+                            ->orWhere('brand', 'like', "%{$search}%");
+                    });
+                })
+                ->when($category !== '', fn ($query) => $query->where('category_name', $category))
                 ->orderBy('sort_order')
                 ->orderBy('name')
-                ->get(),
+                ->paginate(15)
+                ->withQueryString(),
+            'categories' => Product::query()
+                ->whereNotNull('category_name')
+                ->distinct()
+                ->orderBy('category_name')
+                ->pluck('category_name'),
+            'search' => $search,
+            'selectedCategory' => $category,
         ]);
     }
 
-    public function update(Request $request): RedirectResponse
+    public function create(): View
     {
-        $validated = $request->validate([
-            'products.*.name' => ['required', 'string', 'max:255'],
-            'products.*.category_name' => ['required', 'string', 'max:255'],
-            'products.*.sku' => ['nullable', 'string', 'max:255'],
-            'products.*.brand' => ['nullable', 'string', 'max:255'],
-            'products.*.short_description' => ['nullable', 'string', 'max:255'],
-            'products.*.description' => ['nullable', 'string', 'max:2000'],
-            'products.*.stock_quantity' => ['required', 'integer', 'min:0'],
-            'products.*.price' => ['required', 'numeric', 'min:0'],
-            'products.*.old_price' => ['nullable', 'numeric', 'min:0'],
-            'products.*.rating' => ['required', 'numeric', 'min:0', 'max:5'],
-            'products.*.sort_order' => ['required', 'integer', 'min:0'],
-            'products.*.featured' => ['nullable', 'boolean'],
-            'products.*.is_trending' => ['nullable', 'boolean'],
-            'images' => ['nullable', 'array'],
-            'images.*' => self::IMAGE_RULES,
+        return view('admin.products.form', [
+            'product' => new Product([
+                'price' => 0,
+                'rating' => 5,
+                'stock_quantity' => 0,
+                'sort_order' => 0,
+                'status' => true,
+            ]),
+            'formTitle' => 'Create Product',
+            'formAction' => route('admin.products.store'),
+            'formMethod' => 'POST',
         ]);
+    }
 
-        foreach ($validated['products'] as $productId => $productData) {
-            $product = Product::query()->findOrFail($productId);
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate($this->productRules());
+        $product = new Product($this->productData($validated));
+        $product->slug = $this->uniqueSlug($validated['name']);
 
-            $product->fill([
-                'name' => $productData['name'],
-                'category_name' => $productData['category_name'],
-                'sku' => $productData['sku'] ?? null,
-                'brand' => $productData['brand'] ?? null,
-                'short_description' => $productData['short_description'] ?? null,
-                'description' => $productData['description'] ?? null,
-                'stock_quantity' => $productData['stock_quantity'],
-                'price' => $productData['price'],
-                'old_price' => $productData['old_price'] ?? null,
-                'rating' => $productData['rating'],
-                'sort_order' => $productData['sort_order'],
-                'featured' => (bool) ($productData['featured'] ?? false),
-                'is_trending' => (bool) ($productData['is_trending'] ?? false),
-            ]);
-
-            if ($request->hasFile("images.$productId")) {
-                if ($product->hasLocalImage()) {
-                    Storage::disk('public')->delete($product->image);
-                }
-
-                $product->image = $request->file("images.$productId")->store('products', 'public');
-            }
-
-            $product->save();
+        if ($request->hasFile('image')) {
+            $product->image = $request->file('image')->store('products', 'public');
         }
 
-        return back()->with('success', 'Products updated successfully.');
+        $product->save();
+
+        return redirect()
+            ->route('admin.products.edit')
+            ->with('success', 'Product created successfully.');
+    }
+
+    public function editProduct(Product $product): View
+    {
+        return view('admin.products.form', [
+            'product' => $product,
+            'formTitle' => 'Edit Product',
+            'formAction' => route('admin.products.update', $product),
+            'formMethod' => 'PUT',
+        ]);
+    }
+
+    public function update(Request $request, Product $product): RedirectResponse
+    {
+        $validated = $request->validate($this->productRules($product));
+        $product->fill($this->productData($validated));
+
+        if ($request->hasFile('image')) {
+            if ($product->hasLocalImage()) {
+                Storage::disk('public')->delete($product->image);
+            }
+
+            $product->image = $request->file('image')->store('products', 'public');
+        }
+
+        $product->save();
+
+        return redirect()
+            ->route('admin.products.edit')
+            ->with('success', 'Product updated successfully.');
+    }
+
+    public function destroy(Product $product): RedirectResponse
+    {
+        if ($product->hasLocalImage()) {
+            Storage::disk('public')->delete($product->image);
+        }
+
+        $product->delete();
+
+        return redirect()
+            ->route('admin.products.edit')
+            ->with('success', 'Product deleted successfully.');
+    }
+
+    private function productRules(?Product $product = null): array
+    {
+        return [
+            'name' => ['required', 'string', 'max:255'],
+            'category_name' => ['required', 'string', 'max:255'],
+            'sku' => ['nullable', 'string', 'max:255', Rule::unique('products', 'sku')->ignore($product?->id)],
+            'brand' => ['nullable', 'string', 'max:255'],
+            'short_description' => ['nullable', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:2000'],
+            'stock_quantity' => ['required', 'integer', 'min:0'],
+            'price' => ['required', 'numeric', 'min:0'],
+            'old_price' => ['nullable', 'numeric', 'min:0'],
+            'rating' => ['required', 'numeric', 'min:0', 'max:5'],
+            'sort_order' => ['required', 'integer', 'min:0'],
+            'featured' => ['nullable', 'boolean'],
+            'is_trending' => ['nullable', 'boolean'],
+            'status' => ['nullable', 'boolean'],
+            'image' => self::IMAGE_RULES,
+        ];
+    }
+
+    private function productData(array $validated): array
+    {
+        return [
+            'name' => $validated['name'],
+            'category_name' => $validated['category_name'],
+            'sku' => $validated['sku'] ?? null,
+            'brand' => $validated['brand'] ?? null,
+            'short_description' => $validated['short_description'] ?? null,
+            'description' => $validated['description'] ?? null,
+            'stock_quantity' => $validated['stock_quantity'],
+            'price' => $validated['price'],
+            'old_price' => $validated['old_price'] ?? null,
+            'rating' => $validated['rating'],
+            'sort_order' => $validated['sort_order'],
+            'featured' => (bool) ($validated['featured'] ?? false),
+            'is_trending' => (bool) ($validated['is_trending'] ?? false),
+            'status' => (bool) ($validated['status'] ?? false),
+        ];
+    }
+
+    private function uniqueSlug(string $name): string
+    {
+        $baseSlug = Str::slug($name) ?: 'product';
+        $slug = $baseSlug;
+        $counter = 2;
+
+        while (Product::query()->where('slug', $slug)->exists()) {
+            $slug = "{$baseSlug}-{$counter}";
+            $counter++;
+        }
+
+        return $slug;
     }
 }
