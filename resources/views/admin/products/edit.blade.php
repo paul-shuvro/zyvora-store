@@ -80,41 +80,41 @@
                                     @enderror
                                 </div>
                                 <div class="row g-3">
-    <div class="col-6">
-        <label for="product_{{ $product->id }}_sku" class="form-label fw-bold">SKU</label>
-        <input type="text"
-               name="products[{{ $product->id }}][sku]"
-               id="product_{{ $product->id }}_sku"
-               value="{{ old("products.{$product->id}.sku", $product->sku) }}"
-               class="form-control @error("products.{$product->id}.sku") is-invalid @enderror">
-    </div>
+                                    <div class="col-6">
+                                        <label for="product_{{ $product->id }}_sku" class="form-label fw-bold">SKU</label>
+                                        <input type="text"
+                                               name="products[{{ $product->id }}][sku]"
+                                               id="product_{{ $product->id }}_sku"
+                                               value="{{ old("products.{$product->id}.sku", $product->sku) }}"
+                                               class="form-control @error("products.{$product->id}.sku") is-invalid @enderror">
+                                    </div>
 
-    <div class="col-6">
-        <label for="product_{{ $product->id }}_brand" class="form-label fw-bold">Brand</label>
-        <input type="text"
-               name="products[{{ $product->id }}][brand]"
-               id="product_{{ $product->id }}_brand"
-               value="{{ old("products.{$product->id}.brand", $product->brand) }}"
-               class="form-control @error("products.{$product->id}.brand") is-invalid @enderror">
-    </div>
-</div>
+                                    <div class="col-6">
+                                        <label for="product_{{ $product->id }}_brand" class="form-label fw-bold">Brand</label>
+                                        <input type="text"
+                                               name="products[{{ $product->id }}][brand]"
+                                               id="product_{{ $product->id }}_brand"
+                                               value="{{ old("products.{$product->id}.brand", $product->brand) }}"
+                                               class="form-control @error("products.{$product->id}.brand") is-invalid @enderror">
+                                    </div>
+                                </div>
 
-<div class="mb-3 mt-3">
-    <label for="product_{{ $product->id }}_short_description" class="form-label fw-bold">Short Description</label>
-    <input type="text"
-           name="products[{{ $product->id }}][short_description]"
-           id="product_{{ $product->id }}_short_description"
-           value="{{ old("products.{$product->id}.short_description", $product->short_description) }}"
-           class="form-control @error("products.{$product->id}.short_description") is-invalid @enderror">
-</div>
+                                <div class="mb-3 mt-3">
+                                    <label for="product_{{ $product->id }}_short_description" class="form-label fw-bold">Short Description</label>
+                                    <input type="text"
+                                           name="products[{{ $product->id }}][short_description]"
+                                           id="product_{{ $product->id }}_short_description"
+                                           value="{{ old("products.{$product->id}.short_description", $product->short_description) }}"
+                                           class="form-control @error("products.{$product->id}.short_description") is-invalid @enderror">
+                                </div>
 
-<div class="mb-3">
-    <label for="product_{{ $product->id }}_description" class="form-label fw-bold">Description</label>
-    <textarea name="products[{{ $product->id }}][description]"
-              id="product_{{ $product->id }}_description"
-              rows="3"
-              class="form-control @error("products.{$product->id}.description") is-invalid @enderror">{{ old("products.{$product->id}.description", $product->description) }}</textarea>
-</div>
+                                <div class="mb-3">
+                                    <label for="product_{{ $product->id }}_description" class="form-label fw-bold">Description</label>
+                                    <textarea name="products[{{ $product->id }}][description]"
+                                              id="product_{{ $product->id }}_description"
+                                              rows="3"
+                                              class="form-control @error("products.{$product->id}.description") is-invalid @enderror">{{ old("products.{$product->id}.description", $product->description) }}</textarea>
+                                </div>
                                 <div class="row g-3">
                                     <div class="col-6">
                                         <label for="product_{{ $product->id }}_price" class="form-label fw-bold">Price</label>
@@ -139,6 +139,16 @@
                                     </div>
 
                                     <div class="col-6">
+                                        <label for="product_{{ $product->id }}_stock_quantity" class="form-label fw-bold">Stock</label>
+                                        <input type="number"
+                                               min="0"
+                                               name="products[{{ $product->id }}][stock_quantity]"
+                                               id="product_{{ $product->id }}_stock_quantity"
+                                               value="{{ old("products.{$product->id}.stock_quantity", $product->stock_quantity) }}"
+                                               class="form-control @error("products.{$product->id}.stock_quantity") is-invalid @enderror">
+                                    </div>
+
+                                    <div class="col-6">
                                         <label for="product_{{ $product->id }}_rating" class="form-label fw-bold">Rating</label>
                                         <input type="number"
                                                min="0"
@@ -159,6 +169,18 @@
                                                value="{{ old("products.{$product->id}.sort_order", $product->sort_order) }}"
                                                class="form-control @error("products.{$product->id}.sort_order") is-invalid @enderror">
                                     </div>
+                                </div>
+
+                                <div class="form-check form-switch mt-3">
+                                    <input type="checkbox"
+                                           name="products[{{ $product->id }}][featured]"
+                                           value="1"
+                                           id="product_{{ $product->id }}_featured"
+                                           class="form-check-input"
+                                           @checked(old("products.{$product->id}.featured", $product->featured))>
+                                    <label for="product_{{ $product->id }}_featured" class="form-check-label">
+                                        Mark as Featured
+                                    </label>
                                 </div>
 
                                 <div class="form-check form-switch mt-3">
