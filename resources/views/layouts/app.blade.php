@@ -15,7 +15,7 @@
         html,
         body{
             background:#F3EFD9;
-            font-family: Arial, sans-serif;
+            font-family:'Playfair Display', Georgia, serif;
         }
 
         a{
