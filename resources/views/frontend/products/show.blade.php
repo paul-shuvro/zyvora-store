@@ -27,13 +27,21 @@
             </div>
 
             <div class="col-lg-6">
-                <span class="zyvora-section-subtitle">
-                    {{ $product->category_name }}
-                </span>
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+    <span class="zyvora-section-subtitle mb-0">
+        {{ $product->category_name }}
+    </span>
 
-                <h1 class="zyvora-section-title text-start mt-3 mb-3">
-                    {{ $product->name }}
-                </h1>
+    @if ($product->featured)
+        <span class="zyvora-section-subtitle mb-0">
+            Featured
+        </span>
+    @endif
+</div>
+
+<h1 class="zyvora-section-title text-start mb-3">
+    {{ $product->name }}
+</h1>
 
                 <div class="zyvora-product-rating mb-3">
                     @for ($star = 1; $star <= 5; $star++)
@@ -60,9 +68,15 @@
                     @endif
                 </div>
 
-                <p class="zyvora-section-text text-start mx-0 mb-4">
-                    Discover {{ $product->name }} from Zyvora's premium {{ $product->category_name }} collection. Built for style, comfort, and a refined shopping experience.
-                </p>
+                @if ($product->short_description)
+    <p class="zyvora-section-text text-start mx-0 mb-4">
+        {{ $product->short_description }}
+    </p>
+@else
+    <p class="zyvora-section-text text-start mx-0 mb-4">
+        Discover {{ $product->name }} from Zyvora's premium {{ $product->category_name }} collection.
+    </p>
+@endif
 
                 <div class="d-flex flex-wrap gap-3 mb-4">
                     <a href="#" class="zyvora-cart-btn px-4">
