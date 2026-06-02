@@ -1,7 +1,31 @@
 @import 'bootstrap/dist/css/bootstrap.min.css';
 
 :root {
-    --zyvora-heading-font: 'Playfair Display', Georgia, serif;
+    --zyvora-font: 'Playfair Display', Georgia, serif;
+    --zyvora-heading-font: var(--zyvora-font);
+    --font-sans: var(--zyvora-font);
+    --font-serif: var(--zyvora-font);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+.btn,
+.form-control,
+.form-select,
+.dropdown-menu,
+.table,
+.card,
+.navbar,
+.nav-link,
+.badge,
+.alert,
+.pagination,
+.page-link {
+    font-family: var(--zyvora-font);
 }
 
 h1,
