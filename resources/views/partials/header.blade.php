@@ -91,6 +91,10 @@
                     </li>
 
                     <li class="nav-item">
+                        <a class="nav-link" href="{{ route('categories.show', 'kits') }}">Kits</a>
+                    </li>
+
+                    <li class="nav-item">
                         <a class="nav-link" href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
                     </li>
 
