@@ -31,7 +31,7 @@
             <div class="col-lg-4 text-end">
                 <div class="header-icons">
 
-                    <a href="#">
+                    <a href="{{ auth()->check() ? route('dashboard') : route('login') }}">
                         <img src="{{ asset('assets/images/account-icon.svg') }}"
                              alt="Account"
                              class="header-account-icon">
