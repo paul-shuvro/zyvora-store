@@ -78,6 +78,20 @@
             margin-left:20px;
         }
 
+        .header-cart-icon{
+            width:38px;
+            height:38px;
+            object-fit:contain;
+            vertical-align:middle;
+        }
+
+        .header-wishlist-icon{
+            width:38px;
+            height:38px;
+            object-fit:contain;
+            vertical-align:middle;
+        }
+
         .navbar-area{
             background:#F3EFD9;
             border-bottom:1px solid #ddd;
