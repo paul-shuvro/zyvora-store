@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\AdminAuthController;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HeroSectionController;
@@ -32,18 +34,26 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-Route::get('/admin/hero', [HeroSectionController::class, 'edit'])->name('admin.hero.edit');
-Route::post('/admin/hero', [HeroSectionController::class, 'update'])->name('admin.hero.update');
+Route::get('/admin/login', [AdminAuthController::class, 'showLogin'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'login'])->name('admin.login.store');
 
-Route::get('/admin/categories', [CategoryController::class, 'edit'])->name('admin.categories.edit');
-Route::post('/admin/categories', [CategoryController::class, 'update'])->name('admin.categories.update');
+Route::middleware('admin')->prefix('admin')->group(function (): void {
+    Route::get('/', [AdminDashboardController::class, 'index'])->name('admin.dashboard');
+    Route::post('/logout', [AdminAuthController::class, 'logout'])->name('admin.logout');
 
-Route::get('/admin/products', [ProductController::class, 'edit'])->name('admin.products.edit');
-Route::get('/admin/products/create', [ProductController::class, 'create'])->name('admin.products.create');
-Route::post('/admin/products', [ProductController::class, 'store'])->name('admin.products.store');
-Route::get('/admin/products/{product}/edit', [ProductController::class, 'editProduct'])->name('admin.products.item.edit');
-Route::put('/admin/products/{product}', [ProductController::class, 'update'])->name('admin.products.update');
-Route::delete('/admin/products/{product}', [ProductController::class, 'destroy'])->name('admin.products.destroy');
+    Route::get('/hero', [HeroSectionController::class, 'edit'])->name('admin.hero.edit');
+    Route::post('/hero', [HeroSectionController::class, 'update'])->name('admin.hero.update');
 
-Route::get('/admin/homepage-sections', [HomepageSectionController::class, 'edit'])->name('admin.homepage-sections.edit');
-Route::post('/admin/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
+    Route::get('/categories', [CategoryController::class, 'edit'])->name('admin.categories.edit');
+    Route::post('/categories', [CategoryController::class, 'update'])->name('admin.categories.update');
+
+    Route::get('/products', [ProductController::class, 'edit'])->name('admin.products.edit');
+    Route::get('/products/create', [ProductController::class, 'create'])->name('admin.products.create');
+    Route::post('/products', [ProductController::class, 'store'])->name('admin.products.store');
+    Route::get('/products/{product}/edit', [ProductController::class, 'editProduct'])->name('admin.products.item.edit');
+    Route::put('/products/{product}', [ProductController::class, 'update'])->name('admin.products.update');
+    Route::delete('/products/{product}', [ProductController::class, 'destroy'])->name('admin.products.destroy');
+
+    Route::get('/homepage-sections', [HomepageSectionController::class, 'edit'])->name('admin.homepage-sections.edit');
+    Route::post('/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
+});
