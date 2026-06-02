@@ -19,7 +19,11 @@ Route::get('/admin/categories', [CategoryController::class, 'edit'])->name('admi
 Route::post('/admin/categories', [CategoryController::class, 'update'])->name('admin.categories.update');
 
 Route::get('/admin/products', [ProductController::class, 'edit'])->name('admin.products.edit');
-Route::post('/admin/products', [ProductController::class, 'update'])->name('admin.products.update');
+Route::get('/admin/products/create', [ProductController::class, 'create'])->name('admin.products.create');
+Route::post('/admin/products', [ProductController::class, 'store'])->name('admin.products.store');
+Route::get('/admin/products/{product}/edit', [ProductController::class, 'editProduct'])->name('admin.products.item.edit');
+Route::put('/admin/products/{product}', [ProductController::class, 'update'])->name('admin.products.update');
+Route::delete('/admin/products/{product}', [ProductController::class, 'destroy'])->name('admin.products.destroy');
 
 Route::get('/admin/homepage-sections', [HomepageSectionController::class, 'edit'])->name('admin.homepage-sections.edit');
 Route::post('/admin/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
