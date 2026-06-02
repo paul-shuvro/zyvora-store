@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\CartController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HomepageSectionController;
 use App\Http\Controllers\ProductController;
@@ -11,6 +12,11 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 Route::get('/search', [ProductController::class, 'search'])->name('products.search');
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
+
+Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
+Route::post('/cart/{product}', [CartController::class, 'store'])->name('cart.store');
+Route::patch('/cart/{product}', [CartController::class, 'update'])->name('cart.update');
+Route::delete('/cart/{product}', [CartController::class, 'destroy'])->name('cart.destroy');
 
 Route::get('/admin/hero', [HeroSectionController::class, 'edit'])->name('admin.hero.edit');
 Route::post('/admin/hero', [HeroSectionController::class, 'update'])->name('admin.hero.update');
