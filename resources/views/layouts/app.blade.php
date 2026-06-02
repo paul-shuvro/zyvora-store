@@ -984,6 +984,222 @@
     box-shadow:0 18px 45px rgba(0,0,0,.08);
 }
 
+.zyvora-auth-page{
+    padding:70px 0;
+}
+
+.zyvora-auth-shell{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 420px;
+    gap:28px;
+    align-items:stretch;
+}
+
+.zyvora-auth-panel,
+.zyvora-auth-aside,
+.zyvora-dashboard-card{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.08);
+    border-radius:18px;
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+}
+
+.zyvora-auth-panel{
+    padding:42px;
+}
+
+.zyvora-auth-title{
+    color:#111;
+    font-size:46px;
+    font-weight:900;
+    margin:16px 0 12px;
+}
+
+.zyvora-auth-text{
+    color:#555;
+    font-size:17px;
+    line-height:1.8;
+    margin:0 0 26px;
+    max-width:680px;
+}
+
+.zyvora-auth-form{
+    display:grid;
+    gap:18px;
+}
+
+.zyvora-auth-form label{
+    display:block;
+    color:#111;
+    font-size:14px;
+    font-weight:900;
+    margin-bottom:8px;
+}
+
+.zyvora-auth-form input[type="text"],
+.zyvora-auth-form input[type="email"],
+.zyvora-auth-form input[type="password"]{
+    width:100%;
+    height:54px;
+    border:1px solid rgba(0,0,0,.14);
+    border-radius:14px;
+    padding:0 16px;
+    color:#111;
+    background:#fff;
+    font-size:16px;
+    font-weight:700;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.zyvora-auth-form input:focus{
+    border-color:#ff6600;
+    box-shadow:0 0 0 4px rgba(255,102,0,.12);
+}
+
+.zyvora-check-row{
+    display:flex !important;
+    align-items:center;
+    gap:10px;
+    margin:0 !important;
+    color:#333;
+}
+
+.zyvora-check-row input{
+    width:18px;
+    height:18px;
+    accent-color:#ff6600;
+}
+
+.zyvora-auth-submit,
+.zyvora-auth-logout{
+    border:0;
+    border-radius:999px;
+    padding:15px 28px;
+    background:#111;
+    color:#fff;
+    font-size:15px;
+    font-weight:900;
+    transition:.25s ease;
+}
+
+.zyvora-auth-submit{
+    width:100%;
+}
+
+.zyvora-auth-submit:hover,
+.zyvora-auth-logout:hover{
+    background:#ff6600;
+    color:#fff;
+}
+
+.zyvora-field-error{
+    color:#b42318;
+    font-size:13px;
+    font-weight:800;
+    margin-top:7px;
+}
+
+.zyvora-auth-switch{
+    color:#555;
+    font-weight:800;
+    margin:22px 0 0;
+    text-align:center;
+}
+
+.zyvora-auth-switch a{
+    color:#ff6600;
+}
+
+.zyvora-auth-aside{
+    padding:36px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    background:linear-gradient(145deg, #fff, #fff7e9);
+}
+
+.zyvora-auth-icon{
+    width:96px;
+    height:96px;
+    border-radius:28px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#f3efd9;
+    margin-bottom:26px;
+}
+
+.zyvora-auth-icon img{
+    width:72px;
+    height:72px;
+    object-fit:contain;
+}
+
+.zyvora-auth-aside h2{
+    color:#111;
+    font-size:34px;
+    font-weight:900;
+    line-height:1.2;
+    margin:0 0 14px;
+}
+
+.zyvora-auth-aside p{
+    color:#555;
+    font-size:16px;
+    line-height:1.8;
+    margin:0;
+}
+
+.zyvora-dashboard-head{
+    display:flex;
+    justify-content:space-between;
+    gap:24px;
+    align-items:flex-start;
+    margin-bottom:28px;
+}
+
+.zyvora-dashboard-grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:22px;
+}
+
+.zyvora-dashboard-card{
+    padding:28px;
+}
+
+.zyvora-dashboard-card span{
+    display:inline-flex;
+    padding:8px 14px;
+    border-radius:999px;
+    background:#ff6600;
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:18px;
+}
+
+.zyvora-dashboard-card h2{
+    color:#111;
+    font-size:28px;
+    font-weight:900;
+    margin:0 0 10px;
+}
+
+.zyvora-dashboard-card p{
+    color:#555;
+    line-height:1.7;
+    margin:0;
+}
+
+.zyvora-dashboard-card a{
+    display:inline-flex;
+    margin-top:18px;
+    color:#ff6600;
+    font-weight:900;
+}
+
 @media(max-width:991px){
     .zyvora-cart-panel{
         grid-template-columns:1fr;
@@ -991,6 +1207,15 @@
 
     .zyvora-cart-summary{
         position:static;
+    }
+
+    .zyvora-auth-shell,
+    .zyvora-dashboard-grid{
+        grid-template-columns:1fr;
+    }
+
+    .zyvora-dashboard-head{
+        flex-direction:column;
     }
 }
 
@@ -1007,6 +1232,16 @@
     .zyvora-cart-item-price{
         grid-column:1 / -1;
         text-align:left;
+    }
+
+    .zyvora-auth-panel,
+    .zyvora-auth-aside,
+    .zyvora-dashboard-card{
+        padding:24px;
+    }
+
+    .zyvora-auth-title{
+        font-size:34px;
     }
 }
 
