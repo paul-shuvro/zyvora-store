@@ -15,6 +15,10 @@
 
         @if ($badge)
             <span class="zyvora-discount-badge">{{ $badge }}</span>
+        @elseif ($product->stock_quantity <= 0)
+            <span class="zyvora-discount-badge">Out</span>
+        @elseif ($product->featured)
+            <span class="zyvora-discount-badge">Featured</span>
         @elseif ($product->discountPercentage())
             <span class="zyvora-discount-badge">-{{ $product->discountPercentage() }}%</span>
         @endif
@@ -26,6 +30,14 @@
 
     <div class="zyvora-product-info">
         <span class="zyvora-product-category">{{ $product->category_name }}</span>
+
+        <div class="small fw-bold mt-1 {{ $product->stock_quantity > 0 ? 'text-success' : 'text-danger' }}">
+            @if ($product->stock_quantity > 0)
+                In Stock
+            @else
+                Out of Stock
+            @endif
+        </div>
 
         <h3 class="zyvora-product-title">
             <a href="{{ route('products.show', $product) }}" class="text-reset">
@@ -54,10 +66,17 @@
             @endif
         </div>
 
-        <a href="#" class="zyvora-cart-btn">
-            <i class="bi bi-cart3"></i>
-            Add to Cart
-        </a>
+        @if ($product->stock_quantity > 0)
+            <a href="#" class="zyvora-cart-btn">
+                <i class="bi bi-cart3"></i>
+                Add to Cart
+            </a>
+        @else
+            <span class="zyvora-cart-btn bg-secondary">
+                <i class="bi bi-cart3"></i>
+                Out of Stock
+            </span>
+        @endif
     </div>
 
 </div>
