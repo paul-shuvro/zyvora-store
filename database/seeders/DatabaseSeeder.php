@@ -18,6 +18,8 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
+        $this->call(AdminUserSeeder::class);
+
         User::query()->updateOrCreate([
             'email' => 'test@example.com',
         ], [
