@@ -1,0 +1,45 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Hash;
+use Tests\TestCase;
+
+class AdminAuthenticationTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_admin_can_login_and_access_admin_dashboard(): void
+    {
+        $admin = User::factory()->create([
+            'password' => Hash::make('Admin12345'),
+            'is_admin' => true,
+        ]);
+
+        $this->post(route('admin.login.store'), [
+            'email' => $admin->email,
+            'password' => 'Admin12345',
+        ])->assertRedirect(route('admin.dashboard'));
+
+        $this->assertAuthenticatedAs($admin);
+        $this->get(route('admin.dashboard'))->assertOk();
+    }
+
+    public function test_customer_cannot_access_admin_dashboard(): void
+    {
+        $customer = User::factory()->create([
+            'is_admin' => false,
+        ]);
+
+        $this->actingAs($customer)
+            ->get(route('admin.dashboard'))
+            ->assertForbidden();
+    }
+
+    public function test_guest_is_redirected_to_admin_login_for_admin_routes(): void
+    {
+        $this->get(route('admin.products.edit'))->assertRedirect(route('admin.login'));
+    }
+}
