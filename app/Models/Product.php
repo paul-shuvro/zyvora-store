@@ -9,36 +9,36 @@ use Illuminate\Support\Str;
 class Product extends Model
 {
     protected $fillable = [
-    'category_name',
-    'name',
-    'slug',
-    'image',
-    'short_description',
-    'description',
-    'sku',
-    'stock_quantity',
-    'brand',
-    'featured',
-    'price',
-    'old_price',
-    'rating',
-    'is_trending',
-    'status',
-    'sort_order',
-];
+        'category_name',
+        'name',
+        'slug',
+        'image',
+        'short_description',
+        'description',
+        'sku',
+        'stock_quantity',
+        'brand',
+        'featured',
+        'price',
+        'old_price',
+        'rating',
+        'is_trending',
+        'status',
+        'sort_order',
+    ];
 
     protected function casts(): array
-{
-    return [
-        'price' => 'decimal:2',
-        'old_price' => 'decimal:2',
-        'rating' => 'decimal:1',
-        'stock_quantity' => 'integer',
-        'featured' => 'boolean',
-        'is_trending' => 'boolean',
-        'status' => 'boolean',
-    ];
-}
+    {
+        return [
+            'price' => 'decimal:2',
+            'old_price' => 'decimal:2',
+            'rating' => 'decimal:1',
+            'stock_quantity' => 'integer',
+            'featured' => 'boolean',
+            'is_trending' => 'boolean',
+            'status' => 'boolean',
+        ];
+    }
 
     public function imageUrl(): string
     {
