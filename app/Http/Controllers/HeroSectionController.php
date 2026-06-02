@@ -34,6 +34,7 @@ class HeroSectionController extends Controller
                 ->where('is_trending', true)
                 ->orderBy('sort_order')
                 ->orderBy('name')
+                ->limit(20)
                 ->get(),
             'homepageProductSections' => HomepageSection::query()
                 ->whereIn('slug', ['best-sellers', 'new-arrivals'])
