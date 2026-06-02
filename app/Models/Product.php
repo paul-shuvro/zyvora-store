@@ -28,15 +28,17 @@ class Product extends Model
 ];
 
     protected function casts(): array
-    {
-        return [
-            'price' => 'decimal:2',
-            'old_price' => 'decimal:2',
-            'rating' => 'decimal:1',
-            'is_trending' => 'boolean',
-            'status' => 'boolean',
-        ];
-    }
+{
+    return [
+        'price' => 'decimal:2',
+        'old_price' => 'decimal:2',
+        'rating' => 'decimal:1',
+        'stock_quantity' => 'integer',
+        'featured' => 'boolean',
+        'is_trending' => 'boolean',
+        'status' => 'boolean',
+    ];
+}
 
     public function imageUrl(): string
     {
