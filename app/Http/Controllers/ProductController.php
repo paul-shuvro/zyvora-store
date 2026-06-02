@@ -103,14 +103,20 @@ public function search(Request $request): View
             $product = Product::query()->findOrFail($productId);
 
             $product->fill([
-                'name' => $productData['name'],
-                'category_name' => $productData['category_name'],
-                'price' => $productData['price'],
-                'old_price' => $productData['old_price'] ?? null,
-                'rating' => $productData['rating'],
-                'sort_order' => $productData['sort_order'],
-                'is_trending' => (bool) ($productData['is_trending'] ?? false),
-            ]);
+    'name' => $productData['name'],
+    'category_name' => $productData['category_name'],
+    'sku' => $productData['sku'] ?? null,
+    'brand' => $productData['brand'] ?? null,
+    'short_description' => $productData['short_description'] ?? null,
+    'description' => $productData['description'] ?? null,
+    'stock_quantity' => $productData['stock_quantity'],
+    'price' => $productData['price'],
+    'old_price' => $productData['old_price'] ?? null,
+    'rating' => $productData['rating'],
+    'sort_order' => $productData['sort_order'],
+    'featured' => (bool) ($productData['featured'] ?? false),
+    'is_trending' => (bool) ($productData['is_trending'] ?? false),
+]);
 
             if ($request->hasFile("images.$productId")) {
                 if ($product->hasLocalImage()) {
