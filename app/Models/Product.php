@@ -9,17 +9,23 @@ use Illuminate\Support\Str;
 class Product extends Model
 {
     protected $fillable = [
-        'category_name',
-        'name',
-        'slug',
-        'image',
-        'price',
-        'old_price',
-        'rating',
-        'is_trending',
-        'status',
-        'sort_order',
-    ];
+    'category_name',
+    'name',
+    'slug',
+    'image',
+    'short_description',
+    'description',
+    'sku',
+    'stock_quantity',
+    'brand',
+    'featured',
+    'price',
+    'old_price',
+    'rating',
+    'is_trending',
+    'status',
+    'sort_order',
+];
 
     protected function casts(): array
     {
