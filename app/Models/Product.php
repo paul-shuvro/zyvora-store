@@ -8,6 +8,37 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
+    private const DETAIL_LABELS = [
+        'Team Style',
+        'Player Number',
+        'Material',
+        'Fit Type',
+        'Sleeve Type',
+        'Neck Style',
+        'Fabric Features',
+        'Design',
+        'Usage',
+        'Care',
+        'Available Sizes',
+        'Color',
+        'Comfort Level',
+        'Ideal For',
+        'Brand',
+        'Model',
+        'Size',
+        'Weight',
+        'Dimensions',
+        'Warranty',
+        'Includes',
+        'Origin',
+        'Gender',
+        'Age Group',
+        'Capacity',
+        'Battery Life',
+        'Connectivity',
+        'Compatibility',
+    ];
+
     protected $fillable = [
         'category_name',
         'name',
@@ -72,5 +103,68 @@ class Product extends Model
         }
 
         return (int) round((($this->old_price - $this->price) / $this->old_price) * 100);
+    }
+
+    public function detailItems(): array
+    {
+        if (! $this->description) {
+            return [];
+        }
+
+        $detailsText = Str::of($this->description)
+            ->replace(["\r\n", "\r"], "\n")
+            ->after('Product Details:')
+            ->trim()
+            ->toString();
+
+        if ($detailsText === $this->description || $detailsText === '') {
+            return [];
+        }
+
+        $labels = collect(self::DETAIL_LABELS)
+            ->sortByDesc(fn (string $label) => strlen($label))
+            ->map(fn (string $label) => preg_quote($label, '/'))
+            ->implode('|');
+
+        preg_match_all('/(?:^|\s)('.$labels.'):\s*/i', $detailsText, $matches, PREG_OFFSET_CAPTURE);
+
+        if (count($matches[0]) === 0) {
+            return [];
+        }
+
+        $items = [];
+
+        foreach ($matches[0] as $index => $match) {
+            $label = trim($matches[1][$index][0]);
+            $valueStart = $match[1] + strlen($match[0]);
+            $valueEnd = $matches[0][$index + 1][1] ?? strlen($detailsText);
+            $value = trim(substr($detailsText, $valueStart, $valueEnd - $valueStart));
+
+            if ($label !== '' && $value !== '') {
+                $items[] = [
+                    'label' => $label,
+                    'value' => $value,
+                ];
+            }
+        }
+
+        return $items;
+    }
+
+    public function descriptionIntro(): string
+    {
+        if (! $this->description) {
+            return '';
+        }
+
+        $description = Str::of($this->description)
+            ->replace(["\r\n", "\r"], "\n")
+            ->trim();
+
+        if (! $description->contains('Product Details:')) {
+            return $description->toString();
+        }
+
+        return $description->before('Product Details:')->trim()->toString();
     }
 }
