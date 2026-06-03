@@ -55,9 +55,9 @@
 
                 <div class="col-lg-4">
                     <div class="card h-100">
-                        <img src="{{ $heroSection->imageUrl('electronics_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Electronics banner preview">
+                        <img src="{{ $heroSection->imageUrl('electronics_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Electronic banner preview">
                         <div class="card-body">
-                            <label for="electronics_image" class="form-label fw-bold">Electronics Image</label>
+                            <label for="electronics_image" class="form-label fw-bold">Electronic Image</label>
                             <input type="file" name="electronics_image" id="electronics_image" class="form-control @error('electronics_image') is-invalid @enderror" accept="image/*">
                             @error('electronics_image')
                                 <div class="invalid-feedback">{{ $message }}</div>
