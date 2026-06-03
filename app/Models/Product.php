@@ -12,12 +12,21 @@ class Product extends Model
         'Team Style',
         'Player Number',
         'Material',
+        'Category',
         'Fit Type',
         'Sleeve Type',
         'Neck Style',
         'Fabric Features',
+        'Sole Type',
+        'Feature',
+        'Comfort',
+        'Support',
+        'Closure Type',
+        'Water Resistance',
         'Design',
         'Usage',
+        'Terrain',
+        'Style',
         'Care',
         'Available Sizes',
         'Color',
@@ -119,6 +128,27 @@ class Product extends Model
 
         if ($detailsText === $this->description || $detailsText === '') {
             return [];
+        }
+
+        $lineItems = collect(explode("\n", $detailsText))
+            ->map(fn (string $line) => trim($line))
+            ->filter()
+            ->map(function (string $line): ?array {
+                if (! preg_match('/^([^:]{2,60}):\s*(.+)$/', $line, $match)) {
+                    return null;
+                }
+
+                return [
+                    'label' => trim($match[1]),
+                    'value' => trim($match[2]),
+                ];
+            })
+            ->filter()
+            ->values()
+            ->all();
+
+        if (count($lineItems) > 1) {
+            return $lineItems;
         }
 
         $labels = collect(self::DETAIL_LABELS)
