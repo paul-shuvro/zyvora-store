@@ -110,9 +110,9 @@ class ProductSeeder extends Seeder
                 ], 'Fashion-forward wardrobe essential with premium comfort.', 'Designed for refined everyday styling with durable materials, modern fit, and Zyvora finishing.', 34, 189),
             ],
             [
-                'name' => 'Electronics',
+                'name' => 'Electronic',
                 'sku' => 'ELEC',
-                'slug_prefix' => 'electronics',
+                'slug_prefix' => 'electronic',
                 'brand' => 'Zyvora Tech',
                 'items' => $this->buildItems([
                     'Wireless Noise Control Headphones',
@@ -226,10 +226,10 @@ class ProductSeeder extends Seeder
                 ], 'Beauty essential crafted for a polished daily routine.', 'Curated for smooth application, gentle care, and a premium self-care experience with Zyvora beauty finishing.', 9, 149),
             ],
             [
-                'name' => 'Kits',
-                'sku' => 'KITS',
-                'slug_prefix' => 'kits',
-                'brand' => 'Zyvora Kits',
+                'name' => 'Kit',
+                'sku' => 'KIT',
+                'slug_prefix' => 'kit',
+                'brand' => 'Zyvora Kit',
                 'items' => $this->buildItems([
                     'Argentina Home Jersey',
                     'Argentina Away Jersey',
@@ -284,10 +284,10 @@ class ProductSeeder extends Seeder
                 ], 'Premium match kit for fans and game-day style.', 'Made with breathable fabric, clean paneling, and a comfortable athletic fit for daily wear or game-day support.', 39, 129),
             ],
             [
-                'name' => 'Sports',
-                'sku' => 'SPORTS',
-                'slug_prefix' => 'sports',
-                'brand' => 'Zyvora Sports',
+                'name' => 'Sport',
+                'sku' => 'SPORT',
+                'slug_prefix' => 'sport',
+                'brand' => 'Zyvora Sport',
                 'items' => $this->buildItems([
                     'Velocity Running Shoes',
                     'Performance Training Shoes',
@@ -339,7 +339,7 @@ class ProductSeeder extends Seeder
                     'Fitness Tracker Strap',
                     'Training Meal Shaker',
                     'Complete Sports Starter Kit',
-                ], 'Sports essential built for training, comfort, and movement.', 'Created for active routines with durable construction, reliable grip, and practical everyday performance.', 18, 249),
+                ], 'Sport essential built for training, comfort, and movement.', 'Created for active routines with durable construction, reliable grip, and practical everyday performance.', 18, 249),
             ],
             [
                 'name' => 'Home Living',
