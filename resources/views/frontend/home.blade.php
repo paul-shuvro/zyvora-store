@@ -50,15 +50,15 @@
 
                 <div class="zyvora-side-banner mb-4">
                     <img src="{{ $heroSection->imageUrl('electronics_image') }}"
-                         alt="Electronics"
+                         alt="Electronic"
                          class="zyvora-side-img">
 
                     <div class="zyvora-side-overlay"></div>
 
                     <div class="zyvora-side-content">
                         <span>Hot Deal</span>
-                        <h3>Premium Electronics</h3>
-                        <a href="{{ route('categories.show', 'electronics') }}">Shop Electronics</a>
+                        <h3>Premium Electronic</h3>
+                        <a href="{{ route('categories.show', 'electronic') }}">Shop Electronic</a>
                     </div>
                 </div>
 
@@ -297,7 +297,7 @@
                 </h2>
 
                 <p>
-                    Discover premium products across fashion, electronics, beauty and lifestyle categories.
+                    Discover premium products across fashion, electronic, beauty and lifestyle categories.
                 </p>
 
                 <a href="{{ route('products.index') }}" class="zyvora-promo-btn">
@@ -328,7 +328,7 @@
             </h2>
 
             <p class="zyvora-section-text">
-                Explore collections from top global brands across fashion, electronics and lifestyle.
+                Explore collections from top global brands across fashion, electronic and lifestyle.
             </p>
 
         </div>
