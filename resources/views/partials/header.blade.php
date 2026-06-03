@@ -93,7 +93,7 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'electronics') }}">Electronics</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'electronic') }}">Electronic</a>
                     </li>
 
                     <li class="nav-item">
@@ -101,11 +101,11 @@
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'sports') }}">Sports</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'sport') }}">Sport</a>
                     </li>
 
                     <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'kits') }}">Kits</a>
+                        <a class="nav-link" href="{{ route('categories.show', 'kit') }}">Kit</a>
                     </li>
 
                     <li class="nav-item">
