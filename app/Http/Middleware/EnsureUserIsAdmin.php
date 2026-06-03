@@ -15,7 +15,11 @@ class EnsureUserIsAdmin
         }
 
         if (! $request->user()->is_admin) {
-            abort(403);
+            $request->session()->put('url.intended', $request->fullUrl());
+
+            return redirect()
+                ->route('admin.login')
+                ->with('error', 'Please sign in with an admin account to continue.');
         }
 
         return $next($request);
