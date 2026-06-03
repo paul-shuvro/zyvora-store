@@ -14,7 +14,13 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [HeroSectionController::class, 'home'])->name('home');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/search', [ProductController::class, 'search'])->name('products.search');
+Route::get('/products/electronics-{productSlug}', fn (string $productSlug) => redirect()->route('products.show', 'electronic-'.$productSlug));
+Route::get('/products/sports-{productSlug}', fn (string $productSlug) => redirect()->route('products.show', 'sport-'.$productSlug));
+Route::get('/products/kits-{productSlug}', fn (string $productSlug) => redirect()->route('products.show', 'kit-'.$productSlug));
 Route::get('/products/{product:slug}', [ProductController::class, 'show'])->name('products.show');
+Route::redirect('/categories/electronics', '/categories/electronic');
+Route::redirect('/categories/sports', '/categories/sport');
+Route::redirect('/categories/kits', '/categories/kit');
 Route::get('/categories/{category:slug}', [CategoryController::class, 'show'])->name('categories.show');
 
 Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
