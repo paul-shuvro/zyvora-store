@@ -147,12 +147,37 @@
                     </a>
                 </div>
 
+                @php
+                    $detailItems = $product->detailItems();
+                    $descriptionIntro = $product->descriptionIntro();
+                @endphp
+
                 @if ($product->description)
                     <div class="mb-4">
-                        <h2 class="h5 fw-bold mb-2">Product Details</h2>
-                        <p class="text-muted lh-lg mb-0">
-                            {{ $product->description }}
-                        </p>
+                        @if ($descriptionIntro)
+                            <div class="mb-4">
+                                <h2 class="h5 fw-bold mb-2">Description:</h2>
+                                <p class="text-muted lh-lg mb-0">
+                                    {{ $descriptionIntro }}
+                                </p>
+                            </div>
+                        @endif
+
+                        @if (count($detailItems))
+                            <h2 class="h5 fw-bold mb-3">Product Details:</h2>
+                            <ul class="zyvora-product-detail-list text-muted lh-lg mb-0">
+                                @foreach ($detailItems as $item)
+                                    <li>
+                                        <span>{{ $item['label'] }}:</span>
+                                        {{ $item['value'] }}
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @elseif (! $descriptionIntro)
+                            <p class="text-muted lh-lg mb-0">
+                                {{ $product->description }}
+                            </p>
+                        @endif
                     </div>
                 @endif
 

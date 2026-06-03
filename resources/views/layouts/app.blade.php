@@ -816,6 +816,24 @@
     color:#fff;
 }
 
+.zyvora-product-detail-list{
+    margin:0;
+    padding-left:22px;
+    color:#6c757d;
+    font-size:inherit;
+    line-height:inherit;
+}
+
+.zyvora-product-detail-list li{
+    padding-left:8px;
+    margin-bottom:8px;
+}
+
+.zyvora-product-detail-list span{
+    color:#111;
+    font-weight:900;
+}
+
 .zyvora-cart-form{
     margin:0;
 }
