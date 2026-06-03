@@ -27,7 +27,7 @@ class AdminAuthenticationTest extends TestCase
         $this->get(route('admin.dashboard'))->assertOk();
     }
 
-    public function test_customer_cannot_access_admin_dashboard(): void
+    public function test_customer_is_redirected_to_admin_login_for_admin_dashboard(): void
     {
         $customer = User::factory()->create([
             'is_admin' => false,
@@ -35,7 +35,7 @@ class AdminAuthenticationTest extends TestCase
 
         $this->actingAs($customer)
             ->get(route('admin.dashboard'))
-            ->assertForbidden();
+            ->assertRedirect(route('admin.login'));
     }
 
     public function test_guest_is_redirected_to_admin_login_for_admin_routes(): void
