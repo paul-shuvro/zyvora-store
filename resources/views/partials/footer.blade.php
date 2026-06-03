@@ -40,7 +40,7 @@
     <h5>Shop</h5>
 
     <a href="{{ route('categories.show', 'fashion') }}">Fashion</a>
-    <a href="{{ route('categories.show', 'electronics') }}">Electronics</a>
+    <a href="{{ route('categories.show', 'electronic') }}">Electronic</a>
     <a href="{{ route('categories.show', 'beauty') }}">Beauty</a>
     <a href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
 </div>
