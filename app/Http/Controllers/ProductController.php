@@ -33,13 +33,24 @@ class ProductController extends Controller
     {
         abort_unless($product->status, 404);
 
+        $customer = auth()->check() && ! auth()->user()->is_admin
+            ? auth()->user()
+            : null;
+        $product->load(['approvedReviews.user']);
+
         return view('frontend.products.show', [
-            'product' => $product->load(['approvedReviews.user']),
-            'canReview' => auth()->check() && ! auth()->user()->is_admin
-                && auth()->user()->orders()->where('status', 'delivered')->whereHas('items', fn ($query) => $query->where('product_id', $product->id))->exists(),
-            'customerReview' => auth()->check() && ! auth()->user()->is_admin
-                ? auth()->user()->reviews()->where('product_id', $product->id)->first()
-                : null,
+            'product' => $product,
+            'isWishlisted' => $customer?->wishlistProducts()->whereKey($product->id)->exists() ?? false,
+            'displayRating' => $product->approvedReviews->isNotEmpty()
+                ? $product->approvedReviews->avg('rating')
+                : $product->rating,
+            'detailItems' => $product->detailItems(),
+            'descriptionIntro' => $product->descriptionIntro(),
+            'canReview' => $customer?->orders()
+                ->where('status', 'delivered')
+                ->whereHas('items', fn ($query) => $query->where('product_id', $product->id))
+                ->exists() ?? false,
+            'customerReview' => $customer?->reviews()->where('product_id', $product->id)->first(),
             'relatedProducts' => Product::query()
                 ->where('status', true)
                 ->where('id', '!=', $product->id)
