@@ -2289,13 +2289,13 @@
     @endif
 </div>
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.header')
 @endif
 
 @yield('content')
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.footer')
 @endif
 
