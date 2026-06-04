@@ -15,7 +15,9 @@ class DashboardController extends Controller
             'user' => $request->user(),
             'cartCount' => $cartCount,
             'orderCount' => $request->user()->orders()->count(),
-            'recentOrders' => $request->user()->orders()->latest('placed_at')->limit(3)->get(),
+            'pendingOrderCount' => $request->user()->orders()->whereIn('status', ['pending', 'processing'])->count(),
+            'totalSpent' => $request->user()->orders()->whereNotIn('status', ['cancelled'])->sum('total'),
+            'recentOrders' => $request->user()->orders()->latest('placed_at')->limit(5)->get(),
         ]);
     }
 }
