@@ -48,4 +48,51 @@ class AuthenticationTest extends TestCase
     {
         $this->get(route('dashboard'))->assertRedirect(route('login'));
     }
+
+    public function test_admin_credentials_cannot_be_used_on_customer_login(): void
+    {
+        $admin = User::factory()->create([
+            'password' => Hash::make('Admin12345'),
+            'is_admin' => true,
+        ]);
+
+        $this->post(route('login.store'), [
+            'email' => $admin->email,
+            'password' => 'Admin12345',
+        ])->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_admin_is_redirected_from_customer_workspace_to_admin_dashboard(): void
+    {
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->actingAs($admin)
+            ->get(route('dashboard'))
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->actingAs($admin)
+            ->get(route('orders.index'))
+            ->assertRedirect(route('admin.dashboard'));
+
+        $this->actingAs($admin)
+            ->get(route('checkout.create'))
+            ->assertRedirect(route('admin.dashboard'));
+    }
+
+    public function test_customer_dashboard_contains_the_unified_account_navigation(): void
+    {
+        $customer = User::factory()->create(['is_admin' => false]);
+
+        $this->actingAs($customer)
+            ->get(route('dashboard'))
+            ->assertOk()
+            ->assertSee('My Zyvora')
+            ->assertSee(route('dashboard'), false)
+            ->assertSee(route('orders.index'), false)
+            ->assertSee(route('cart.index'), false)
+            ->assertSee(route('checkout.create'), false)
+            ->assertSee(route('products.index'), false);
+    }
 }
