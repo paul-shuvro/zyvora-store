@@ -141,10 +141,21 @@
                         </span>
                     @endif
 
-                    <a href="#" class="zyvora-btn-light px-4">
-                        <i class="bi bi-heart"></i>
-                        Wishlist
-                    </a>
+                    @php
+                        $isWishlisted = auth()->check() && ! auth()->user()->is_admin
+                            ? auth()->user()->wishlistProducts()->whereKey($product->id)->exists()
+                            : false;
+                    @endphp
+                    <form action="{{ $isWishlisted ? route('wishlist.destroy', $product) : route('wishlist.store', $product) }}" method="POST">
+                        @csrf
+                        @if ($isWishlisted)
+                            @method('DELETE')
+                        @endif
+                        <button type="submit" class="zyvora-btn-light px-4 border-0">
+                            <i class="bi {{ $isWishlisted ? 'bi-heart-fill' : 'bi-heart' }}"></i>
+                            {{ $isWishlisted ? 'Saved to Wishlist' : 'Add to Wishlist' }}
+                        </button>
+                    </form>
                 </div>
 
                 @php
