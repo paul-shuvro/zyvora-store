@@ -124,6 +124,17 @@
         text-align: center;
     }
 
+    .zyvora-customer-nav-badge {
+        min-width: 20px;
+        margin-left: auto;
+        padding: 2px 6px;
+        border-radius: 20px;
+        background: #ff6600;
+        color: #fff;
+        font-size: 10px;
+        text-align: center;
+    }
+
     .zyvora-customer-sidebar-footer {
         margin-top: auto;
         padding-top: 22px;
@@ -501,6 +512,9 @@
             <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
                 <i class="bi bi-person-circle"></i> My Profile
             </a>
+            <a href="{{ route('addresses.index') }}" class="{{ request()->routeIs('addresses.*') ? 'active' : '' }}">
+                <i class="bi bi-geo-alt-fill"></i> Addresses
+            </a>
             <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*', 'payments.*') ? 'active' : '' }}">
                 <i class="bi bi-bag-check-fill"></i> My Orders
             </a>
@@ -512,6 +526,16 @@
             </a>
             <a href="{{ route('checkout.create') }}" class="{{ request()->routeIs('checkout.*') ? 'active' : '' }}">
                 <i class="bi bi-credit-card-fill"></i> Checkout
+            </a>
+            <a href="{{ route('notifications.index') }}" class="{{ request()->routeIs('notifications.*') ? 'active' : '' }}">
+                <i class="bi bi-bell-fill"></i> Notifications
+                @php($unreadNotificationCount = auth()->user()->customerNotifications()->whereNull('read_at')->count())
+                @if ($unreadNotificationCount)
+                    <span class="zyvora-customer-nav-badge">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
+                @endif
+            </a>
+            <a href="{{ route('account-activity.index') }}" class="{{ request()->routeIs('account-activity.*') ? 'active' : '' }}">
+                <i class="bi bi-shield-check"></i> Account Activity
             </a>
         </nav>
 
