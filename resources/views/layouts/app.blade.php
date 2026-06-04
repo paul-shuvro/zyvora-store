@@ -2144,8 +2144,9 @@
 
 }
     </style>
+    @stack('styles')
 </head>
-<body>
+<body class="@yield('body_class')">
 
 <div class="zyvora-page-loader" data-page-loader aria-hidden="true">
     <img src="{{ asset('assets/images/refresh-icon.svg') }}" alt="">
@@ -2161,11 +2162,16 @@
     @endif
 </div>
 
-@include('partials.header')
+@if (! request()->routeIs('admin.*') || request()->routeIs('admin.login*'))
+    @include('partials.header')
+@endif
 
 @yield('content')
 
-@include('partials.footer')
+@if (! request()->routeIs('admin.*') || request()->routeIs('admin.login*'))
+    @include('partials.footer')
+@endif
 
+@stack('scripts')
 </body>
 </html>
