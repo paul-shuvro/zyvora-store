@@ -1,5 +1,15 @@
 @extends('layouts.app')
 
+@push('styles')
+<style>
+    .zyvora-review-wrap{margin-top:64px;padding-top:42px;border-top:1px solid #ddd8c9}.zyvora-review-grid{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px}
+    .zyvora-review-summary,.zyvora-review-card,.zyvora-review-form{padding:22px;border:1px solid #e5e1d5;border-radius:8px;background:#fff}
+    .zyvora-review-score{font-size:48px;font-weight:900;line-height:1}.zyvora-review-list{display:grid;gap:12px}.zyvora-review-card header{display:flex;justify-content:space-between;gap:12px}.zyvora-review-card p{margin:12px 0 0;color:#606871;line-height:1.7}
+    .zyvora-review-stars{color:#ff8a00}.zyvora-review-form{margin-top:16px}.zyvora-review-form-grid{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px}.zyvora-review-form textarea{min-height:110px}
+    @media(max-width:800px){.zyvora-review-grid,.zyvora-review-form-grid{grid-template-columns:1fr}}
+</style>
+@endpush
+
 @section('content')
 
 <section class="zyvora-products-section">
@@ -53,17 +63,18 @@
                     {{ $product->name }}
                 </h1>
 
+                @php($displayRating = $product->approvedReviews->isNotEmpty() ? $product->approvedReviews->avg('rating') : $product->rating)
                 <div class="zyvora-product-rating mb-3">
                     @for ($star = 1; $star <= 5; $star++)
-                        @if ($product->rating >= $star)
+                        @if ($displayRating >= $star)
                             <i class="bi bi-star-fill"></i>
-                        @elseif ($product->rating >= $star - 0.5)
+                        @elseif ($displayRating >= $star - 0.5)
                             <i class="bi bi-star-half"></i>
                         @else
                             <i class="bi bi-star"></i>
                         @endif
                     @endfor
-                    <span>({{ number_format((float) $product->rating, 1) }})</span>
+                    <span>({{ number_format((float) $displayRating, 1) }}){{ $product->approvedReviews->isNotEmpty() ? ' / '.$product->approvedReviews->count().' verified review(s)' : '' }}</span>
                 </div>
 
                 <div class="zyvora-product-price mb-4">
@@ -195,6 +206,47 @@
                 <a href="{{ route('products.index') }}" class="zyvora-view-all-btn">
                     Back to Products
                 </a>
+            </div>
+        </div>
+
+        <div class="zyvora-review-wrap">
+            <div class="zyvora-section-header text-start">
+                <span class="zyvora-section-subtitle">Verified Buyers</span>
+                <h2 class="zyvora-section-title text-start">Customer Reviews</h2>
+            </div>
+            <div class="zyvora-review-grid">
+                <aside class="zyvora-review-summary">
+                    <div class="zyvora-review-score">{{ number_format((float) $displayRating, 1) }}</div>
+                    <div class="zyvora-review-stars">
+                        @for($star=1;$star<=5;$star++)<i class="bi {{ $displayRating >= $star ? 'bi-star-fill' : 'bi-star' }}"></i>@endfor
+                    </div>
+                    <p class="text-muted mt-2 mb-0">{{ $product->approvedReviews->count() }} verified customer review(s).</p>
+                </aside>
+                <div>
+                    <div class="zyvora-review-list">
+                        @forelse($product->approvedReviews->sortByDesc('created_at') as $review)
+                            <article class="zyvora-review-card">
+                                <header><div><strong>{{ $review->title ?: 'Verified purchase review' }}</strong><small class="d-block text-muted">{{ $review->user->name }} / Verified Buyer</small></div><span class="zyvora-review-stars">{{ str_repeat('★', $review->rating) }}</span></header>
+                                <p>{{ $review->comment }}</p>
+                            </article>
+                        @empty
+                            <div class="zyvora-review-card text-muted">No verified reviews yet.</div>
+                        @endforelse
+                    </div>
+                    @if($canReview)
+                        <form action="{{ route('products.reviews.store', $product) }}" method="POST" class="zyvora-review-form">
+                            @csrf
+                            <h3 class="h5 fw-bold">Share your verified purchase experience</h3>
+                            <div class="zyvora-review-form-grid">
+                                <div class="zyvora-field"><label>Rating</label><select name="rating" required>@foreach(range(5,1) as $rating)<option value="{{ $rating }}" @selected(old('rating', $customerReview?->rating) == $rating)>{{ $rating }} stars</option>@endforeach</select></div>
+                                <div class="zyvora-field"><label>Review Title</label><input name="title" value="{{ old('title', $customerReview?->title) }}"></div>
+                            </div>
+                            <div class="zyvora-field mt-3"><label>Review</label><textarea name="comment" required>{{ old('comment', $customerReview?->comment) }}</textarea></div>
+                            @if($errors->any())<small class="text-danger d-block my-2">{{ $errors->first() }}</small>@endif
+                            <button class="zyvora-cart-btn border-0 mt-3" type="submit">Save Review</button>
+                        </form>
+                    @endif
+                </div>
             </div>
         </div>
 
