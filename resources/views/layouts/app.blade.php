@@ -285,6 +285,7 @@
     gap:22px;
     flex-wrap:wrap;
     font-size:14px;
+    transform:translateX(24px);
 }
 
 .footer-bottom p{
@@ -323,6 +324,10 @@
 
     .footer-bottom a{
         margin-top:8px;
+    }
+
+    .footer-bottom{
+        transform:none;
     }
 }
 
