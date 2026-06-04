@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.customer')
 
-@section('content')
+@section('customer_content')
 
 <section class="zyvora-order-page">
     <div class="container">
