@@ -6,6 +6,7 @@ use App\Models\Order;
 use App\Models\PaymentTransaction;
 use App\Models\Product;
 use App\Services\SslCommerzService;
+use App\Services\CustomerExperienceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -16,7 +17,10 @@ use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
-    public function __construct(private readonly SslCommerzService $sslCommerz)
+    public function __construct(
+        private readonly SslCommerzService $sslCommerz,
+        private readonly CustomerExperienceService $experience,
+    )
     {
     }
 
@@ -38,6 +42,7 @@ class CheckoutController extends Controller
             'total' => $subtotal + $shipping,
             'user' => $request->user(),
             'onlinePaymentAvailable' => $this->sslCommerz->isConfigured(),
+            'addresses' => $request->user()->addresses()->orderByDesc('is_default')->latest()->get(),
         ]);
     }
 
@@ -52,6 +57,7 @@ class CheckoutController extends Controller
             'postal_code' => ['nullable', 'string', 'max:30'],
             'notes' => ['nullable', 'string', 'max:1000'],
             'payment_method' => ['required', 'in:cash_on_delivery,sslcommerz'],
+            'save_address' => ['nullable', 'boolean'],
         ]);
 
         if ($validated['payment_method'] === 'sslcommerz' && ! $this->sslCommerz->isConfigured()) {
@@ -99,7 +105,7 @@ class CheckoutController extends Controller
             $shipping = $this->shippingAmount($subtotal);
 
             $order = Order::query()->create([
-                ...$validated,
+                ...collect($validated)->except('save_address')->all(),
                 'user_id' => $request->user()->id,
                 'order_number' => $this->orderNumber(),
                 'subtotal' => $subtotal,
@@ -131,6 +137,28 @@ class CheckoutController extends Controller
         });
 
         $request->session()->forget('cart');
+
+        if ($request->boolean('save_address')) {
+            $request->user()->addresses()->firstOrCreate([
+                'recipient_name' => $validated['customer_name'],
+                'phone' => $validated['phone'],
+                'address' => $validated['address'],
+                'city' => $validated['city'],
+                'postal_code' => $validated['postal_code'] ?? null,
+            ], [
+                'label' => 'Saved from checkout',
+                'is_default' => ! $request->user()->addresses()->exists(),
+            ]);
+        }
+
+        $this->experience->notify(
+            $request->user(),
+            'order',
+            'Order placed successfully',
+            "Your order {$order->order_number} has been recorded.",
+            route('orders.show', $order),
+        );
+        $this->experience->activity($request->user(), $request, 'order_placed', "Placed order {$order->order_number}.");
 
         if ($order->payment_method === 'sslcommerz') {
             $transaction = $order->paymentTransactions()->create([
