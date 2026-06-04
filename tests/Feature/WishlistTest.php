@@ -108,6 +108,29 @@ class WishlistTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
     }
 
+    public function test_product_details_always_receives_safe_wishlist_state(): void
+    {
+        $product = $this->product();
+        $customer = User::factory()->create(['is_admin' => false]);
+        $admin = User::factory()->create(['is_admin' => true]);
+
+        $this->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('Add to Wishlist');
+
+        $this->actingAs($admin)
+            ->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('Add to Wishlist');
+
+        $customer->wishlistProducts()->attach($product);
+
+        $this->actingAs($customer)
+            ->get(route('products.show', $product))
+            ->assertOk()
+            ->assertSee('Saved to Wishlist');
+    }
+
     private function product(array $attributes = []): Product
     {
         return Product::query()->create(array_merge([
