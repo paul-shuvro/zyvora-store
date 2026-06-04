@@ -27,6 +27,8 @@ class AdminAuthenticationTest extends TestCase
         $this->get(route('admin.dashboard'))
             ->assertOk()
             ->assertSee('Zyvora Admin')
+            ->assertSee('Sales Overview')
+            ->assertSee('Top Categories')
             ->assertSee(route('admin.products.edit'), false)
             ->assertSee(route('admin.products.create'), false)
             ->assertSee(route('admin.categories.edit'), false)

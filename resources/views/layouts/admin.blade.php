@@ -405,9 +405,160 @@
         text-align: center;
     }
 
+    .zyvora-admin-analytics-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.7fr) minmax(310px, .8fr);
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .zyvora-admin-analytics-grid .zyvora-admin-panel-head p {
+        margin: 4px 0 0;
+        color: #8a929a;
+        font-size: 11px;
+    }
+
+    .zyvora-admin-period {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 10px;
+        border: 1px solid #e1e5e8;
+        border-radius: 6px;
+        background: #fff;
+        color: #606a75;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .zyvora-admin-chart-wrap {
+        min-height: 280px;
+        display: flex;
+        align-items: center;
+        padding: 18px 20px 8px;
+    }
+
+    .zyvora-admin-sales-chart {
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .zyvora-chart-grid-line {
+        stroke: #edf0f2;
+        stroke-width: 1;
+    }
+
+    .zyvora-chart-axis-label {
+        fill: #9098a1;
+        font-family: Georgia, serif;
+        font-size: 9px;
+    }
+
+    .zyvora-chart-sales-line {
+        fill: none;
+        stroke: #ff6600;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 3;
+    }
+
+    .zyvora-chart-sales-point {
+        fill: #fff;
+        stroke: #ff6600;
+        stroke-width: 2.5;
+    }
+
+    .zyvora-admin-category-chart {
+        min-height: 280px;
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr);
+        align-items: center;
+        gap: 24px;
+        padding: 28px 24px;
+    }
+
+    .zyvora-admin-donut {
+        width: 150px;
+        aspect-ratio: 1;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .zyvora-admin-donut::after {
+        content: '';
+        position: absolute;
+        inset: 29px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 0 1px #edf0f2;
+    }
+
+    .zyvora-admin-donut div {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+    }
+
+    .zyvora-admin-donut strong,
+    .zyvora-admin-donut span {
+        display: block;
+    }
+
+    .zyvora-admin-donut strong {
+        font-size: 25px;
+        line-height: 1;
+    }
+
+    .zyvora-admin-donut span {
+        margin-top: 5px;
+        color: #8a929a;
+        font-size: 9px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .zyvora-admin-category-legend {
+        display: grid;
+        gap: 16px;
+    }
+
+    .zyvora-admin-category-legend > div {
+        display: grid;
+        grid-template-columns: 10px minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 9px;
+        font-size: 12px;
+    }
+
+    .zyvora-admin-category-legend > div > span:last-child {
+        color: #6d7680;
+        font-weight: 900;
+    }
+
+    .zyvora-admin-category-legend p {
+        margin: 0;
+        color: #8a929a;
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .zyvora-admin-legend-dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+    }
+
     @media (max-width: 1180px) {
         .zyvora-admin-overview-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .zyvora-admin-analytics-grid {
+            grid-template-columns: 1fr;
         }
     }
 
@@ -443,6 +594,12 @@
         .zyvora-admin-dashboard-columns {
             grid-template-columns: 1fr;
         }
+
+        .zyvora-admin-chart-wrap {
+            min-height: 220px;
+            padding-left: 10px;
+            padding-right: 10px;
+        }
     }
 
     @media (max-width: 640px) {
@@ -472,6 +629,15 @@
 
         .zyvora-admin-recent-row > :nth-child(2) {
             display: none;
+        }
+
+        .zyvora-admin-category-chart {
+            grid-template-columns: 1fr;
+            justify-items: center;
+        }
+
+        .zyvora-admin-category-legend {
+            width: 100%;
         }
     }
 </style>
