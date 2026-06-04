@@ -29,6 +29,7 @@ class AddressController extends Controller
             $request->user()->addresses()->create($validated);
         });
         $this->experience->activity($request->user(), $request, 'address_added', 'Added a saved shipping address.');
+
         return back()->with('success', 'Shipping address saved.');
     }
 
@@ -43,6 +44,7 @@ class AddressController extends Controller
             $address->update($validated);
         });
         $this->experience->activity($request->user(), $request, 'address_updated', 'Updated a saved shipping address.');
+
         return back()->with('success', 'Shipping address updated.');
     }
 
@@ -55,6 +57,7 @@ class AddressController extends Controller
             $request->user()->addresses()->latest()->first()?->update(['is_default' => true]);
         }
         $this->experience->activity($request->user(), $request, 'address_removed', 'Removed a saved shipping address.');
+
         return back()->with('success', 'Shipping address removed.');
     }
 
