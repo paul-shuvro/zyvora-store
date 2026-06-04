@@ -23,7 +23,7 @@
                 <div>
                     <small>Items</small>
                     <strong>{{ $order->items_count }}</strong>
-                    <span>Cash on Delivery</span>
+                    <span>{{ $order->paymentMethodLabel() }}</span>
                 </div>
                 <div>
                     <small>Status</small>

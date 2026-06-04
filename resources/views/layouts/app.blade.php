@@ -1411,6 +1411,14 @@
     border-radius:8px;
     background:#fff8f2;
     cursor:pointer;
+    margin-bottom:10px;
+}
+
+.zyvora-payment-option.is-disabled{
+    border-color:#ddd;
+    background:#f5f5f5;
+    cursor:not-allowed;
+    opacity:.62;
 }
 
 .zyvora-payment-option input{
@@ -1700,6 +1708,27 @@
 .zyvora-order-status-delivered{background:#d9f4e2;color:#146c36}
 .zyvora-order-status-cancelled{background:#fde2e1;color:#a12620}
 .zyvora-payment-status{background:#f0f0f0;color:#333}
+
+.zyvora-payment-attempt{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:10px;
+    padding:12px 0;
+    border-top:1px solid rgba(0,0,0,.08);
+    overflow-wrap:anywhere;
+}
+
+.zyvora-payment-attempt strong,
+.zyvora-payment-attempt small{
+    display:block;
+}
+
+.zyvora-payment-attempt small{
+    margin-top:3px;
+    color:#777;
+    font-size:10px;
+}
 
 .zyvora-order-side-stack{
     display:grid;
@@ -2162,13 +2191,13 @@
     @endif
 </div>
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.header')
 @endif
 
 @yield('content')
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.footer')
 @endif
 

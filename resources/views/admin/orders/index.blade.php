@@ -51,7 +51,7 @@
                             <td><strong>{{ $order->customer_name }}</strong><small>{{ $order->phone }}</small></td>
                             <td>{{ $order->items_count }}</td>
                             <td><span class="zyvora-order-status zyvora-order-status-{{ $order->status }}">{{ ucfirst($order->status) }}</span></td>
-                            <td><span class="zyvora-payment-status">{{ ucfirst($order->payment_status) }}</span></td>
+                            <td><span class="zyvora-payment-status">{{ ucfirst($order->payment_status) }}</span><small>{{ $order->paymentMethodLabel() }}</small></td>
                             <td><strong>${{ number_format((float) $order->total, 2) }}</strong></td>
                             <td><a href="{{ route('admin.orders.show', $order) }}" class="zyvora-order-table-action"><i class="bi bi-arrow-right"></i></a></td>
                         </tr>

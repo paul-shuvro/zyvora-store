@@ -59,6 +59,21 @@
                     @if ($order->notes)<p><strong>Order note:</strong> {{ $order->notes }}</p>@endif
                 </div>
 
+                <div class="zyvora-order-surface">
+                    <h2>Payment Information</h2>
+                    <p><strong>Method:</strong> {{ $order->paymentMethodLabel() }}<br><strong>Status:</strong> {{ ucfirst($order->payment_status) }}</p>
+
+                    @forelse ($order->paymentTransactions->sortByDesc('created_at') as $transaction)
+                        <div class="zyvora-payment-attempt">
+                            <span><strong>{{ $transaction->transaction_id }}</strong><small>{{ $transaction->created_at->format('M d, Y / h:i A') }}</small></span>
+                            <span class="zyvora-payment-status">{{ ucfirst($transaction->status) }}</span>
+                            <strong>{{ $transaction->currency }} {{ number_format((float) $transaction->amount, 2) }}</strong>
+                        </div>
+                    @empty
+                        <p>No online payment attempts for this order.</p>
+                    @endforelse
+                </div>
+
                 <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="zyvora-order-surface zyvora-admin-order-update">
                     @csrf
                     @method('PATCH')
@@ -77,11 +92,15 @@
 
                     <div class="zyvora-field">
                         <label for="payment_status">Payment Status</label>
-                        <select id="payment_status" name="payment_status">
+                        <select id="payment_status" name="payment_status" @disabled($order->payment_method === 'sslcommerz')>
                             @foreach (\App\Models\Order::PAYMENT_STATUSES as $paymentStatus)
                                 <option value="{{ $paymentStatus }}" @selected($order->payment_status === $paymentStatus)>{{ ucfirst($paymentStatus) }}</option>
                             @endforeach
                         </select>
+                        @if ($order->payment_method === 'sslcommerz')
+                            <input type="hidden" name="payment_status" value="{{ $order->payment_status }}">
+                            <small>Verified gateway notifications control online payment status.</small>
+                        @endif
                     </div>
 
                     <button type="submit" class="zyvora-place-order-btn">Update Order</button>

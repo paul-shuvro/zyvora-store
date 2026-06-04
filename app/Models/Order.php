@@ -61,4 +61,21 @@ class Order extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+
+    public function paymentTransactions(): HasMany
+    {
+        return $this->hasMany(PaymentTransaction::class);
+    }
+
+    public function latestPaymentTransaction()
+    {
+        return $this->hasOne(PaymentTransaction::class)->latestOfMany();
+    }
+
+    public function paymentMethodLabel(): string
+    {
+        return $this->payment_method === 'sslcommerz'
+            ? 'Online Payment'
+            : 'Cash on Delivery';
+    }
 }

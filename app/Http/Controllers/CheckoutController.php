@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\PaymentTransaction;
 use App\Models\Product;
+use App\Services\SslCommerzService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -14,6 +16,10 @@ use Illuminate\View\View;
 
 class CheckoutController extends Controller
 {
+    public function __construct(private readonly SslCommerzService $sslCommerz)
+    {
+    }
+
     public function create(Request $request): View|RedirectResponse
     {
         $items = $this->cartItems($request);
@@ -31,6 +37,7 @@ class CheckoutController extends Controller
             'shipping' => $shipping,
             'total' => $subtotal + $shipping,
             'user' => $request->user(),
+            'onlinePaymentAvailable' => $this->sslCommerz->isConfigured(),
         ]);
     }
 
@@ -44,8 +51,14 @@ class CheckoutController extends Controller
             'city' => ['required', 'string', 'max:100'],
             'postal_code' => ['nullable', 'string', 'max:30'],
             'notes' => ['nullable', 'string', 'max:1000'],
-            'payment_method' => ['required', 'in:cash_on_delivery'],
+            'payment_method' => ['required', 'in:cash_on_delivery,sslcommerz'],
         ]);
+
+        if ($validated['payment_method'] === 'sslcommerz' && ! $this->sslCommerz->isConfigured()) {
+            throw ValidationException::withMessages([
+                'payment_method' => 'Online payment is temporarily unavailable. Please choose Cash on Delivery.',
+            ]);
+        }
 
         $cart = $this->cart($request);
 
@@ -118,6 +131,29 @@ class CheckoutController extends Controller
         });
 
         $request->session()->forget('cart');
+
+        if ($order->payment_method === 'sslcommerz') {
+            $transaction = $order->paymentTransactions()->create([
+                'gateway' => 'sslcommerz',
+                'transaction_id' => 'ZYVPAY-'.Str::upper(Str::random(20)),
+                'amount' => $order->total,
+                'currency' => config('services.sslcommerz.currency'),
+                'status' => 'initiated',
+            ]);
+
+            try {
+                return redirect()->away($this->sslCommerz->initiate($order, $transaction));
+            } catch (\RuntimeException $exception) {
+                $transaction->update([
+                    'status' => 'failed',
+                    'gateway_response' => ['message' => $exception->getMessage()],
+                ]);
+
+                return redirect()
+                    ->route('payments.result', $order)
+                    ->with('error', 'Your order is saved, but the online payment session could not start. You can retry safely.');
+            }
+        }
 
         return redirect()
             ->route('orders.confirmation', $order)

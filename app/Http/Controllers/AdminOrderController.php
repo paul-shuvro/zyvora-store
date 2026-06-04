@@ -36,7 +36,7 @@ class AdminOrderController extends Controller
     public function show(Order $order): View
     {
         return view('admin.orders.show', [
-            'order' => $order->load(['items', 'user']),
+            'order' => $order->load(['items', 'user', 'paymentTransactions']),
         ]);
     }
 
@@ -46,6 +46,12 @@ class AdminOrderController extends Controller
             'status' => ['required', Rule::in(Order::STATUSES)],
             'payment_status' => ['required', Rule::in(Order::PAYMENT_STATUSES)],
         ]);
+
+        if ($order->payment_method === 'sslcommerz' && $validated['payment_status'] !== $order->payment_status) {
+            throw ValidationException::withMessages([
+                'payment_status' => 'Online payment status is controlled by verified gateway notifications.',
+            ]);
+        }
 
         DB::transaction(function () use ($order, $validated): void {
             $order->load('items.product');

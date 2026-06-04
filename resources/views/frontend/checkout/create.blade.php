@@ -8,7 +8,7 @@
             <div>
                 <span class="zyvora-section-subtitle">Secure Checkout</span>
                 <h1>Complete Your Order</h1>
-                <p>Confirm delivery details and place your order with Cash on Delivery.</p>
+                <p>Confirm delivery details and choose your preferred secure payment method.</p>
             </div>
 
             <div class="zyvora-checkout-steps" aria-label="Checkout progress">
@@ -86,12 +86,12 @@
                         <span>02</span>
                         <div>
                             <h2>Payment Method</h2>
-                            <p>Online payments can be added later without changing the order flow.</p>
+                            <p>Pay on delivery or complete payment securely through SSLCommerz.</p>
                         </div>
                     </div>
 
                     <label class="zyvora-payment-option">
-                        <input type="radio" name="payment_method" value="cash_on_delivery" checked>
+                        <input type="radio" name="payment_method" value="cash_on_delivery" @checked(old('payment_method', 'cash_on_delivery') === 'cash_on_delivery')>
                         <span class="zyvora-payment-mark"><i class="bi bi-cash-stack"></i></span>
                         <span>
                             <strong>Cash on Delivery</strong>
@@ -99,6 +99,17 @@
                         </span>
                         <i class="bi bi-check-circle-fill"></i>
                     </label>
+
+                    <label class="zyvora-payment-option {{ $onlinePaymentAvailable ? '' : 'is-disabled' }}">
+                        <input type="radio" name="payment_method" value="sslcommerz" @checked(old('payment_method') === 'sslcommerz') @disabled(! $onlinePaymentAvailable)>
+                        <span class="zyvora-payment-mark"><i class="bi bi-shield-lock-fill"></i></span>
+                        <span>
+                            <strong>Online Payment</strong>
+                            <small>{{ $onlinePaymentAvailable ? 'Pay securely by card, mobile banking, or supported gateway options.' : 'Online payment setup is currently unavailable.' }}</small>
+                        </span>
+                        <i class="bi bi-check-circle-fill"></i>
+                    </label>
+                    @error('payment_method') <small class="text-danger d-block mt-2">{{ $message }}</small> @enderror
                 </div>
             </div>
 
@@ -142,7 +153,7 @@
                 </button>
 
                 <p class="zyvora-checkout-note">
-                    By placing this order, you confirm the delivery information above.
+                    Online payments are verified by the gateway before an order is marked paid.
                 </p>
             </aside>
         </form>

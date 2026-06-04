@@ -35,4 +35,12 @@ return [
         ],
     ],
 
+    'sslcommerz' => [
+        'enabled' => env('SSLCOMMERZ_ENABLED', false),
+        'sandbox' => env('SSLCOMMERZ_SANDBOX', true),
+        'store_id' => env('SSLCOMMERZ_STORE_ID'),
+        'store_password' => env('SSLCOMMERZ_STORE_PASSWORD'),
+        'currency' => env('SSLCOMMERZ_CURRENCY', 'USD'),
+    ],
+
 ];

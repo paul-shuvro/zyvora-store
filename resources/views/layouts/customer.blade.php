@@ -501,7 +501,7 @@
             <a href="{{ route('profile.edit') }}" class="{{ request()->routeIs('profile.*') ? 'active' : '' }}">
                 <i class="bi bi-person-circle"></i> My Profile
             </a>
-            <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*') ? 'active' : '' }}">
+            <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*', 'payments.*') ? 'active' : '' }}">
                 <i class="bi bi-bag-check-fill"></i> My Orders
             </a>
             <a href="{{ route('cart.index') }}" class="{{ request()->routeIs('cart.index') ? 'active' : '' }}">

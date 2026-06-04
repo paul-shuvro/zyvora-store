@@ -15,7 +15,7 @@
             <div class="zyvora-confirmation-meta">
                 <span><small>Order Number</small><strong>{{ $order->order_number }}</strong></span>
                 <span><small>Order Total</small><strong>${{ number_format((float) $order->total, 2) }}</strong></span>
-                <span><small>Payment</small><strong>Cash on Delivery</strong></span>
+                <span><small>Payment</small><strong>{{ $order->paymentMethodLabel() }}</strong></span>
                 <span><small>Status</small><strong>{{ ucfirst($order->status) }}</strong></span>
             </div>
 

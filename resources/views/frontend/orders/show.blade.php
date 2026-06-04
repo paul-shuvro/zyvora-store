@@ -56,7 +56,7 @@
                         <div><span>Shipping</span><strong>{{ $order->shipping_amount > 0 ? '$'.number_format((float) $order->shipping_amount, 2) : 'Free' }}</strong></div>
                         <div class="is-total"><span>Total</span><strong>${{ number_format((float) $order->total, 2) }}</strong></div>
                     </div>
-                    <p class="zyvora-checkout-note mb-0">Cash on Delivery / {{ ucfirst($order->payment_status) }}</p>
+                    <p class="zyvora-checkout-note mb-0">{{ $order->paymentMethodLabel() }} / {{ ucfirst($order->payment_status) }}</p>
                 </div>
             </aside>
         </div>
