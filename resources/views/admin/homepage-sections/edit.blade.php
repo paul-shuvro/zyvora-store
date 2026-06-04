@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('content')
+@section('admin_content')
 <section class="py-5">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
