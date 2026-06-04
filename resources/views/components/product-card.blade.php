@@ -23,9 +23,20 @@
             <span class="zyvora-discount-badge">-{{ $product->discountPercentage() }}%</span>
         @endif
 
-        <button class="zyvora-wishlist-btn" type="button">
-            <i class="bi bi-heart"></i>
-        </button>
+        @php
+            $isWishlisted = in_array($product->id, $wishlistProductIds ?? [], true);
+        @endphp
+
+        <form action="{{ $isWishlisted ? route('wishlist.destroy', $product) : route('wishlist.store', $product) }}" method="POST" class="zyvora-wishlist-form">
+            @csrf
+            @if ($isWishlisted)
+                @method('DELETE')
+            @endif
+
+            <button class="zyvora-wishlist-btn {{ $isWishlisted ? 'is-active' : '' }}" type="submit" aria-label="{{ $isWishlisted ? 'Remove from wishlist' : 'Add to wishlist' }}">
+                <i class="bi {{ $isWishlisted ? 'bi-heart-fill' : 'bi-heart' }}"></i>
+            </button>
+        </form>
     </div>
 
     <div class="zyvora-product-info">
