@@ -47,10 +47,36 @@
 
             <div class="zyvora-dashboard-card">
                 <span>Orders</span>
-                <h2>Coming Soon</h2>
-                <p>Order history will be connected in Phase 5.</p>
+                <h2>{{ $orderCount }}</h2>
+                <p>View order status, totals, and purchased products.</p>
+
+                <a href="{{ route('orders.index') }}">
+                    View Orders
+                </a>
             </div>
         </div>
+
+        @if ($recentOrders->isNotEmpty())
+            <div class="zyvora-account-orders mt-4">
+                <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
+                    <h2 class="h4 fw-bold mb-0">Recent Orders</h2>
+                    <a href="{{ route('orders.index') }}" class="fw-bold text-dark">View All</a>
+                </div>
+
+                @foreach ($recentOrders as $order)
+                    <a href="{{ route('orders.show', $order) }}" class="zyvora-account-order-row">
+                        <span>
+                            <strong>{{ $order->order_number }}</strong>
+                            <small>{{ $order->placed_at->format('M d, Y') }}</small>
+                        </span>
+                        <span class="zyvora-order-status zyvora-order-status-{{ $order->status }}">
+                            {{ ucfirst($order->status) }}
+                        </span>
+                        <strong>${{ number_format((float) $order->total, 2) }}</strong>
+                    </a>
+                @endforeach
+            </div>
+        @endif
     </div>
 </section>
 

@@ -14,6 +14,8 @@ class DashboardController extends Controller
         return view('frontend.auth.dashboard', [
             'user' => $request->user(),
             'cartCount' => $cartCount,
+            'orderCount' => $request->user()->orders()->count(),
+            'recentOrders' => $request->user()->orders()->latest('placed_at')->limit(3)->get(),
         ]);
     }
 }

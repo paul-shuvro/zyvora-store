@@ -1,0 +1,66 @@
+@extends('layouts.app')
+
+@section('content')
+
+<section class="zyvora-order-page">
+    <div class="container">
+        <div class="zyvora-order-heading">
+            <div>
+                <span class="zyvora-section-subtitle">Order Details</span>
+                <h1>{{ $order->order_number }}</h1>
+                <p>Placed {{ $order->placed_at->format('M d, Y / h:i A') }}</p>
+            </div>
+            <span class="zyvora-order-status zyvora-order-status-{{ $order->status }}">{{ ucfirst($order->status) }}</span>
+        </div>
+
+        <div class="zyvora-order-detail-grid">
+            <div class="zyvora-order-surface">
+                <div class="zyvora-order-surface-head">
+                    <span><i class="bi bi-bag-check"></i></span>
+                    <div><h2>Purchased Products</h2><p>{{ $order->items->sum('quantity') }} total item(s)</p></div>
+                </div>
+
+                <div class="zyvora-checkout-products">
+                    @foreach ($order->items as $item)
+                        <div class="zyvora-checkout-product">
+                            <div class="zyvora-checkout-product-image">
+                                @if ($item->imageUrl())
+                                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->product_name }}">
+                                @else
+                                    <span>{{ substr($item->product_name, 0, 1) }}</span>
+                                @endif
+                            </div>
+                            <div>
+                                <strong>{{ $item->product_name }}</strong>
+                                <small>SKU: {{ $item->sku ?: 'Not set' }} / Qty {{ $item->quantity }}</small>
+                            </div>
+                            <strong>${{ number_format((float) $item->subtotal, 2) }}</strong>
+                        </div>
+                    @endforeach
+                </div>
+            </div>
+
+            <aside class="zyvora-order-side-stack">
+                <div class="zyvora-order-surface">
+                    <h2>Delivery Details</h2>
+                    <p><strong>{{ $order->customer_name }}</strong></p>
+                    <p>{{ $order->phone }}<br>{{ $order->email }}</p>
+                    <p>{{ $order->address }}<br>{{ $order->city }}{{ $order->postal_code ? ', '.$order->postal_code : '' }}</p>
+                    @if ($order->notes)<p><strong>Note:</strong> {{ $order->notes }}</p>@endif
+                </div>
+
+                <div class="zyvora-order-surface">
+                    <h2>Payment Summary</h2>
+                    <div class="zyvora-checkout-totals">
+                        <div><span>Subtotal</span><strong>${{ number_format((float) $order->subtotal, 2) }}</strong></div>
+                        <div><span>Shipping</span><strong>{{ $order->shipping_amount > 0 ? '$'.number_format((float) $order->shipping_amount, 2) : 'Free' }}</strong></div>
+                        <div class="is-total"><span>Total</span><strong>${{ number_format((float) $order->total, 2) }}</strong></div>
+                    </div>
+                    <p class="zyvora-checkout-note mb-0">Cash on Delivery / {{ ucfirst($order->payment_status) }}</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+
+@endsection

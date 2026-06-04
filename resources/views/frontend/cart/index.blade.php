@@ -59,7 +59,7 @@
                                 </h2>
 
                                 <div class="zyvora-cart-item-meta">
-                                    {{ $product->category_name }} · Stock {{ $product->stock_quantity }}
+                                    {{ $product->category_name }} / Stock {{ $product->stock_quantity }}
                                 </div>
 
                                 <div class="zyvora-cart-actions">
@@ -124,7 +124,7 @@
                         <span>${{ number_format($total, 2) }}</span>
                     </div>
 
-                    <a href="#" class="zyvora-cart-btn mt-3">
+                    <a href="{{ route('checkout.create') }}" class="zyvora-cart-btn mt-3">
                         Continue to Checkout
                     </a>
                 </aside>

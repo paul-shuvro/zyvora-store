@@ -1218,6 +1218,588 @@
     font-weight:900;
 }
 
+.zyvora-order-page{
+    padding:64px 0 84px;
+}
+
+.zyvora-order-heading{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:30px;
+}
+
+.zyvora-order-heading h1{
+    color:#111;
+    font-size:44px;
+    font-weight:900;
+    margin:14px 0 8px;
+}
+
+.zyvora-order-heading p{
+    color:#666;
+    font-size:16px;
+    margin:0;
+}
+
+.zyvora-checkout-steps{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.zyvora-checkout-steps span{
+    display:inline-flex;
+    align-items:center;
+    min-height:36px;
+    padding:0 14px;
+    border:1px solid rgba(0,0,0,.12);
+    border-radius:999px;
+    background:#fff;
+    color:#777;
+    font-size:13px;
+    font-weight:900;
+}
+
+.zyvora-checkout-steps .is-done{
+    color:#137333;
+    border-color:#b7ddc3;
+    background:#edf8f0;
+}
+
+.zyvora-checkout-steps .is-active{
+    color:#fff;
+    border-color:#111;
+    background:#111;
+}
+
+.zyvora-order-alert{
+    display:flex;
+    flex-direction:column;
+    gap:4px;
+    margin-bottom:20px;
+    padding:16px 18px;
+    border:1px solid #efc4c0;
+    border-radius:8px;
+    background:#fff4f3;
+    color:#8d1c13;
+}
+
+.zyvora-checkout-grid,
+.zyvora-order-detail-grid{
+    display:grid;
+    grid-template-columns:minmax(0, 1fr) 390px;
+    gap:24px;
+    align-items:start;
+}
+
+.zyvora-order-surface,
+.zyvora-checkout-summary,
+.zyvora-account-orders,
+.zyvora-admin-order-table-wrap{
+    background:#fff;
+    border:1px solid rgba(0,0,0,.09);
+    border-radius:8px;
+    box-shadow:0 14px 36px rgba(0,0,0,.07);
+}
+
+.zyvora-order-surface{
+    padding:28px;
+}
+
+.zyvora-order-surface-head{
+    display:flex;
+    align-items:flex-start;
+    gap:14px;
+    margin-bottom:24px;
+}
+
+.zyvora-order-surface-head>span{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 38px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#111;
+    color:#fff;
+    font-size:13px;
+    font-weight:900;
+}
+
+.zyvora-order-surface h2,
+.zyvora-order-surface-head h2,
+.zyvora-checkout-summary h2{
+    color:#111;
+    font-size:21px;
+    font-weight:900;
+    margin:0 0 5px;
+}
+
+.zyvora-order-surface p,
+.zyvora-order-surface-head p{
+    color:#666;
+    line-height:1.7;
+    margin:0 0 12px;
+}
+
+.zyvora-checkout-fields{
+    display:grid;
+    grid-template-columns:repeat(2, minmax(0, 1fr));
+    gap:18px;
+}
+
+.zyvora-field-wide{
+    grid-column:1 / -1;
+}
+
+.zyvora-field label{
+    display:block;
+    color:#222;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.zyvora-field input,
+.zyvora-field textarea,
+.zyvora-field select{
+    width:100%;
+    border:1px solid rgba(0,0,0,.15);
+    border-radius:6px;
+    background:#fff;
+    color:#111;
+    padding:12px 13px;
+    outline:none;
+    transition:border-color .2s ease, box-shadow .2s ease;
+}
+
+.zyvora-field input,
+.zyvora-field select{
+    height:48px;
+}
+
+.zyvora-field input:focus,
+.zyvora-field textarea:focus,
+.zyvora-field select:focus{
+    border-color:#ff6600;
+    box-shadow:0 0 0 3px rgba(255,102,0,.12);
+}
+
+.zyvora-field small{
+    display:block;
+    color:#b42318;
+    font-weight:800;
+    margin-top:5px;
+}
+
+.zyvora-payment-choice{
+    border-top:1px solid rgba(0,0,0,.08);
+    margin-top:30px;
+    padding-top:28px;
+}
+
+.zyvora-payment-option{
+    display:grid;
+    grid-template-columns:auto auto 1fr auto;
+    align-items:center;
+    gap:14px;
+    padding:16px;
+    border:1px solid #f0b184;
+    border-radius:8px;
+    background:#fff8f2;
+    cursor:pointer;
+}
+
+.zyvora-payment-option input{
+    accent-color:#ff6600;
+}
+
+.zyvora-payment-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:#111;
+    color:#fff;
+}
+
+.zyvora-payment-option strong,
+.zyvora-payment-option small{
+    display:block;
+}
+
+.zyvora-payment-option small{
+    color:#666;
+    margin-top:3px;
+}
+
+.zyvora-payment-option>i{
+    color:#137333;
+}
+
+.zyvora-checkout-summary{
+    position:sticky;
+    top:20px;
+    padding:24px;
+}
+
+.zyvora-checkout-products{
+    display:grid;
+    gap:14px;
+}
+
+.zyvora-checkout-product{
+    display:grid;
+    grid-template-columns:58px minmax(0, 1fr) auto;
+    align-items:center;
+    gap:12px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.zyvora-checkout-product-image{
+    width:58px;
+    height:58px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:6px;
+    background:#f2f2f2;
+    color:#111;
+    font-weight:900;
+}
+
+.zyvora-checkout-product-image img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.zyvora-checkout-product strong,
+.zyvora-checkout-product small{
+    display:block;
+}
+
+.zyvora-checkout-product small{
+    color:#777;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.zyvora-checkout-product>strong{
+    text-align:right;
+}
+
+.zyvora-checkout-totals{
+    display:grid;
+    gap:12px;
+    margin-top:20px;
+    padding-top:18px;
+    border-top:1px solid rgba(0,0,0,.1);
+}
+
+.zyvora-checkout-totals>div{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    color:#555;
+}
+
+.zyvora-checkout-totals .is-total{
+    color:#111;
+    font-size:21px;
+    padding-top:12px;
+    border-top:1px solid rgba(0,0,0,.1);
+}
+
+.zyvora-place-order-btn,
+.zyvora-order-secondary-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    min-height:48px;
+    padding:0 22px;
+    border-radius:6px;
+    font-size:14px;
+    font-weight:900;
+    transition:.2s ease;
+}
+
+.zyvora-place-order-btn{
+    width:100%;
+    margin-top:20px;
+    border:1px solid #111;
+    background:#111;
+    color:#fff;
+}
+
+.zyvora-place-order-btn:hover{
+    background:#ff6600;
+    border-color:#ff6600;
+}
+
+.zyvora-order-secondary-btn{
+    border:1px solid rgba(0,0,0,.18);
+    background:#fff;
+    color:#111;
+}
+
+.zyvora-order-secondary-btn:hover{
+    color:#fff;
+    border-color:#111;
+    background:#111;
+}
+
+.zyvora-checkout-note{
+    color:#777;
+    text-align:center;
+    font-size:12px;
+    line-height:1.6;
+    margin:13px 0 0;
+}
+
+.zyvora-order-success{
+    max-width:880px;
+    margin:0 auto;
+    padding:54px;
+    text-align:center;
+    background:#fff;
+    border:1px solid rgba(0,0,0,.09);
+    border-radius:8px;
+    box-shadow:0 18px 45px rgba(0,0,0,.08);
+}
+
+.zyvora-success-mark{
+    width:76px;
+    height:76px;
+    margin:0 auto 22px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    background:#157347;
+    color:#fff;
+    font-size:38px;
+}
+
+.zyvora-order-success h1{
+    color:#111;
+    font-size:46px;
+    font-weight:900;
+    margin:16px 0 10px;
+}
+
+.zyvora-order-success>p{
+    color:#666;
+    max-width:640px;
+    margin:0 auto;
+    line-height:1.8;
+}
+
+.zyvora-confirmation-meta{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    overflow:hidden;
+    margin:34px 0;
+    border:1px solid rgba(0,0,0,.1);
+    border-radius:8px;
+    background:rgba(0,0,0,.1);
+}
+
+.zyvora-confirmation-meta span{
+    display:block;
+    padding:17px 12px;
+    background:#fff;
+}
+
+.zyvora-confirmation-meta small,
+.zyvora-confirmation-meta strong{
+    display:block;
+}
+
+.zyvora-confirmation-meta small{
+    color:#777;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.zyvora-confirmation-meta strong{
+    margin-top:5px;
+}
+
+.zyvora-order-row{
+    display:grid;
+    grid-template-columns:1.35fr .8fr .9fr .8fr;
+    gap:20px;
+    align-items:center;
+    margin-bottom:12px;
+    padding:20px;
+    border:1px solid rgba(0,0,0,.09);
+    border-radius:8px;
+    background:#fff;
+    color:#111;
+    box-shadow:0 8px 24px rgba(0,0,0,.05);
+    transition:.2s ease;
+}
+
+.zyvora-order-row:hover{
+    color:#111;
+    border-color:#f0a873;
+    transform:translateY(-2px);
+}
+
+.zyvora-order-row small,
+.zyvora-order-row strong,
+.zyvora-order-row span{
+    display:block;
+}
+
+.zyvora-order-row small{
+    color:#777;
+    font-size:11px;
+    font-weight:900;
+    text-transform:uppercase;
+    margin-bottom:5px;
+}
+
+.zyvora-order-row span:not(.zyvora-order-status){
+    color:#777;
+    font-size:12px;
+    margin-top:5px;
+}
+
+.zyvora-order-row-total{
+    text-align:right;
+}
+
+.zyvora-order-status,
+.zyvora-payment-status{
+    display:inline-flex !important;
+    align-items:center;
+    justify-content:center;
+    width:max-content;
+    padding:6px 10px;
+    border-radius:999px;
+    font-size:11px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+.zyvora-order-status-pending{background:#fff3cd;color:#785b00}
+.zyvora-order-status-processing{background:#dbeafe;color:#164e96}
+.zyvora-order-status-shipped{background:#e9ddff;color:#63329c}
+.zyvora-order-status-delivered{background:#d9f4e2;color:#146c36}
+.zyvora-order-status-cancelled{background:#fde2e1;color:#a12620}
+.zyvora-payment-status{background:#f0f0f0;color:#333}
+
+.zyvora-order-side-stack{
+    display:grid;
+    gap:20px;
+}
+
+.zyvora-account-orders{
+    padding:24px;
+}
+
+.zyvora-account-order-row{
+    display:grid;
+    grid-template-columns:1fr auto auto;
+    gap:18px;
+    align-items:center;
+    padding:14px 0;
+    border-top:1px solid rgba(0,0,0,.08);
+    color:#111;
+}
+
+.zyvora-account-order-row:hover{
+    color:#ff6600;
+}
+
+.zyvora-account-order-row small{
+    display:block;
+    color:#777;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.zyvora-admin-order-filters{
+    display:grid;
+    grid-template-columns:1.5fr .8fr auto auto;
+    gap:14px;
+    align-items:end;
+    margin-bottom:20px;
+    padding:18px;
+    border:1px solid rgba(0,0,0,.09);
+    border-radius:8px;
+    background:#fff;
+}
+
+.zyvora-admin-order-filters .zyvora-place-order-btn{
+    width:auto;
+    margin:0;
+}
+
+.zyvora-admin-order-table-wrap{
+    overflow-x:auto;
+}
+
+.zyvora-admin-order-table{
+    width:100%;
+    min-width:900px;
+    border-collapse:collapse;
+}
+
+.zyvora-admin-order-table th,
+.zyvora-admin-order-table td{
+    padding:16px;
+    text-align:left;
+    border-bottom:1px solid rgba(0,0,0,.08);
+}
+
+.zyvora-admin-order-table th{
+    color:#666;
+    background:#fafafa;
+    font-size:11px;
+    font-weight:900;
+    text-transform:uppercase;
+}
+
+.zyvora-admin-order-table td small{
+    display:block;
+    color:#777;
+    font-size:12px;
+    margin-top:4px;
+}
+
+.zyvora-order-table-action{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#111;
+    color:#fff;
+}
+
+.zyvora-order-table-action:hover{
+    color:#fff;
+    background:#ff6600;
+}
+
+.zyvora-admin-order-update .zyvora-field{
+    margin-top:16px;
+}
+
 @media(max-width:991px){
     .zyvora-cart-panel{
         grid-template-columns:1fr;
@@ -1234,6 +1816,31 @@
 
     .zyvora-dashboard-head{
         flex-direction:column;
+    }
+
+    .zyvora-checkout-grid,
+    .zyvora-order-detail-grid{
+        grid-template-columns:1fr;
+    }
+
+    .zyvora-checkout-summary{
+        position:static;
+    }
+
+    .zyvora-order-row{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .zyvora-order-row-total{
+        text-align:left;
+    }
+
+    .zyvora-confirmation-meta{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .zyvora-admin-order-filters{
+        grid-template-columns:1fr 1fr;
     }
 }
 
@@ -1260,6 +1867,50 @@
 
     .zyvora-auth-title{
         font-size:34px;
+    }
+
+    .zyvora-order-page{
+        padding:40px 0 60px;
+    }
+
+    .zyvora-order-heading{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+
+    .zyvora-order-heading h1,
+    .zyvora-order-success h1{
+        font-size:32px;
+    }
+
+    .zyvora-checkout-steps{
+        flex-wrap:wrap;
+    }
+
+    .zyvora-checkout-fields,
+    .zyvora-order-row,
+    .zyvora-confirmation-meta,
+    .zyvora-admin-order-filters{
+        grid-template-columns:1fr;
+    }
+
+    .zyvora-order-surface,
+    .zyvora-checkout-summary,
+    .zyvora-order-success{
+        padding:20px;
+    }
+
+    .zyvora-checkout-product{
+        grid-template-columns:52px minmax(0, 1fr);
+    }
+
+    .zyvora-checkout-product>strong{
+        grid-column:2;
+        text-align:left;
+    }
+
+    .zyvora-account-order-row{
+        grid-template-columns:1fr;
     }
 }
 

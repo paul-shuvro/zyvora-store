@@ -50,12 +50,12 @@
             </div>
 
             <div class="zyvora-dashboard-card">
-                <span>Storefront</span>
-                <h2>Ready</h2>
-                <p>Hero, categories, and homepage controls are protected now.</p>
+                <span>Orders</span>
+                <h2>{{ $totalOrders }}</h2>
+                <p>{{ $pendingOrders }} pending orders. Revenue: ${{ number_format((float) $totalRevenue, 2) }}</p>
 
-                <a href="{{ route('admin.categories.edit') }}">
-                    Manage Categories
+                <a href="{{ route('admin.orders.index') }}">
+                    Manage Orders
                 </a>
             </div>
         </div>
