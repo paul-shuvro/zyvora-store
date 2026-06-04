@@ -504,6 +504,9 @@
             <a href="{{ route('orders.index') }}" class="{{ request()->routeIs('orders.*', 'payments.*') ? 'active' : '' }}">
                 <i class="bi bi-bag-check-fill"></i> My Orders
             </a>
+            <a href="{{ route('wishlist.index') }}" class="{{ request()->routeIs('wishlist.*') ? 'active' : '' }}">
+                <i class="bi bi-heart-fill"></i> My Wishlist
+            </a>
             <a href="{{ route('cart.index') }}" class="{{ request()->routeIs('cart.index') ? 'active' : '' }}">
                 <i class="bi bi-cart3"></i> My Cart
             </a>
