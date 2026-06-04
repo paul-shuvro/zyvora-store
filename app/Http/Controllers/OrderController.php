@@ -24,7 +24,7 @@ class OrderController extends Controller
         $this->authorizeOwner($request, $order);
 
         return view('frontend.orders.show', [
-            'order' => $order->load('items'),
+            'order' => $order->load(['items', 'cancellationRequest']),
         ]);
     }
 
