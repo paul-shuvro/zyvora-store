@@ -1,5 +1,20 @@
 @extends('layouts.customer')
 
+@push('styles')
+<style>
+    .zyvora-saved-addresses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+    .zyvora-saved-address{display:block;padding:16px;border:1px solid #e5e1d5;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
+    .zyvora-saved-address:hover,.zyvora-saved-address:has(input:checked){border-color:#ff6600;box-shadow:0 8px 24px rgba(255,102,0,.09)}
+    .zyvora-saved-address input{accent-color:#ff6600}
+    .zyvora-saved-address strong,.zyvora-saved-address span{display:block}
+    .zyvora-saved-address strong{margin:7px 0 3px}
+    .zyvora-saved-address span{color:#727982;font-size:12px;line-height:1.55}
+    .zyvora-check-control{display:flex;align-items:center;gap:9px;color:#4f5861;font-size:13px;font-weight:700}
+    .zyvora-check-control input{accent-color:#ff6600}
+    @media(max-width:650px){.zyvora-saved-addresses{grid-template-columns:1fr}}
+</style>
+@endpush
+
 @section('customer_content')
 
 <section class="zyvora-order-page">
@@ -36,6 +51,25 @@
                         <p>Use an address and phone number available during delivery.</p>
                     </div>
                 </div>
+
+                @if ($addresses->isNotEmpty())
+                    <div class="zyvora-saved-addresses">
+                        @foreach ($addresses as $savedAddress)
+                            <label class="zyvora-saved-address">
+                                <input type="radio" name="saved_address_choice"
+                                    data-name="{{ $savedAddress->recipient_name }}"
+                                    data-phone="{{ $savedAddress->phone }}"
+                                    data-address="{{ $savedAddress->address }}"
+                                    data-city="{{ $savedAddress->city }}"
+                                    data-postal="{{ $savedAddress->postal_code }}"
+                                    @checked($savedAddress->is_default && ! old('address'))>
+                                <strong>{{ $savedAddress->label }}{{ $savedAddress->is_default ? ' / Default' : '' }}</strong>
+                                <span>{{ $savedAddress->recipient_name }} / {{ $savedAddress->phone }}</span>
+                                <span>{{ $savedAddress->address }}, {{ $savedAddress->city }}</span>
+                            </label>
+                        @endforeach
+                    </div>
+                @endif
 
                 <div class="zyvora-checkout-fields">
                     <div class="zyvora-field zyvora-field-wide">
@@ -78,6 +112,13 @@
                         <label for="notes">Order Notes</label>
                         <textarea id="notes" name="notes" rows="4" placeholder="Delivery instructions or helpful notes">{{ old('notes') }}</textarea>
                         @error('notes') <small>{{ $message }}</small> @enderror
+                    </div>
+
+                    <div class="zyvora-field zyvora-field-wide">
+                        <label class="zyvora-check-control">
+                            <input type="checkbox" name="save_address" value="1" @checked(old('save_address'))>
+                            Save these delivery details to my address book
+                        </label>
                     </div>
                 </div>
 
@@ -161,3 +202,18 @@
 </section>
 
 @endsection
+
+@push('scripts')
+<script>
+    document.querySelectorAll('[name="saved_address_choice"]').forEach((choice) => {
+        choice.addEventListener('change', () => {
+            const fields = {customer_name: 'name', phone: 'phone', address: 'address', city: 'city', postal_code: 'postal'};
+            Object.entries(fields).forEach(([id, key]) => {
+                const input = document.getElementById(id);
+                if (input) input.value = choice.dataset[key] || '';
+            });
+        });
+        if (choice.checked) choice.dispatchEvent(new Event('change'));
+    });
+</script>
+@endpush
