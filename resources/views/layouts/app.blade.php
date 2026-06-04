@@ -179,10 +179,15 @@
             border-bottom:1px solid #ddd;
         }
 
+        .navbar-area .navbar{
+            min-height:52px;
+            padding:4px 0;
+        }
+
         .navbar-nav .nav-link{
             color:#111;
             font-weight:600;
-            padding:18px 16px;
+            padding:10px 12px;
         }
 
         .navbar-nav .nav-link:hover{
