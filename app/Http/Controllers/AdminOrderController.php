@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Services\CustomerExperienceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,6 +13,8 @@ use Illuminate\View\View;
 
 class AdminOrderController extends Controller
 {
+    public function __construct(private readonly CustomerExperienceService $experience) {}
+
     public function index(Request $request): View
     {
         $search = trim((string) $request->query('search'));
@@ -36,7 +39,7 @@ class AdminOrderController extends Controller
     public function show(Order $order): View
     {
         return view('admin.orders.show', [
-            'order' => $order->load(['items', 'user', 'paymentTransactions']),
+            'order' => $order->load(['items', 'user', 'paymentTransactions', 'cancellationRequest']),
         ]);
     }
 
@@ -79,6 +82,43 @@ class AdminOrderController extends Controller
             $order->update($validated);
         });
 
+        if ($order->user && $order->wasChanged('status')) {
+            $this->experience->notify($order->user, 'order_status', 'Order status updated', "{$order->order_number} is now {$order->status}.", route('orders.show', $order));
+        }
+
         return back()->with('success', 'Order status updated successfully.');
+    }
+
+    public function resolveCancellation(Request $request, Order $order): RedirectResponse
+    {
+        $validated = $request->validate([
+            'decision' => ['required', 'in:approved,rejected'],
+            'admin_note' => ['nullable', 'string', 'max:1000'],
+        ]);
+        $cancellation = $order->cancellationRequest()->where('status', 'pending')->firstOrFail();
+
+        if ($validated['decision'] === 'approved') {
+            DB::transaction(function () use ($order): void {
+                $order->load('items.product');
+                if ($order->status !== 'cancelled') {
+                    foreach ($order->items as $item) {
+                        $item->product?->increment('stock_quantity', $item->quantity);
+                    }
+                    $order->update(['status' => 'cancelled']);
+                }
+            });
+        }
+
+        $cancellation->update([
+            'status' => $validated['decision'],
+            'admin_note' => $validated['admin_note'] ?? null,
+            'resolved_at' => now(),
+        ]);
+
+        if ($order->user) {
+            $this->experience->notify($order->user, 'cancellation', 'Cancellation request '.$validated['decision'], "Your cancellation request for {$order->order_number} was {$validated['decision']}.", route('orders.show', $order));
+        }
+
+        return back()->with('success', 'Cancellation request resolved.');
     }
 }
