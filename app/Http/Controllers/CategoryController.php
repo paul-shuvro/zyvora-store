@@ -18,6 +18,7 @@ class CategoryController extends Controller
         'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
         'max:4096',
     ];
+
     public function show(Category $category): View
     {
         $categoryNames = collect([
