@@ -37,7 +37,7 @@ class ProductController extends Controller
         $customer = auth()->check() && ! auth()->user()->is_admin
             ? auth()->user()
             : null;
-        $product->load(['approvedReviews.user']);
+        $product->load(['approvedReviews.user', 'galleryImages']);
 
         return view('frontend.products.show', [
             'product' => $product,
@@ -47,6 +47,10 @@ class ProductController extends Controller
                 : $product->rating,
             'detailItems' => $product->detailItems(),
             'descriptionIntro' => $product->descriptionIntro(),
+            'galleryImages' => collect([$product->imageUrl()])
+                ->merge($product->galleryImages->map->imageUrl())
+                ->filter()
+                ->values(),
             'canReview' => $customer?->orders()
                 ->where('status', 'delivered')
                 ->whereHas('items', fn ($query) => $query->where('product_id', $product->id))
@@ -130,6 +134,7 @@ class ProductController extends Controller
             'formTitle' => 'Create Product',
             'formAction' => route('admin.products.store'),
             'formMethod' => 'POST',
+            'gallerySlots' => collect(),
         ]);
     }
 
@@ -144,6 +149,7 @@ class ProductController extends Controller
         }
 
         $product->save();
+        $this->syncGalleryImages($request, $product);
 
         return redirect()
             ->route('admin.products.edit')
@@ -157,6 +163,7 @@ class ProductController extends Controller
             'formTitle' => 'Edit Product',
             'formAction' => route('admin.products.update', $product),
             'formMethod' => 'PUT',
+            'gallerySlots' => $product->galleryImages()->get()->keyBy('slot'),
         ]);
     }
 
@@ -174,6 +181,7 @@ class ProductController extends Controller
         }
 
         $product->save();
+        $this->syncGalleryImages($request, $product);
 
         return redirect()
             ->route('admin.products.edit')
@@ -186,6 +194,7 @@ class ProductController extends Controller
             Storage::disk('public')->delete($product->image);
         }
 
+        Storage::disk('public')->delete($product->galleryImages()->pluck('path')->all());
         $product->delete();
 
         return redirect()
@@ -211,6 +220,10 @@ class ProductController extends Controller
             'is_trending' => ['nullable', 'boolean'],
             'status' => ['nullable', 'boolean'],
             'image' => self::IMAGE_RULES,
+            'gallery_images' => ['nullable', 'array', 'max:5'],
+            'gallery_images.*' => self::IMAGE_RULES,
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['integer', 'between:1,5'],
         ];
     }
 
@@ -246,5 +259,40 @@ class ProductController extends Controller
         }
 
         return $slug;
+    }
+
+    private function syncGalleryImages(Request $request, Product $product): void
+    {
+        $removeSlots = collect($request->input('remove_gallery', []))
+            ->map(fn ($slot) => (int) $slot)
+            ->filter(fn (int $slot) => $slot >= 1 && $slot <= 5);
+
+        foreach ($removeSlots as $slot) {
+            $image = $product->galleryImages()->where('slot', $slot)->first();
+
+            if ($image) {
+                Storage::disk('public')->delete($image->path);
+                $image->delete();
+            }
+        }
+
+        foreach (range(1, 5) as $slot) {
+            if (! $request->hasFile("gallery_images.{$slot}")) {
+                continue;
+            }
+
+            $existing = $product->galleryImages()->where('slot', $slot)->first();
+
+            if ($existing) {
+                Storage::disk('public')->delete($existing->path);
+            }
+
+            $path = $request->file("gallery_images.{$slot}")->store('products/gallery', 'public');
+
+            $product->galleryImages()->updateOrCreate(
+                ['slot' => $slot],
+                ['path' => $path],
+            );
+        }
     }
 }
