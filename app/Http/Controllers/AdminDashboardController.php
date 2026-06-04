@@ -3,14 +3,50 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Models\OrderItem;
 use App\Models\Product;
 use App\Models\User;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class AdminDashboardController extends Controller
 {
     public function index(): View
     {
+        $monthStart = now()->startOfMonth();
+        $monthEnd = now()->endOfMonth();
+
+        $salesByDay = Order::query()
+            ->whereNotIn('status', ['cancelled'])
+            ->whereBetween('placed_at', [$monthStart, $monthEnd])
+            ->get(['placed_at', 'total'])
+            ->groupBy(fn (Order $order) => $order->placed_at->day)
+            ->map(fn ($orders) => (float) $orders->sum('total'));
+
+        $salesChart = collect(range(1, $monthStart->daysInMonth))
+            ->map(fn (int $day) => [
+                'day' => $day,
+                'value' => $salesByDay->get($day, 0),
+            ]);
+
+        $topCategories = OrderItem::query()
+            ->join('orders', 'orders.id', '=', 'order_items.order_id')
+            ->join('products', 'products.id', '=', 'order_items.product_id')
+            ->whereNotIn('orders.status', ['cancelled'])
+            ->select('products.category_name', DB::raw('SUM(order_items.quantity) as sold_quantity'))
+            ->groupBy('products.category_name')
+            ->orderByDesc('sold_quantity')
+            ->limit(3)
+            ->get();
+
+        $topCategoryTotal = max(1, (int) $topCategories->sum('sold_quantity'));
+        $categoryColors = ['#ff6600', '#ffad42', '#384b73'];
+
+        $topCategories->each(function (OrderItem $category, int $index) use ($topCategoryTotal, $categoryColors): void {
+            $category->percentage = round(((int) $category->sold_quantity / $topCategoryTotal) * 100);
+            $category->chart_color = $categoryColors[$index] ?? '#8994a5';
+        });
+
         return view('admin.dashboard', [
             'totalProducts' => Product::query()->count(),
             'activeProducts' => Product::query()->where('status', true)->count(),
@@ -27,6 +63,9 @@ class AdminDashboardController extends Controller
                 ->orderBy('stock_quantity')
                 ->limit(6)
                 ->get(),
+            'salesChart' => $salesChart,
+            'salesMonth' => $monthStart->format('F Y'),
+            'topCategories' => $topCategories,
         ]);
     }
 }
