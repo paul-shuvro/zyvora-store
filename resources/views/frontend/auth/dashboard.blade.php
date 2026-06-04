@@ -1,83 +1,66 @@
-@extends('layouts.app')
+@extends('layouts.customer')
 
-@section('content')
+@section('customer_content')
 
-<section class="zyvora-auth-page">
-    <div class="container">
-        <div class="zyvora-dashboard-head">
-            <div>
-                <span class="zyvora-section-subtitle">
-                    Customer Dashboard
-                </span>
+<div class="zyvora-customer-overview-head">
+    <span class="zyvora-customer-kicker">Customer Dashboard</span>
+    <h1>Hello, {{ $user->name }}</h1>
+    <p>Everything about your Zyvora shopping journey is together in one secure account panel.</p>
+</div>
 
-                <h1 class="zyvora-auth-title">
-                    Hello, {{ $user->name }}
-                </h1>
-
-                <p class="zyvora-auth-text">
-                    Manage your Zyvora shopping journey from one clean account space.
-                </p>
-            </div>
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-
-                <button type="submit" class="zyvora-auth-logout">
-                    Sign Out
-                </button>
-            </form>
-        </div>
-
-        <div class="zyvora-dashboard-grid">
-            <div class="zyvora-dashboard-card">
-                <span>Profile</span>
-                <h2>{{ $user->name }}</h2>
-                <p>{{ $user->email }}</p>
-            </div>
-
-            <div class="zyvora-dashboard-card">
-                <span>Cart Items</span>
-                <h2>{{ $cartCount }}</h2>
-                <p>Products currently saved in your session cart.</p>
-
-                <a href="{{ route('cart.index') }}">
-                    View Cart
-                </a>
-            </div>
-
-            <div class="zyvora-dashboard-card">
-                <span>Orders</span>
-                <h2>{{ $orderCount }}</h2>
-                <p>View order status, totals, and purchased products.</p>
-
-                <a href="{{ route('orders.index') }}">
-                    View Orders
-                </a>
-            </div>
-        </div>
-
-        @if ($recentOrders->isNotEmpty())
-            <div class="zyvora-account-orders mt-4">
-                <div class="d-flex align-items-center justify-content-between gap-3 mb-3">
-                    <h2 class="h4 fw-bold mb-0">Recent Orders</h2>
-                    <a href="{{ route('orders.index') }}" class="fw-bold text-dark">View All</a>
-                </div>
-
-                @foreach ($recentOrders as $order)
-                    <a href="{{ route('orders.show', $order) }}" class="zyvora-account-order-row">
-                        <span>
-                            <strong>{{ $order->order_number }}</strong>
-                            <small>{{ $order->placed_at->format('M d, Y') }}</small>
-                        </span>
-                        <span class="zyvora-order-status zyvora-order-status-{{ $order->status }}">
-                            {{ ucfirst($order->status) }}
-                        </span>
-                        <strong>${{ number_format((float) $order->total, 2) }}</strong>
-                    </a>
-                @endforeach
-            </div>
-        @endif
+<div class="zyvora-customer-stat-grid">
+    <a href="{{ route('orders.index') }}" class="zyvora-customer-stat">
+        <span><span>Total Orders</span><strong>{{ $orderCount }}</strong><small>Your complete order history</small></span>
+        <i class="bi bi-bag-check-fill"></i>
+    </a>
+    <a href="{{ route('orders.index') }}" class="zyvora-customer-stat">
+        <span><span>Active Orders</span><strong>{{ $pendingOrderCount }}</strong><small>Pending or processing</small></span>
+        <i class="bi bi-truck"></i>
+    </a>
+    <a href="{{ route('cart.index') }}" class="zyvora-customer-stat">
+        <span><span>Cart Items</span><strong>{{ $cartCount }}</strong><small>Products ready for checkout</small></span>
+        <i class="bi bi-cart3"></i>
+    </a>
+    <div class="zyvora-customer-stat">
+        <span><span>Total Spent</span><strong>${{ number_format((float) $totalSpent, 2) }}</strong><small>Excluding cancelled orders</small></span>
+        <i class="bi bi-wallet2"></i>
     </div>
-</section>
+</div>
+
+<div class="zyvora-customer-dashboard-grid">
+    <section class="zyvora-customer-panel">
+        <div class="zyvora-customer-panel-head">
+            <h2>Recent Orders</h2>
+            <a href="{{ route('orders.index') }}">View All</a>
+        </div>
+        @forelse ($recentOrders as $order)
+            <a href="{{ route('orders.show', $order) }}" class="zyvora-customer-order-row">
+                <span><strong>{{ $order->order_number }}</strong><small>{{ $order->placed_at->format('M d, Y / h:i A') }}</small></span>
+                <span class="zyvora-order-status zyvora-order-status-{{ $order->status }}">{{ ucfirst($order->status) }}</span>
+                <strong>${{ number_format((float) $order->total, 2) }}</strong>
+            </a>
+        @empty
+            <div class="zyvora-customer-empty">You have not placed an order yet.</div>
+        @endforelse
+    </section>
+
+    <section class="zyvora-customer-panel">
+        <div class="zyvora-customer-panel-head">
+            <h2>Profile</h2>
+            <a href="{{ route('profile.edit') }}">Edit Profile</a>
+        </div>
+        <div class="zyvora-customer-profile">
+            <div class="zyvora-customer-profile-avatar">
+                @if ($user->profilePictureUrl())
+                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}">
+                @else
+                    {{ strtoupper(substr($user->name, 0, 1)) }}
+                @endif
+            </div>
+            <h3>{{ $user->name }}</h3>
+            <p>{{ $user->email }}</p>
+        </div>
+    </section>
+</div>
 
 @endsection
