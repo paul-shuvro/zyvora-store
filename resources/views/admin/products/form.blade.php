@@ -1,12 +1,24 @@
 @extends('layouts.admin')
 
+@push('styles')
+<style>
+    .zyvora-admin-gallery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+    .zyvora-admin-gallery-slot{overflow:hidden;border:1px solid #ded9ca;border-radius:8px;background:#fff}
+    .zyvora-admin-gallery-preview{height:150px;display:grid;place-items:center;overflow:hidden;background:#f5f4ef;color:#999;font-size:12px;text-align:center}
+    .zyvora-admin-gallery-preview img{width:100%;height:100%;display:block;object-fit:cover}
+    .zyvora-admin-gallery-controls{padding:12px}.zyvora-admin-gallery-controls strong{display:block;margin-bottom:8px;font-size:13px}
+    .zyvora-admin-gallery-remove{display:flex;align-items:center;gap:7px;margin-top:9px;color:#a12620;font-size:12px;font-weight:700}
+    @media(max-width:1200px){.zyvora-admin-gallery-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:700px){.zyvora-admin-gallery-grid{grid-template-columns:1fr 1fr}}
+</style>
+@endpush
+
 @section('admin_content')
 <section class="py-5">
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
             <div>
                 <h1 class="h3 fw-bold mb-1">{{ $formTitle }}</h1>
-                <p class="text-muted mb-0">Add or update product details, pricing, stock, and image.</p>
+                <p class="text-muted mb-0">Add or update product details, primary image, and five optional gallery images.</p>
             </div>
 
             <div class="d-flex gap-2">
@@ -60,6 +72,7 @@
                             @error('image')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                            <small class="text-muted d-block mt-2">Primary image used on product cards and as the first gallery image.</small>
                         </div>
                     </div>
                 </div>
@@ -225,10 +238,53 @@
                                     </div>
                                 </div>
                             </div>
+                </div>
+            </div>
+
+            <div class="card mt-4">
+                <div class="card-body">
+                    <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                        <div>
+                            <h2 class="h5 fw-bold mb-1">Product Gallery</h2>
+                            <p class="text-muted mb-0">Upload up to five additional views. Empty slots will stay hidden from customers.</p>
                         </div>
+                        <span class="badge text-bg-dark">5 Optional Slots</span>
                     </div>
 
-                    <div class="mt-4 d-flex gap-3">
+                    <div class="zyvora-admin-gallery-grid">
+                        @foreach (range(1, 5) as $slot)
+                            @php($galleryImage = $gallerySlots->get($slot))
+                            <div class="zyvora-admin-gallery-slot">
+                                <div class="zyvora-admin-gallery-preview">
+                                    @if ($galleryImage?->imageUrl())
+                                        <img src="{{ $galleryImage->imageUrl() }}" alt="Gallery image {{ $slot }}">
+                                    @else
+                                        <span>Gallery slot {{ $slot }}<br>Currently empty</span>
+                                    @endif
+                                </div>
+                                <div class="zyvora-admin-gallery-controls">
+                                    <strong>Gallery Image {{ $slot }}</strong>
+                                    <input type="file"
+                                           name="gallery_images[{{ $slot }}]"
+                                           class="form-control form-control-sm @error('gallery_images.'.$slot) is-invalid @enderror"
+                                           accept="image/*">
+                                    @error('gallery_images.'.$slot)
+                                        <div class="invalid-feedback">{{ $message }}</div>
+                                    @enderror
+                                    @if ($galleryImage)
+                                        <label class="zyvora-admin-gallery-remove">
+                                            <input type="checkbox" name="remove_gallery[]" value="{{ $slot }}">
+                                            Remove this image
+                                        </label>
+                                    @endif
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-4 d-flex gap-3">
                         <button type="submit" class="btn btn-dark px-4">
                             Save Product
                         </button>
