@@ -24,7 +24,15 @@ class AdminAuthenticationTest extends TestCase
         ])->assertRedirect(route('admin.dashboard'));
 
         $this->assertAuthenticatedAs($admin);
-        $this->get(route('admin.dashboard'))->assertOk();
+        $this->get(route('admin.dashboard'))
+            ->assertOk()
+            ->assertSee('Zyvora Admin')
+            ->assertSee(route('admin.products.edit'), false)
+            ->assertSee(route('admin.products.create'), false)
+            ->assertSee(route('admin.categories.edit'), false)
+            ->assertSee(route('admin.hero.edit'), false)
+            ->assertSee(route('admin.homepage-sections.edit'), false)
+            ->assertSee(route('admin.orders.index'), false);
     }
 
     public function test_customer_is_redirected_to_admin_login_for_admin_dashboard(): void
