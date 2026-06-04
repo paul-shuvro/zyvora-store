@@ -44,6 +44,11 @@ class User extends Authenticatable
         return $this->belongsToMany(Product::class, 'wishlists')->withTimestamps();
     }
 
+    public function addresses(): HasMany { return $this->hasMany(Address::class); }
+    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
+    public function customerNotifications(): HasMany { return $this->hasMany(CustomerNotification::class); }
+    public function accountActivities(): HasMany { return $this->hasMany(AccountActivity::class); }
+
     public function profilePictureUrl(): ?string
     {
         if ($this->profile_image && ! Str::startsWith($this->profile_image, ['http://', 'https://'])) {
