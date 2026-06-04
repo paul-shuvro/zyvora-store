@@ -2,7 +2,9 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
@@ -28,8 +30,9 @@ class AppServiceProvider extends ServiceProvider
             $wishlistData = $request->attributes->get('zyvora_wishlist_data');
 
             if ($wishlistData === null) {
-                $wishlistIds = auth()->check() && ! auth()->user()->is_admin
-                    ? auth()->user()->wishlistProducts()->pluck('products.id')->all()
+                $user = Auth::user();
+                $wishlistIds = $user instanceof User && ! $user->is_admin
+                    ? $user->wishlistProducts()->pluck('products.id')->all()
                     : [];
 
                 $wishlistData = [
