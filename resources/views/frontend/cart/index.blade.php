@@ -1,6 +1,6 @@
-@extends('layouts.app')
+@extends(auth()->check() && ! auth()->user()->is_admin ? 'layouts.customer' : 'layouts.app')
 
-@section('content')
+@section(auth()->check() && ! auth()->user()->is_admin ? 'customer_content' : 'content')
 
 <section class="zyvora-cart-page">
     <div class="container">
