@@ -37,10 +37,14 @@
                              class="header-account-icon">
                     </a>
 
-                    <a href="#">
+                    <a href="{{ auth()->check() && ! auth()->user()->is_admin ? route('wishlist.index') : route('login') }}" class="header-wishlist-link">
                         <img src="{{ asset('assets/images/wishlist-icon.svg') }}"
                              alt="Wishlist"
                              class="header-wishlist-icon">
+
+                        @if (($wishlistCount ?? 0) > 0)
+                            <span class="header-wishlist-count">{{ $wishlistCount }}</span>
+                        @endif
                     </a>
 
                     <a href="{{ route('cart.index') }}" class="header-cart-link">
