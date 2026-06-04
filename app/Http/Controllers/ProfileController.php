@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\CustomerExperienceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -12,6 +13,8 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
+    public function __construct(private readonly CustomerExperienceService $experience) {}
+
     public function edit(Request $request): View
     {
         return view('frontend.auth.profile', [
@@ -30,6 +33,7 @@ class ProfileController extends Controller
         ]);
 
         $user->update($validated);
+        $this->experience->activity($user, $request, 'profile_updated', 'Updated profile information.');
 
         return back()->with('success', 'Your profile information has been updated.');
     }
@@ -44,6 +48,7 @@ class ProfileController extends Controller
         $request->user()->update([
             'password' => $validated['password'],
         ]);
+        $this->experience->activity($request->user(), $request, 'password_updated', 'Updated account password.');
 
         return back()->with('success', 'Your password has been updated securely.');
     }
@@ -66,6 +71,7 @@ class ProfileController extends Controller
             'profile_image' => $path,
             'profile_avatar' => null,
         ]);
+        $this->experience->activity($user, $request, 'profile_picture_updated', 'Updated profile picture.');
 
         return back()->with('success', 'Your profile picture has been updated.');
     }
@@ -84,6 +90,7 @@ class ProfileController extends Controller
             'profile_image' => null,
             'profile_avatar' => $validated['profile_avatar'],
         ]);
+        $this->experience->activity($user, $request, 'avatar_selected', 'Selected a profile avatar.');
 
         return back()->with('success', 'Your selected avatar is now active.');
     }
@@ -98,6 +105,7 @@ class ProfileController extends Controller
             'profile_image' => null,
             'profile_avatar' => null,
         ]);
+        $this->experience->activity($user, $request, 'profile_picture_removed', 'Removed profile picture.');
 
         return back()->with('success', 'Your profile picture has been reset.');
     }
