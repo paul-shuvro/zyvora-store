@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\CustomerExperienceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -11,6 +12,8 @@ use Illuminate\View\View;
 
 class AuthController extends Controller
 {
+    public function __construct(private readonly CustomerExperienceService $experience) {}
+
     public function showRegister(): View
     {
         return view('frontend.auth.register');
@@ -28,6 +31,7 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $this->experience->activity($user, $request, 'account_created', 'Created a Zyvora customer account.');
 
         return redirect()->route('dashboard')->with('success', 'Welcome to your Zyvora account.');
     }
@@ -53,12 +57,15 @@ class AuthController extends Controller
         }
 
         $request->session()->regenerate();
+        $this->experience->activity($request->user(), $request, 'signed_in', 'Signed in to the customer account.');
 
         return redirect()->intended(route('dashboard'))->with('success', 'You are signed in.');
     }
 
     public function logout(Request $request): RedirectResponse
     {
+        $user = $request->user();
+        $this->experience->activity($user, $request, 'signed_out', 'Signed out of the customer account.');
         Auth::logout();
 
         $request->session()->invalidate();
