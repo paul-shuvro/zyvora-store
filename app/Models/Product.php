@@ -105,6 +105,11 @@ class Product extends Model
             ->withTimestamps();
     }
 
+    public function wishedByUsers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'wishlists')->withTimestamps();
+    }
+
     public function discountPercentage(): ?int
     {
         if (! $this->old_price || $this->old_price <= $this->price) {
