@@ -3,10 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
-use App\Models\PaymentTransaction;
 use App\Models\Product;
-use App\Services\SslCommerzService;
 use App\Services\CustomerExperienceService;
+use App\Services\SslCommerzService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
@@ -20,9 +19,7 @@ class CheckoutController extends Controller
     public function __construct(
         private readonly SslCommerzService $sslCommerz,
         private readonly CustomerExperienceService $experience,
-    )
-    {
-    }
+    ) {}
 
     public function create(Request $request): View|RedirectResponse
     {
