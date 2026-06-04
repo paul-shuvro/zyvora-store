@@ -121,6 +121,28 @@
             vertical-align:middle;
         }
 
+        .header-wishlist-link{
+            position:relative;
+            display:inline-block;
+        }
+
+        .header-wishlist-count{
+            position:absolute;
+            top:-8px;
+            right:-10px;
+            min-width:20px;
+            height:20px;
+            padding:0 6px;
+            border:2px solid #F3EFD9;
+            border-radius:999px;
+            background:#ff6600;
+            color:#fff;
+            font-size:12px;
+            font-weight:900;
+            line-height:16px;
+            text-align:center;
+        }
+
         .zyvora-page-loader{
             position:fixed;
             inset:0;
@@ -745,6 +767,22 @@
     color:#fff;
 }
 
+.zyvora-wishlist-form{
+    position:absolute;
+    top:12px;
+    right:12px;
+    z-index:2;
+}
+
+.zyvora-wishlist-form .zyvora-wishlist-btn{
+    position:static;
+}
+
+.zyvora-wishlist-btn.is-active{
+    background:#ff6600;
+    color:#fff;
+}
+
 .zyvora-product-info{
     padding:22px;
 }
@@ -849,17 +887,77 @@
 }
 
 .zyvora-flash{
+    position:relative;
+    overflow:hidden;
     padding:14px 18px;
-    border-radius:14px;
+    border-radius:8px;
     background:#111;
     color:#fff;
     font-size:15px;
     font-weight:800;
     box-shadow:0 18px 40px rgba(0,0,0,.18);
+    transform:translateX(calc(100% + 24px));
+    opacity:0;
+    animation:zyvora-flash-enter .38s cubic-bezier(.22,1,.36,1) forwards;
+    transition:opacity .28s ease, transform .28s ease;
+}
+
+.zyvora-flash::after{
+    content:'';
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:3px;
+    background:#ff6600;
+    transform-origin:left;
+    animation:zyvora-flash-timer 2.6s linear forwards;
+}
+
+.zyvora-flash.is-leaving{
+    opacity:0;
+    transform:translateX(calc(100% + 24px)) scale(.96);
+}
+
+.zyvora-flash.is-paused::after{
+    animation-play-state:paused;
 }
 
 .zyvora-flash-error{
     background:#b42318;
+}
+
+.zyvora-flash-error::after{
+    background:#ffd0cc;
+}
+
+@keyframes zyvora-flash-enter{
+    from{
+        transform:translateX(calc(100% + 24px)) scale(.96);
+        opacity:0;
+    }
+
+    to{
+        transform:translateX(0) scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes zyvora-flash-timer{
+    from{transform:scaleX(1)}
+    to{transform:scaleX(0)}
+}
+
+@media(prefers-reduced-motion:reduce){
+    .zyvora-flash,
+    .zyvora-flash::after{
+        animation:none;
+    }
+
+    .zyvora-flash{
+        transform:none;
+        opacity:1;
+    }
 }
 
 .zyvora-cart-page{
@@ -2183,21 +2281,21 @@
 
 <div class="zyvora-flash-wrap">
     @if (session('success'))
-        <div class="zyvora-flash">{{ session('success') }}</div>
+        <div class="zyvora-flash" data-flash-message>{{ session('success') }}</div>
     @endif
 
     @if (session('error'))
-        <div class="zyvora-flash zyvora-flash-error">{{ session('error') }}</div>
+        <div class="zyvora-flash zyvora-flash-error" data-flash-message>{{ session('error') }}</div>
     @endif
 </div>
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.header')
 @endif
 
 @yield('content')
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.footer')
 @endif
 
