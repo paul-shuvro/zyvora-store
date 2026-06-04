@@ -62,6 +62,19 @@ class Order extends Model
         return $this->hasMany(OrderItem::class);
     }
 
+    public function cancellationRequest()
+    {
+        return $this->hasOne(OrderCancellationRequest::class);
+    }
+
+    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
+
+    public function canRequestCancellation(): bool
+    {
+        return in_array($this->status, ['pending', 'processing'], true)
+            && ! $this->cancellationRequest()->exists();
+    }
+
     public function paymentTransactions(): HasMany
     {
         return $this->hasMany(PaymentTransaction::class);
