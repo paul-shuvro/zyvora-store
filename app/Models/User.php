@@ -10,8 +10,9 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
-#[Fillable(['name', 'email', 'password', 'is_admin'])]
+#[Fillable(['name', 'email', 'password', 'is_admin', 'profile_image', 'profile_avatar'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -35,5 +36,25 @@ class User extends Authenticatable
     public function orders(): HasMany
     {
         return $this->hasMany(Order::class);
+    }
+
+    public function profilePictureUrl(): ?string
+    {
+        if ($this->profile_image && ! Str::startsWith($this->profile_image, ['http://', 'https://'])) {
+            return asset('storage/'.$this->profile_image);
+        }
+
+        if ($this->profile_avatar && in_array($this->profile_avatar, self::availableAvatars(), true)) {
+            return asset('assets/images/avatars/'.$this->profile_avatar);
+        }
+
+        return null;
+    }
+
+    public static function availableAvatars(): array
+    {
+        return collect(range(1, 10))
+            ->map(fn (int $number) => 'avatar-'.str_pad((string) $number, 2, '0', STR_PAD_LEFT).'.png')
+            ->all();
     }
 }
