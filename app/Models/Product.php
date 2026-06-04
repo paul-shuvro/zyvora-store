@@ -121,6 +121,11 @@ class Product extends Model
         return $this->reviews()->where('is_approved', true);
     }
 
+    public function galleryImages(): HasMany
+    {
+        return $this->hasMany(ProductImage::class)->orderBy('slot');
+    }
+
     public function discountPercentage(): ?int
     {
         if (! $this->old_price || $this->old_price <= $this->price) {
