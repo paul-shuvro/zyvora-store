@@ -8,5 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class AccountActivity extends Model
 {
     protected $fillable = ['user_id', 'type', 'description', 'ip_address', 'user_agent'];
-    public function user(): BelongsTo { return $this->belongsTo(User::class); }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
 }

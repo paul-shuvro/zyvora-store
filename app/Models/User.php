@@ -7,8 +7,8 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Str;
@@ -44,10 +44,25 @@ class User extends Authenticatable
         return $this->belongsToMany(Product::class, 'wishlists')->withTimestamps();
     }
 
-    public function addresses(): HasMany { return $this->hasMany(Address::class); }
-    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
-    public function customerNotifications(): HasMany { return $this->hasMany(CustomerNotification::class); }
-    public function accountActivities(): HasMany { return $this->hasMany(AccountActivity::class); }
+    public function addresses(): HasMany
+    {
+        return $this->hasMany(Address::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function customerNotifications(): HasMany
+    {
+        return $this->hasMany(CustomerNotification::class);
+    }
+
+    public function accountActivities(): HasMany
+    {
+        return $this->hasMany(AccountActivity::class);
+    }
 
     public function profilePictureUrl(): ?string
     {

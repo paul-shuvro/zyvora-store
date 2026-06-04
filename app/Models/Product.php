@@ -111,8 +111,15 @@ class Product extends Model
         return $this->belongsToMany(User::class, 'wishlists')->withTimestamps();
     }
 
-    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
-    public function approvedReviews(): HasMany { return $this->reviews()->where('is_approved', true); }
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
+
+    public function approvedReviews(): HasMany
+    {
+        return $this->reviews()->where('is_approved', true);
+    }
 
     public function discountPercentage(): ?int
     {

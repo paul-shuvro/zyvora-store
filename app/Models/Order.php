@@ -67,7 +67,10 @@ class Order extends Model
         return $this->hasOne(OrderCancellationRequest::class);
     }
 
-    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(ProductReview::class);
+    }
 
     public function canRequestCancellation(): bool
     {
