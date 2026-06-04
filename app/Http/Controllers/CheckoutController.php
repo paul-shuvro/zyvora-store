@@ -1,0 +1,173 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Order;
+use App\Models\Product;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
+
+class CheckoutController extends Controller
+{
+    public function create(Request $request): View|RedirectResponse
+    {
+        $items = $this->cartItems($request);
+
+        if ($items->isEmpty()) {
+            return redirect()->route('cart.index')->with('error', 'Your cart is empty. Add products before checkout.');
+        }
+
+        $subtotal = $items->sum('subtotal');
+        $shipping = $this->shippingAmount($subtotal);
+
+        return view('frontend.checkout.create', [
+            'items' => $items,
+            'subtotal' => $subtotal,
+            'shipping' => $shipping,
+            'total' => $subtotal + $shipping,
+            'user' => $request->user(),
+        ]);
+    }
+
+    public function store(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'customer_name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255'],
+            'phone' => ['required', 'string', 'max:30'],
+            'address' => ['required', 'string', 'max:500'],
+            'city' => ['required', 'string', 'max:100'],
+            'postal_code' => ['nullable', 'string', 'max:30'],
+            'notes' => ['nullable', 'string', 'max:1000'],
+            'payment_method' => ['required', 'in:cash_on_delivery'],
+        ]);
+
+        $cart = $this->cart($request);
+
+        if ($cart === []) {
+            return redirect()->route('cart.index')->with('error', 'Your cart is empty.');
+        }
+
+        $order = DB::transaction(function () use ($cart, $request, $validated): Order {
+            $products = Product::query()
+                ->whereIn('id', array_keys($cart))
+                ->lockForUpdate()
+                ->get()
+                ->keyBy('id');
+
+            if ($products->count() !== count($cart)) {
+                throw ValidationException::withMessages([
+                    'cart' => 'One or more products are no longer available.',
+                ]);
+            }
+
+            $items = collect($cart)->map(function (int $quantity, int|string $productId) use ($products) {
+                $product = $products->get((int) $productId);
+
+                if (! $product->status || $product->stock_quantity < $quantity) {
+                    throw ValidationException::withMessages([
+                        'cart' => "{$product->name} does not have enough stock for this order.",
+                    ]);
+                }
+
+                return [
+                    'product' => $product,
+                    'quantity' => $quantity,
+                    'subtotal' => (float) $product->price * $quantity,
+                ];
+            });
+
+            $subtotal = $items->sum('subtotal');
+            $shipping = $this->shippingAmount($subtotal);
+
+            $order = Order::query()->create([
+                ...$validated,
+                'user_id' => $request->user()->id,
+                'order_number' => $this->orderNumber(),
+                'subtotal' => $subtotal,
+                'shipping_amount' => $shipping,
+                'total' => $subtotal + $shipping,
+                'payment_status' => 'pending',
+                'status' => 'pending',
+                'placed_at' => now(),
+            ]);
+
+            foreach ($items as $item) {
+                $product = $item['product'];
+
+                $order->items()->create([
+                    'product_id' => $product->id,
+                    'product_name' => $product->name,
+                    'product_slug' => $product->slug,
+                    'sku' => $product->sku,
+                    'image' => $product->image,
+                    'unit_price' => $product->price,
+                    'quantity' => $item['quantity'],
+                    'subtotal' => $item['subtotal'],
+                ]);
+
+                $product->decrement('stock_quantity', $item['quantity']);
+            }
+
+            return $order;
+        });
+
+        $request->session()->forget('cart');
+
+        return redirect()
+            ->route('orders.confirmation', $order)
+            ->with('success', 'Your order has been placed successfully.');
+    }
+
+    private function cartItems(Request $request): Collection
+    {
+        $cart = $this->cart($request);
+        $products = Product::query()->whereIn('id', array_keys($cart))->get()->keyBy('id');
+
+        return collect($cart)
+            ->map(function (int $quantity, int|string $productId) use ($products) {
+                $product = $products->get((int) $productId);
+
+                if (! $product || ! $product->status || $product->stock_quantity <= 0) {
+                    return null;
+                }
+
+                $quantity = min($quantity, $product->stock_quantity);
+
+                return [
+                    'product' => $product,
+                    'quantity' => $quantity,
+                    'subtotal' => (float) $product->price * $quantity,
+                ];
+            })
+            ->filter()
+            ->values();
+    }
+
+    private function cart(Request $request): array
+    {
+        return collect($request->session()->get('cart', []))
+            ->mapWithKeys(fn ($quantity, $productId) => [(int) $productId => max(0, (int) $quantity)])
+            ->filter(fn (int $quantity) => $quantity > 0)
+            ->all();
+    }
+
+    private function shippingAmount(float $subtotal): float
+    {
+        return $subtotal >= 100 ? 0.0 : 10.0;
+    }
+
+    private function orderNumber(): string
+    {
+        do {
+            $number = 'ZYV-'.now()->format('ymd').'-'.Str::upper(Str::random(6));
+        } while (Order::query()->where('order_number', $number)->exists());
+
+        return $number;
+    }
+}
