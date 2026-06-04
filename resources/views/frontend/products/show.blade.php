@@ -63,7 +63,6 @@
                     {{ $product->name }}
                 </h1>
 
-                @php($displayRating = $product->approvedReviews->isNotEmpty() ? $product->approvedReviews->avg('rating') : $product->rating)
                 <div class="zyvora-product-rating mb-3">
                     @for ($star = 1; $star <= 5; $star++)
                         @if ($displayRating >= $star)
@@ -152,11 +151,6 @@
                         </span>
                     @endif
 
-                    @php
-                        $isWishlisted = auth()->check() && ! auth()->user()->is_admin
-                            ? auth()->user()->wishlistProducts()->whereKey($product->id)->exists()
-                            : false;
-                    @endphp
                     <form action="{{ $isWishlisted ? route('wishlist.destroy', $product) : route('wishlist.store', $product) }}" method="POST">
                         @csrf
                         @if ($isWishlisted)
@@ -168,11 +162,6 @@
                         </button>
                     </form>
                 </div>
-
-                @php
-                    $detailItems = $product->detailItems();
-                    $descriptionIntro = $product->descriptionIntro();
-                @endphp
 
                 @if ($product->description)
                     <div class="mb-4">
