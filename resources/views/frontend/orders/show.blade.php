@@ -58,6 +58,25 @@
                     </div>
                     <p class="zyvora-checkout-note mb-0">{{ $order->paymentMethodLabel() }} / {{ ucfirst($order->payment_status) }}</p>
                 </div>
+
+                <div class="zyvora-order-surface">
+                    <h2>Cancellation</h2>
+                    @if ($order->cancellationRequest)
+                        <p><strong>Request status:</strong> {{ ucfirst($order->cancellationRequest->status) }}</p>
+                        <p>{{ $order->cancellationRequest->reason }}</p>
+                        @if ($order->cancellationRequest->admin_note)<p><strong>Admin note:</strong> {{ $order->cancellationRequest->admin_note }}</p>@endif
+                    @elseif ($order->canRequestCancellation())
+                        <p>You can request cancellation while this order is pending or processing.</p>
+                        <form action="{{ route('orders.cancellation-request', $order) }}" method="POST" class="zyvora-xp-form">
+                            @csrf
+                            <div class="zyvora-field"><label for="reason">Reason</label><textarea id="reason" name="reason" rows="4" required>{{ old('reason') }}</textarea></div>
+                            @error('reason')<small class="text-danger">{{ $message }}</small>@enderror
+                            <button class="zyvora-order-secondary-btn" type="submit">Request Cancellation</button>
+                        </form>
+                    @else
+                        <p>This order is no longer eligible for cancellation.</p>
+                    @endif
+                </div>
             </aside>
         </div>
     </div>
