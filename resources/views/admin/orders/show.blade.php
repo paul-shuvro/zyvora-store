@@ -74,6 +74,24 @@
                     @endforelse
                 </div>
 
+                @if ($order->cancellationRequest)
+                    <form action="{{ route('admin.orders.cancellation.resolve', $order) }}" method="POST" class="zyvora-order-surface">
+                        @csrf @method('PATCH')
+                        <h2>Cancellation Request</h2>
+                        <p><strong>Status:</strong> {{ ucfirst($order->cancellationRequest->status) }}</p>
+                        <p>{{ $order->cancellationRequest->reason }}</p>
+                        @if ($order->cancellationRequest->status === 'pending')
+                            <div class="zyvora-field mb-3"><label for="admin_note">Admin Note</label><textarea id="admin_note" name="admin_note" rows="3"></textarea></div>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button class="zyvora-place-order-btn" type="submit" name="decision" value="approved">Approve Cancellation</button>
+                                <button class="zyvora-order-secondary-btn" type="submit" name="decision" value="rejected">Reject Request</button>
+                            </div>
+                        @elseif ($order->cancellationRequest->admin_note)
+                            <p><strong>Admin note:</strong> {{ $order->cancellationRequest->admin_note }}</p>
+                        @endif
+                    </form>
+                @endif
+
                 <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="zyvora-order-surface zyvora-admin-order-update">
                     @csrf
                     @method('PATCH')
