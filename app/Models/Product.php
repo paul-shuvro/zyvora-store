@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Support\Str;
 
 class Product extends Model
@@ -109,6 +110,9 @@ class Product extends Model
     {
         return $this->belongsToMany(User::class, 'wishlists')->withTimestamps();
     }
+
+    public function reviews(): HasMany { return $this->hasMany(ProductReview::class); }
+    public function approvedReviews(): HasMany { return $this->reviews()->where('is_approved', true); }
 
     public function discountPercentage(): ?int
     {
