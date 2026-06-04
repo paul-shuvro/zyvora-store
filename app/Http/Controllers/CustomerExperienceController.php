@@ -24,6 +24,7 @@ class CustomerExperienceController extends Controller
         $order->cancellationRequest()->create([...$validated, 'user_id' => $request->user()->id]);
         $this->experience->notify($request->user(), 'cancellation', 'Cancellation request received', "We received your request for {$order->order_number}.", route('orders.show', $order));
         $this->experience->activity($request->user(), $request, 'cancellation_requested', "Requested cancellation for {$order->order_number}.");
+
         return back()->with('success', 'Cancellation request submitted for admin review.');
     }
 
@@ -44,6 +45,7 @@ class CustomerExperienceController extends Controller
             [...$validated, 'order_id' => $deliveredOrder->id, 'is_approved' => true]
         );
         $this->experience->activity($request->user(), $request, 'review_saved', "Reviewed {$product->name}.");
+
         return back()->with('success', 'Your verified purchase review has been saved.');
     }
 
@@ -56,12 +58,14 @@ class CustomerExperienceController extends Controller
     {
         $item = $request->user()->customerNotifications()->findOrFail($notification);
         $item->update(['read_at' => now()]);
+
         return $item->action_url ? redirect($item->action_url) : back();
     }
 
     public function readAllNotifications(Request $request): RedirectResponse
     {
         $request->user()->customerNotifications()->whereNull('read_at')->update(['read_at' => now()]);
+
         return back()->with('success', 'All notifications marked as read.');
     }
 
