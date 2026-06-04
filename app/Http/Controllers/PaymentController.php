@@ -15,9 +15,7 @@ use RuntimeException;
 
 class PaymentController extends Controller
 {
-    public function __construct(private readonly SslCommerzService $sslCommerz)
-    {
-    }
+    public function __construct(private readonly SslCommerzService $sslCommerz) {}
 
     public function result(Request $request, Order $order): View
     {
