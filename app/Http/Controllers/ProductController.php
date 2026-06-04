@@ -34,7 +34,12 @@ class ProductController extends Controller
         abort_unless($product->status, 404);
 
         return view('frontend.products.show', [
-            'product' => $product,
+            'product' => $product->load(['approvedReviews.user']),
+            'canReview' => auth()->check() && ! auth()->user()->is_admin
+                && auth()->user()->orders()->where('status', 'delivered')->whereHas('items', fn ($query) => $query->where('product_id', $product->id))->exists(),
+            'customerReview' => auth()->check() && ! auth()->user()->is_admin
+                ? auth()->user()->reviews()->where('product_id', $product->id)->first()
+                : null,
             'relatedProducts' => Product::query()
                 ->where('status', true)
                 ->where('id', '!=', $product->id)
