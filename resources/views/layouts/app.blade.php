@@ -2162,13 +2162,13 @@
     @endif
 </div>
 
-@if (! request()->routeIs('admin.*') || request()->routeIs('admin.login*'))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.header')
 @endif
 
 @yield('content')
 
-@if (! request()->routeIs('admin.*') || request()->routeIs('admin.login*'))
+@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'orders.*', 'checkout.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.footer')
 @endif
 
