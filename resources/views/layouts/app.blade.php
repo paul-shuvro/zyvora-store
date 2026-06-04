@@ -180,14 +180,14 @@
         }
 
         .navbar-area .navbar{
-            min-height:52px;
-            padding:4px 0;
+            min-height:44px;
+            padding:1px 0;
         }
 
         .navbar-nav .nav-link{
             color:#111;
             font-weight:600;
-            padding:10px 12px;
+            padding:7px 12px;
         }
 
         .navbar-nav .nav-link:hover{
