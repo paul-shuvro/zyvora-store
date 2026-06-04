@@ -176,7 +176,6 @@
 
         .navbar-area{
             background:#F3EFD9;
-            border-bottom:1px solid #ddd;
         }
 
         .navbar-area .navbar{
