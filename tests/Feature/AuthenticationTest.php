@@ -91,6 +91,7 @@ class AuthenticationTest extends TestCase
             ->assertSee('My Zyvora')
             ->assertSee(route('dashboard'), false)
             ->assertSee(route('orders.index'), false)
+            ->assertSee(route('wishlist.index'), false)
             ->assertSee(route('cart.index'), false)
             ->assertSee(route('checkout.create'), false)
             ->assertSee(route('products.index'), false);
