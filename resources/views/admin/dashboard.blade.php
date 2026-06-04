@@ -1,65 +1,66 @@
-@extends('layouts.app')
+@extends('layouts.admin')
 
-@section('content')
+@section('admin_content')
 
-<section class="zyvora-auth-page">
-    <div class="container">
-        <div class="zyvora-dashboard-head">
-            <div>
-                <span class="zyvora-section-subtitle">
-                    Admin Dashboard
-                </span>
-
-                <h1 class="zyvora-auth-title">
-                    Store Management
-                </h1>
-
-                <p class="zyvora-auth-text">
-                    Manage the core Zyvora storefront from one protected admin space.
-                </p>
-            </div>
-
-            <form action="{{ route('admin.logout') }}" method="POST">
-                @csrf
-
-                <button type="submit" class="zyvora-auth-logout">
-                    Admin Sign Out
-                </button>
-            </form>
-        </div>
-
-        <div class="zyvora-dashboard-grid">
-            <div class="zyvora-dashboard-card">
-                <span>Products</span>
-                <h2>{{ $totalProducts }}</h2>
-                <p>{{ $activeProducts }} active products, {{ $outOfStockProducts }} out of stock.</p>
-
-                <a href="{{ route('admin.products.edit') }}">
-                    Manage Products
-                </a>
-            </div>
-
-            <div class="zyvora-dashboard-card">
-                <span>Trending</span>
-                <h2>{{ $trendingProducts }}</h2>
-                <p>Products currently marked for trending sections.</p>
-
-                <a href="{{ route('admin.homepage-sections.edit') }}">
-                    Manage Sections
-                </a>
-            </div>
-
-            <div class="zyvora-dashboard-card">
-                <span>Orders</span>
-                <h2>{{ $totalOrders }}</h2>
-                <p>{{ $pendingOrders }} pending orders. Revenue: ${{ number_format((float) $totalRevenue, 2) }}</p>
-
-                <a href="{{ route('admin.orders.index') }}">
-                    Manage Orders
-                </a>
-            </div>
-        </div>
+<div class="zyvora-admin-overview-head">
+    <div>
+        <span class="zyvora-admin-kicker">Live Store Overview</span>
+        <h1>Welcome back, {{ auth()->user()->name }}</h1>
+        <p>Products, customers, orders, and storefront tools are now together in one workspace.</p>
     </div>
-</section>
+    <a href="{{ route('admin.orders.index') }}" class="btn btn-dark px-4">Review Orders</a>
+</div>
 
+<div class="zyvora-admin-overview-grid">
+    <a href="{{ route('admin.products.edit') }}" class="zyvora-admin-overview-card">
+        <span><span>Total Products</span><strong>{{ $totalProducts }}</strong><small>{{ $activeProducts }} active / {{ $outOfStockProducts }} out of stock</small></span>
+        <i class="bi bi-box-seam-fill zyvora-admin-overview-icon"></i>
+    </a>
+    <a href="{{ route('admin.orders.index') }}" class="zyvora-admin-overview-card">
+        <span><span>Total Orders</span><strong>{{ $totalOrders }}</strong><small>{{ $pendingOrders }} waiting for action</small></span>
+        <i class="bi bi-bag-check-fill zyvora-admin-overview-icon"></i>
+    </a>
+    <div class="zyvora-admin-overview-card">
+        <span><span>Store Revenue</span><strong>${{ number_format((float) $totalRevenue, 2) }}</strong><small>Excluding cancelled orders</small></span>
+        <i class="bi bi-graph-up-arrow zyvora-admin-overview-icon"></i>
+    </div>
+    <div class="zyvora-admin-overview-card">
+        <span><span>Customers</span><strong>{{ $totalCustomers }}</strong><small>{{ $trendingProducts }} trending products</small></span>
+        <i class="bi bi-people-fill zyvora-admin-overview-icon"></i>
+    </div>
+</div>
+
+<div class="zyvora-admin-dashboard-columns">
+    <section class="zyvora-admin-panel">
+        <div class="zyvora-admin-panel-head">
+            <h2>Recent Orders</h2>
+            <a href="{{ route('admin.orders.index') }}">View All</a>
+        </div>
+        @forelse ($recentOrders as $order)
+            <a href="{{ route('admin.orders.show', $order) }}" class="zyvora-admin-recent-row">
+                <span><strong>{{ $order->order_number }}</strong><small>{{ $order->placed_at->format('M d, Y / h:i A') }}</small></span>
+                <span><strong>{{ $order->customer_name }}</strong><small>{{ $order->phone }}</small></span>
+                <span class="zyvora-admin-status">{{ $order->status }}</span>
+                <strong>${{ number_format((float) $order->total, 2) }}</strong>
+            </a>
+        @empty
+            <div class="zyvora-admin-empty">No orders have been placed yet.</div>
+        @endforelse
+    </section>
+
+    <section class="zyvora-admin-panel">
+        <div class="zyvora-admin-panel-head">
+            <h2>Low Stock</h2>
+            <a href="{{ route('admin.products.edit') }}">Manage</a>
+        </div>
+        @forelse ($lowStockProducts as $product)
+            <a href="{{ route('admin.products.item.edit', $product) }}" class="zyvora-admin-stock-row">
+                <span><strong>{{ $product->name }}</strong><small>{{ $product->sku ?: $product->category_name }}</small></span>
+                <span class="zyvora-admin-status">{{ $product->stock_quantity }} left</span>
+            </a>
+        @empty
+            <div class="zyvora-admin-empty">All active products have healthy stock.</div>
+        @endforelse
+    </section>
+</div>
 @endsection
