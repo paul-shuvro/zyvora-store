@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Services\CustomerExperienceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
@@ -59,7 +60,11 @@ class CustomerExperienceController extends Controller
         $item = $request->user()->customerNotifications()->findOrFail($notification);
         $item->update(['read_at' => now()]);
 
-        return $item->action_url ? redirect($item->action_url) : back();
+        if ($this->isSafeActionUrl($item->action_url)) {
+            return redirect($item->action_url);
+        }
+
+        return back();
     }
 
     public function readAllNotifications(Request $request): RedirectResponse
@@ -72,5 +77,14 @@ class CustomerExperienceController extends Controller
     public function activity(Request $request): View
     {
         return view('frontend.auth.activity', ['activities' => $request->user()->accountActivities()->latest()->paginate(20)]);
+    }
+
+    private function isSafeActionUrl(?string $url): bool
+    {
+        if (! $url) {
+            return false;
+        }
+
+        return Str::startsWith($url, url('/')) || (Str::startsWith($url, '/') && ! Str::startsWith($url, '//'));
     }
 }
