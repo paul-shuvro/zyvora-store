@@ -105,6 +105,22 @@ class CustomerExperienceTest extends TestCase
         $this->actingAs($customer)->get(route('account-activity.index'))->assertOk()->assertSee('Signed in.');
     }
 
+    public function test_notification_action_url_does_not_redirect_to_external_sites(): void
+    {
+        $customer = User::factory()->create();
+        $notification = $customer->customerNotifications()->create([
+            'type' => 'security',
+            'title' => 'Security notice',
+            'message' => 'External action URLs are ignored.',
+            'action_url' => 'https://example.com/phishing',
+        ]);
+
+        $this->actingAs($customer)
+            ->from(route('notifications.index'))
+            ->get(route('notifications.read', $notification))
+            ->assertRedirect(route('notifications.index'));
+    }
+
     private function addressData(array $attributes = []): array
     {
         return array_merge([
