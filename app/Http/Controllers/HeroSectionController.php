@@ -16,7 +16,7 @@ class HeroSectionController extends Controller
     private const IMAGE_RULES = [
         'nullable',
         'file',
-        'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/bmp,image/svg+xml,image/avif,image/tiff,image/x-icon,image/vnd.microsoft.icon',
+        'mimetypes:image/jpeg,image/png,image/gif,image/webp,image/avif',
         'max:4096',
     ];
 
