@@ -1,3 +1,25 @@
+<!-- Announcement Bar -->
+<div class="zyvora-announcement-bar" data-announcement-bar>
+    <button type="button" class="zyvora-announcement-control" data-announcement-toggle aria-label="Pause announcement rotation" aria-pressed="false">
+        <i class="bi bi-pause-fill" aria-hidden="true"></i>
+    </button>
+
+    <div class="zyvora-announcement-track" aria-live="polite">
+        @foreach ([
+            'Free standard shipping on orders over $100',
+            'Get $10 off when you refer a friend',
+            'New arrivals are live',
+            'Premium picks updated weekly',
+            'Secure checkout with Zyvora',
+            'Zyvora wishes you a joyful shopping journey filled with premium picks and happy moments',
+        ] as $index => $message)
+            <p class="zyvora-announcement-message {{ $index === 0 ? 'is-active' : '' }}" data-announcement-message>
+                {{ $message }}
+            </p>
+        @endforeach
+    </div>
+</div>
+
 <!-- Main Header -->
 <div class="main-header">
     <div class="container">
