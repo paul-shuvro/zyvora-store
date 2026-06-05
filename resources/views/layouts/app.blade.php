@@ -2400,9 +2400,16 @@
             timer = null;
         };
 
-        const start = () => {
+        const nextDelay = () => (active === messages.length - 1 ? 6000 : 5000);
+
+        const schedule = () => {
             stop();
-            if (! paused) timer = window.setInterval(() => show(active + 1), 3000);
+            if (! paused) {
+                timer = window.setTimeout(() => {
+                    show(active + 1);
+                    schedule();
+                }, nextDelay());
+            }
         };
 
         const updateToggle = () => {
@@ -2415,16 +2422,16 @@
         toggle?.addEventListener('click', () => {
             paused = ! paused;
             updateToggle();
-            start();
+            schedule();
         });
 
         bar.addEventListener('mouseenter', stop);
-        bar.addEventListener('mouseleave', start);
+        bar.addEventListener('mouseleave', schedule);
         bar.addEventListener('focusin', stop);
-        bar.addEventListener('focusout', start);
+        bar.addEventListener('focusout', schedule);
 
         updateToggle();
-        start();
+        schedule();
     });
 </script>
 </body>
