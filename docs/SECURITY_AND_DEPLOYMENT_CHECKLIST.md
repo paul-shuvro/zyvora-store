@@ -1,0 +1,74 @@
+# Zyvora Security And Deployment Checklist
+
+Use this before launch and after any major production change.
+
+## Production Environment
+
+- Set `APP_ENV=production`.
+- Set `APP_DEBUG=false`.
+- Set `APP_URL=https://your-domain.com`.
+- Use a strong generated `APP_KEY`.
+- Use a private database user with only the permissions Zyvora needs.
+- Keep `.env` outside public access and never commit real secrets.
+- Set `LOG_STACK=daily` and keep `LOG_LEVEL=error` or `warning` in production.
+- Set `SESSION_ENCRYPT=true`.
+- Set `SESSION_SECURE_COOKIE=true` after HTTPS is active.
+- Keep `SESSION_HTTP_ONLY=true`.
+- Keep `SESSION_SAME_SITE=lax`.
+
+## Admin And Customer Security
+
+- Admin users must sign in through `/admin/login`.
+- Customer users must sign in through `/login`.
+- Customer and admin routes are separated by middleware.
+- Login, register, and admin login routes are rate-limited.
+- Product, category, hero, profile, and gallery uploads accept only safe raster images.
+- Admin destructive actions should always be reviewed before submit.
+
+## Payment Security
+
+- Keep SSLCommerz credentials only in `.env`.
+- Keep sandbox enabled until real live credentials are ready.
+- Online payment status is controlled by gateway validation/IPN, not manual admin edits.
+- Test success, fail, cancel, retry, and IPN flows before launch.
+- Keep Cash on Delivery enabled as a fallback while online payment is being verified.
+
+## Backups
+
+- Take a database backup before deployment.
+- Take a database backup before running new migrations.
+- Back up `storage/app/public` because product/gallery/profile images live there.
+- Keep at least one off-device backup copy.
+- Test restoring a backup before launch.
+
+Suggested local MySQL backup command:
+
+```powershell
+mysqldump -u root zyvora_store > backups\zyvora_store_backup.sql
+```
+
+Suggested public uploads backup:
+
+```powershell
+Compress-Archive -Path storage\app\public -DestinationPath backups\zyvora_public_uploads.zip
+```
+
+## Launch Verification
+
+- Run `php artisan migrate --force`.
+- Run `php artisan test`.
+- Run `npm run build`.
+- Run `php artisan optimize:clear`.
+- Run `php artisan config:cache`.
+- Run `php artisan route:cache`.
+- Run `php artisan view:cache`.
+- Verify `/`, `/products`, `/cart`, `/login`, `/admin/login`, `/checkout`, and `/dashboard`.
+- Verify admin product create/edit/delete.
+- Verify cart, wishlist, checkout, order, payment result, cancellation, review, notification, and profile flows.
+
+## Post Launch
+
+- Monitor `storage/logs` for errors without sharing logs publicly.
+- Rotate API/payment credentials if they are exposed.
+- Keep Laravel, PHP, and npm dependencies updated after testing locally.
+- Review admin accounts regularly and remove unused access.
