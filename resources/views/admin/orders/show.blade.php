@@ -75,7 +75,10 @@
                 </div>
 
                 @if ($order->cancellationRequest)
-                    <form action="{{ route('admin.orders.cancellation.resolve', $order) }}" method="POST" class="zyvora-order-surface">
+                    <form action="{{ route('admin.orders.cancellation.resolve', $order) }}"
+                          method="POST"
+                          class="zyvora-order-surface"
+                          onsubmit="return confirm('Resolve this cancellation request? Please confirm before changing the customer order.');">
                         @csrf @method('PATCH')
                         <h2>Cancellation Request</h2>
                         <p><strong>Status:</strong> {{ ucfirst($order->cancellationRequest->status) }}</p>
@@ -92,7 +95,10 @@
                     </form>
                 @endif
 
-                <form action="{{ route('admin.orders.update', $order) }}" method="POST" class="zyvora-order-surface zyvora-admin-order-update">
+                <form action="{{ route('admin.orders.update', $order) }}"
+                      method="POST"
+                      class="zyvora-order-surface zyvora-admin-order-update"
+                      onsubmit="return confirm('Update this order status? This may affect fulfilment and stock.');">
                     @csrf
                     @method('PATCH')
 
