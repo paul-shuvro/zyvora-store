@@ -29,6 +29,73 @@
             font-size:14px;
         }
 
+        .zyvora-announcement-bar{
+            position:relative;
+            min-height:38px;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            overflow:hidden;
+            padding:7px 54px;
+            background:#111315;
+            color:#fff;
+            border-bottom:1px solid rgba(255,255,255,.08);
+        }
+
+        .zyvora-announcement-track{
+            position:relative;
+            width:100%;
+            min-height:22px;
+            display:grid;
+            place-items:center;
+            text-align:center;
+        }
+
+        .zyvora-announcement-message{
+            position:absolute;
+            inset:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            margin:0;
+            color:#fff;
+            font-size:13px;
+            font-weight:700;
+            letter-spacing:.02em;
+            opacity:0;
+            transform:translateY(12px);
+            transition:opacity .38s ease, transform .38s ease;
+            pointer-events:none;
+        }
+
+        .zyvora-announcement-message.is-active{
+            opacity:1;
+            transform:translateY(0);
+        }
+
+        .zyvora-announcement-control{
+            position:absolute;
+            left:18px;
+            top:50%;
+            width:26px;
+            height:26px;
+            display:grid;
+            place-items:center;
+            padding:0;
+            border:1px solid rgba(255,255,255,.25);
+            border-radius:50%;
+            background:transparent;
+            color:#fff;
+            font-size:13px;
+            transform:translateY(-50%);
+            cursor:pointer;
+        }
+
+        .zyvora-announcement-control:hover{
+            border-color:#ff6600;
+            color:#ff6600;
+        }
+
         .main-header{
             background:#F3EFD9;
             padding:18px 0;
@@ -2309,5 +2376,56 @@
 @endif
 
 @stack('scripts')
+<script>
+    document.querySelectorAll('[data-announcement-bar]').forEach((bar) => {
+        const messages = [...bar.querySelectorAll('[data-announcement-message]')];
+        const toggle = bar.querySelector('[data-announcement-toggle]');
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let active = messages.findIndex((message) => message.classList.contains('is-active'));
+        let paused = reduceMotion;
+        let timer = null;
+
+        if (messages.length <= 1) return;
+        if (active < 0) active = 0;
+
+        const show = (index) => {
+            active = (index + messages.length) % messages.length;
+            messages.forEach((message, messageIndex) => {
+                message.classList.toggle('is-active', messageIndex === active);
+            });
+        };
+
+        const stop = () => {
+            if (timer) window.clearInterval(timer);
+            timer = null;
+        };
+
+        const start = () => {
+            stop();
+            if (! paused) timer = window.setInterval(() => show(active + 1), 3000);
+        };
+
+        const updateToggle = () => {
+            toggle?.setAttribute('aria-pressed', paused ? 'true' : 'false');
+            toggle?.setAttribute('aria-label', paused ? 'Resume announcement rotation' : 'Pause announcement rotation');
+            const icon = toggle?.querySelector('i');
+            if (icon) icon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+        };
+
+        toggle?.addEventListener('click', () => {
+            paused = ! paused;
+            updateToggle();
+            start();
+        });
+
+        bar.addEventListener('mouseenter', stop);
+        bar.addEventListener('mouseleave', start);
+        bar.addEventListener('focusin', stop);
+        bar.addEventListener('focusout', start);
+
+        updateToggle();
+        start();
+    });
+</script>
 </body>
 </html>
