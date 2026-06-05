@@ -70,6 +70,18 @@ class ProductGalleryTest extends TestCase
         ])->assertSessionHasErrors('gallery_images');
     }
 
+    public function test_product_upload_rejects_svg_files(): void
+    {
+        Storage::fake('public');
+        $admin = User::factory()->create(['is_admin' => true]);
+        $product = $this->product();
+
+        $this->actingAs($admin)->put(route('admin.products.update', $product), [
+            ...$this->productData($product),
+            'image' => UploadedFile::fake()->create('unsafe.svg', 2, 'image/svg+xml'),
+        ])->assertSessionHasErrors('image');
+    }
+
     public function test_product_details_show_primary_and_gallery_images(): void
     {
         $product = $this->product(['image' => 'products/primary.jpg']);
