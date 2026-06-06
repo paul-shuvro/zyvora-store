@@ -46,6 +46,8 @@ class HeroSectionController extends Controller
                 ->orderBy('name')
                 ->get()
                 ->keyBy('slug'),
+            'metaTitle' => 'Zyvora - Premium Online Shopping',
+            'metaDescription' => 'Shop Zyvora for curated fashion, electronics, beauty, sport, home, lifestyle, and kit products with secure checkout.',
         ]);
     }
 
