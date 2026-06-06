@@ -52,7 +52,7 @@
         <div class="zyvora-customer-profile">
             <div class="zyvora-customer-profile-avatar">
                 @if ($user->profilePictureUrl())
-                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}">
+                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}" loading="lazy" decoding="async">
                 @else
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 @endif
