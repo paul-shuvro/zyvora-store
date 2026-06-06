@@ -27,6 +27,8 @@ class ProductController extends Controller
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->paginate(12),
+            'metaTitle' => 'Products | Zyvora',
+            'metaDescription' => 'Browse Zyvora products across fashion, electronics, beauty, sport, home, lifestyle, and kits.',
         ]);
     }
 
@@ -41,6 +43,9 @@ class ProductController extends Controller
 
         return view('frontend.products.show', [
             'product' => $product,
+            'metaTitle' => $product->name.' | Zyvora',
+            'metaDescription' => $product->short_description ?: str($product->description ?: "Shop {$product->name} from Zyvora.")->limit(155)->toString(),
+            'metaImage' => $product->imageUrl() ?: asset('assets/images/zyvora-logo.png'),
             'isWishlisted' => $customer?->wishlistProducts()->whereKey($product->id)->exists() ?? false,
             'displayRating' => $product->approvedReviews->isNotEmpty()
                 ? $product->approvedReviews->avg('rating')
@@ -88,6 +93,8 @@ class ProductController extends Controller
         return view('frontend.products.search', [
             'query' => $query,
             'products' => $products,
+            'metaTitle' => $query !== '' ? "Search results for {$query} | Zyvora" : 'Search Products | Zyvora',
+            'metaDescription' => 'Search Zyvora products by name or category and find premium picks quickly.',
         ]);
     }
 
