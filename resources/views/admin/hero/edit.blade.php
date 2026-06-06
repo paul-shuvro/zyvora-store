@@ -5,8 +5,8 @@
     <div class="container">
         <div class="d-flex align-items-center justify-content-between gap-3 mb-4">
             <div>
-                <h1 class="h3 fw-bold mb-1">Hero Images</h1>
-                <p class="text-muted mb-0">Upload images for each homepage hero banner.</p>
+                <h1 class="h3 fw-bold mb-1">Hero Section</h1>
+                <p class="text-muted mb-0">Edit the homepage hero content, buttons, and images.</p>
             </div>
 
             <div class="d-flex gap-2">
@@ -32,12 +32,78 @@
 
         @if ($errors->any())
             <div class="alert alert-danger">
-                Please upload valid image files up to 4MB.
+                Please check the hero content and upload valid image files up to 4MB.
             </div>
         @endif
 
         <form action="{{ route('admin.hero.update') }}" method="POST" enctype="multipart/form-data">
             @csrf
+
+            <div class="card mb-4">
+                <div class="card-header bg-white">
+                    <h2 class="h5 fw-bold mb-0">Hero Content</h2>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="badge_text" class="form-label fw-bold">Badge Text</label>
+                            <input type="text" name="badge_text" id="badge_text" class="form-control @error('badge_text') is-invalid @enderror" value="{{ old('badge_text', $heroSection->content('badge_text')) }}">
+                            @error('badge_text')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="title" class="form-label fw-bold">Main Title</label>
+                            <input type="text" name="title" id="title" class="form-control @error('title') is-invalid @enderror" value="{{ old('title', $heroSection->content('title')) }}">
+                            @error('title')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-12">
+                            <label for="description" class="form-label fw-bold">Description</label>
+                            <textarea name="description" id="description" rows="3" class="form-control @error('description') is-invalid @enderror">{{ old('description', $heroSection->content('description')) }}</textarea>
+                            @error('description')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="primary_button_text" class="form-label fw-bold">Primary Button Text</label>
+                            <input type="text" name="primary_button_text" id="primary_button_text" class="form-control @error('primary_button_text') is-invalid @enderror" value="{{ old('primary_button_text', $heroSection->content('primary_button_text')) }}">
+                            @error('primary_button_text')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="primary_button_url" class="form-label fw-bold">Primary Button URL</label>
+                            <input type="text" name="primary_button_url" id="primary_button_url" class="form-control @error('primary_button_url') is-invalid @enderror" value="{{ old('primary_button_url', $heroSection->content('primary_button_url')) }}" placeholder="/products">
+                            @error('primary_button_url')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="secondary_button_text" class="form-label fw-bold">Secondary Button Text</label>
+                            <input type="text" name="secondary_button_text" id="secondary_button_text" class="form-control @error('secondary_button_text') is-invalid @enderror" value="{{ old('secondary_button_text', $heroSection->content('secondary_button_text')) }}">
+                            @error('secondary_button_text')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="col-md-6">
+                            <label for="secondary_button_url" class="form-label fw-bold">Secondary Button URL</label>
+                            <input type="text" name="secondary_button_url" id="secondary_button_url" class="form-control @error('secondary_button_url') is-invalid @enderror" value="{{ old('secondary_button_url', $heroSection->content('secondary_button_url')) }}" placeholder="/categories/fashion">
+                            @error('secondary_button_url')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="row g-4">
                 <div class="col-lg-4">
@@ -82,7 +148,7 @@
 
             <div class="mt-4 d-flex gap-3">
                 <button type="submit" class="btn btn-dark px-4">
-                    Save Images
+                    Save Hero Section
                 </button>
 
                 <a href="{{ route('home') }}" class="btn btn-outline-secondary px-4">
