@@ -4,88 +4,24 @@
 
 <!-- HERO SECTION START -->
 <section class="zyvora-hero-section">
-    <div class="container">
+    <div class="zyvora-hero-main">
+        <img src="{{ $heroSection->imageUrl('main_image') }}"
+             alt="Zyvora Premium Shopping"
+             fetchpriority="high"
+             decoding="async"
+             class="zyvora-hero-img">
 
-        <div class="row g-4 align-items-stretch">
+        <div class="zyvora-hero-overlay"></div>
 
-            <!-- Main Hero Banner -->
-            <div class="col-lg-8">
-                <div class="zyvora-hero-main">
-
-                    <img src="{{ $heroSection->imageUrl('main_image') }}"
-                         alt="Zyvora Premium Shopping"
-                         fetchpriority="high"
-                         decoding="async"
-                         class="zyvora-hero-img">
-
-                    <div class="zyvora-hero-overlay"></div>
-
-                    <div class="zyvora-hero-content">
-                        <span class="zyvora-hero-badge">
-                            Step Into 2026
-                        </span>
-
-                        <h1>
-                            Elevate Your Lifestyle With Zyvora
-                        </h1>
-
-                        <p>
-                            Step into a new era of premium fashion where refined craftsmanship, contemporary design, and timeless elegance define every collection.
-                        </p>
-
-                        <div class="zyvora-hero-buttons">
-                            <a href="{{ route('products.index') }}" class="zyvora-btn-primary">
-                                     Shop Now
-                            </a>
-
-                            <a href="{{ route('products.index') }}" class="zyvora-btn-light">
-                                     Explore Deals
-                            </a>
-                        </div>
-                    </div>
-
-                </div>
+        <div class="zyvora-hero-content">
+            <span class="zyvora-hero-badge">Zyvora Editorial 2026</span>
+            <h1>Beyond Shopping</h1>
+            <p>Premium fashion, beauty, sport, kits, electronics, and lifestyle pieces curated for the new everyday.</p>
+            <div class="zyvora-hero-buttons">
+                <a href="{{ route('products.index') }}" class="zyvora-btn-primary">Shop New</a>
+                <a href="{{ route('categories.show', 'fashion') }}" class="zyvora-btn-light">Explore Fashion</a>
             </div>
-
-            <!-- Side Banners -->
-            <div class="col-lg-4">
-
-                <div class="zyvora-side-banner mb-4">
-                    <img src="{{ $heroSection->imageUrl('electronics_image') }}"
-                         alt="Electronic"
-                         loading="lazy"
-                         decoding="async"
-                         class="zyvora-side-img">
-
-                    <div class="zyvora-side-overlay"></div>
-
-                    <div class="zyvora-side-content">
-                        <span>Hot Deal</span>
-                        <h3>Premium Electronic</h3>
-                        <a href="{{ route('categories.show', 'electronic') }}">Shop Electronic</a>
-                    </div>
-                </div>
-
-                <div class="zyvora-side-banner">
-                    <img src="{{ $heroSection->imageUrl('fashion_image') }}"
-                         alt="Fashion"
-                         loading="lazy"
-                         decoding="async"
-                         class="zyvora-side-img zyvora-side-img-fashion">
-
-                    <div class="zyvora-side-overlay"></div>
-
-                    <div class="zyvora-side-content">
-                        <span>Trending</span>
-                        <h3>Fashion Essentials</h3>
-                        <a href="{{ route('categories.show', 'fashion') }}">Explore Fashion</a>
-                    </div>
-                </div>
-
-            </div>
-
         </div>
-
     </div>
 </section>
 <!-- HERO SECTION END -->
