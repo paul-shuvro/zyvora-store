@@ -46,3 +46,245 @@ document.querySelectorAll('[data-flash-message]').forEach((flash) => {
 
     scheduleDismiss();
 });
+
+document.querySelectorAll('[data-announcement-bar]').forEach((bar) => {
+    const messages = [...bar.querySelectorAll('[data-announcement-message]')];
+    const toggle = bar.querySelector('[data-announcement-toggle]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = messages.findIndex((message) => message.classList.contains('is-active'));
+    let paused = reduceMotion;
+    let timer = null;
+
+    if (messages.length <= 1) {
+        return;
+    }
+
+    if (active < 0) {
+        active = 0;
+    }
+
+    const show = (index) => {
+        active = (index + messages.length) % messages.length;
+        messages.forEach((message, messageIndex) => {
+            message.classList.toggle('is-active', messageIndex === active);
+        });
+    };
+
+    const stop = () => {
+        if (timer) {
+            window.clearInterval(timer);
+        }
+
+        timer = null;
+    };
+
+    const nextDelay = () => (active === messages.length - 1 ? 6000 : 5000);
+
+    const schedule = () => {
+        stop();
+
+        if (!paused) {
+            timer = window.setTimeout(() => {
+                show(active + 1);
+                schedule();
+            }, nextDelay());
+        }
+    };
+
+    const updateToggle = () => {
+        toggle?.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle?.setAttribute('aria-label', paused ? 'Resume announcement rotation' : 'Pause announcement rotation');
+        const icon = toggle?.querySelector('i');
+
+        if (icon) {
+            icon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
+        }
+    };
+
+    toggle?.addEventListener('click', () => {
+        paused = !paused;
+        updateToggle();
+        schedule();
+    });
+
+    bar.addEventListener('mouseenter', stop);
+    bar.addEventListener('mouseleave', schedule);
+    bar.addEventListener('focusin', stop);
+    bar.addEventListener('focusout', schedule);
+
+    updateToggle();
+    schedule();
+});
+
+document.querySelectorAll('[data-confirm]').forEach((form) => {
+    form.addEventListener('submit', (event) => {
+        if (!window.confirm(form.dataset.confirm)) {
+            event.preventDefault();
+        }
+    });
+});
+
+document.querySelectorAll('[name="saved_address_choice"]').forEach((choice) => {
+    const fillCheckoutFields = () => {
+        const fields = {
+            customer_name: 'name',
+            phone: 'phone',
+            address: 'address',
+            city: 'city',
+            postal_code: 'postal',
+        };
+
+        Object.entries(fields).forEach(([id, key]) => {
+            const input = document.getElementById(id);
+
+            if (input) {
+                input.value = choice.dataset[key] || '';
+            }
+        });
+    };
+
+    choice.addEventListener('change', fillCheckoutFields);
+
+    if (choice.checked) {
+        fillCheckoutFields();
+    }
+});
+
+document.querySelectorAll('[data-product-gallery]').forEach((gallery) => {
+    const thumbs = [...gallery.querySelectorAll('[data-gallery-index]')];
+    const images = thumbs
+        .map((thumb) => thumb.querySelector('img')?.getAttribute('src'))
+        .filter(Boolean);
+    const main = gallery.querySelector('[data-gallery-main]');
+    const stage = gallery.querySelector('[data-gallery-stage]');
+    const count = gallery.querySelector('[data-gallery-count]');
+
+    if (!images.length || !main || !stage || !count) {
+        return;
+    }
+
+    let active = 0;
+    let startX = 0;
+
+    const show = (index) => {
+        active = (index + images.length) % images.length;
+        stage.classList.add('is-changing');
+
+        window.setTimeout(() => {
+            main.src = images[active];
+            count.textContent = `${active + 1} / ${images.length}`;
+            thumbs.forEach((thumb, thumbIndex) => {
+                thumb.classList.toggle('is-active', thumbIndex === active);
+                thumb.setAttribute('aria-pressed', thumbIndex === active ? 'true' : 'false');
+            });
+            stage.classList.remove('is-changing');
+        }, 110);
+    };
+
+    thumbs.forEach((thumb) => {
+        thumb.addEventListener('click', () => show(Number(thumb.dataset.galleryIndex)));
+    });
+    gallery.querySelector('[data-gallery-previous]')?.addEventListener('click', () => show(active - 1));
+    gallery.querySelector('[data-gallery-next]')?.addEventListener('click', () => show(active + 1));
+
+    stage.addEventListener('pointerdown', (event) => {
+        startX = event.clientX;
+        stage.setPointerCapture(event.pointerId);
+    });
+    stage.addEventListener('pointerup', (event) => {
+        const distance = event.clientX - startX;
+
+        if (images.length > 1 && Math.abs(distance) > 45) {
+            show(active + (distance < 0 ? 1 : -1));
+        }
+    });
+    gallery.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowLeft') {
+            show(active - 1);
+        }
+
+        if (event.key === 'ArrowRight') {
+            show(active + 1);
+        }
+    });
+});
+
+(() => {
+    const canvas = document.querySelector('[data-confetti-canvas]');
+
+    if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+    }
+
+    const context = canvas.getContext('2d');
+    const colors = ['#ff6600', '#ffb627', '#16784c', '#2f80ed', '#e84a8a', '#7b61ff'];
+    const confetti = [];
+    const maximumPieces = 95;
+    let animationFrame;
+    let lastSpawn = 0;
+
+    const resize = () => {
+        const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = window.innerWidth * pixelRatio;
+        canvas.height = window.innerHeight * pixelRatio;
+        canvas.style.width = `${window.innerWidth}px`;
+        canvas.style.height = `${window.innerHeight}px`;
+        context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    };
+
+    const createPiece = () => ({
+        x: Math.random() * window.innerWidth,
+        y: -18,
+        width: 5 + Math.random() * 6,
+        height: 9 + Math.random() * 9,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: 1.4 + Math.random() * 2.2,
+        sway: 0.6 + Math.random() * 1.4,
+        phase: Math.random() * Math.PI * 2,
+        rotation: Math.random() * Math.PI,
+        rotationSpeed: -0.08 + Math.random() * 0.16,
+        opacity: 0.72 + Math.random() * 0.28,
+    });
+
+    const drawPiece = (piece) => {
+        context.save();
+        context.globalAlpha = piece.opacity;
+        context.translate(piece.x, piece.y);
+        context.rotate(piece.rotation);
+        context.fillStyle = piece.color;
+        context.fillRect(-piece.width / 2, -piece.height / 2, piece.width, piece.height);
+        context.restore();
+    };
+
+    const animate = (timestamp) => {
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+        if (timestamp - lastSpawn > 75 && confetti.length < maximumPieces) {
+            confetti.push(createPiece(), createPiece());
+            lastSpawn = timestamp;
+        }
+
+        for (let index = confetti.length - 1; index >= 0; index--) {
+            const piece = confetti[index];
+            piece.phase += 0.025;
+            piece.x += Math.sin(piece.phase) * piece.sway;
+            piece.y += piece.speed;
+            piece.rotation += piece.rotationSpeed;
+            drawPiece(piece);
+
+            if (piece.y > window.innerHeight + 24) {
+                confetti.splice(index, 1);
+            }
+        }
+
+        animationFrame = window.requestAnimationFrame(animate);
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+    animationFrame = window.requestAnimationFrame(animate);
+
+    window.addEventListener('pagehide', () => {
+        window.cancelAnimationFrame(animationFrame);
+    }, { once: true });
+})();
