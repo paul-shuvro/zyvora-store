@@ -124,7 +124,7 @@ nav[role="navigation"] > div {
     right: 0;
     z-index: 1100;
     color: #fff;
-    min-height: 62px;
+    min-height: 100px;
     background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
     transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, backdrop-filter 0.22s ease;
 }
@@ -152,7 +152,11 @@ nav[role="navigation"] > div {
 }
 
 .zyvora-main-offset {
-    padding-top: 62px;
+    padding-top: 100px;
+}
+
+.zyvora-main-plain {
+    padding-top: 0;
 }
 
 .zyvora-main-overlap {
@@ -279,7 +283,7 @@ nav[role="navigation"] > div {
 .zyvora-premium-search {
     position: absolute;
     left: 50%;
-    top: 82px;
+    top: 108px;
     width: min(520px, calc(100vw - 32px));
     display: grid;
     grid-template-columns: 1fr 44px;
@@ -383,6 +387,14 @@ nav[role="navigation"] > div {
     font-size: clamp(14px, 1.45vw, 18px);
 }
 
+.zyvora-hero-section .zyvora-hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
 .zyvora-hero-section .zyvora-btn-primary,
 .zyvora-hero-section .zyvora-btn-light {
     min-width: 142px;
@@ -397,15 +409,60 @@ nav[role="navigation"] > div {
 .zyvora-products-section,
 .zyvora-promo-section,
 .zyvora-brand-section {
-    padding: 42px 0 !important;
+    position: relative;
+    width: 100%;
+    padding: 58px 0 !important;
+    overflow: hidden;
+}
+
+.zyvora-categories-section {
+    background:
+        linear-gradient(180deg, rgba(243, 239, 217, 0.98), rgba(238, 232, 202, 0.96)),
+        #f3efd9;
+}
+
+.zyvora-products-section {
+    background:
+        linear-gradient(180deg, rgba(14, 14, 12, 0.96), rgba(24, 23, 19, 0.98)),
+        #111;
+    color: #fff;
+}
+
+.zyvora-products-section:nth-of-type(even) {
+    background:
+        linear-gradient(180deg, rgba(243, 239, 217, 0.98), rgba(236, 230, 198, 0.96)),
+        #f3efd9;
+    color: #111;
+}
+
+.zyvora-promo-section {
+    background: #0d0d0c;
+}
+
+.zyvora-brand-section {
+    background:
+        linear-gradient(180deg, rgba(241, 236, 210, 0.98), rgba(243, 239, 217, 0.98)),
+        #f3efd9;
 }
 
 .zyvora-newsletter-section {
-    padding: 34px 0 56px !important;
+    padding: 48px 0 62px !important;
+    background: #f3efd9;
+}
+
+.zyvora-categories-section > .container,
+.zyvora-products-section > .container,
+.zyvora-promo-section > .container,
+.zyvora-brand-section > .container,
+.zyvora-newsletter-section > .container {
+    width: min(100% - 56px, 1620px);
+    max-width: none;
+    padding-left: 0;
+    padding-right: 0;
 }
 
 .zyvora-section-header {
-    margin-bottom: 26px !important;
+    margin-bottom: 30px !important;
 }
 
 .zyvora-section-subtitle,
@@ -422,6 +479,29 @@ nav[role="navigation"] > div {
 .zyvora-section-text {
     max-width: 620px !important;
     line-height: 1.55 !important;
+}
+
+.zyvora-products-section .zyvora-section-subtitle {
+    background: rgba(255, 102, 0, 0.95);
+    color: #fff;
+}
+
+.zyvora-products-section .zyvora-section-title,
+.zyvora-products-section .zyvora-section-text {
+    color: currentColor;
+}
+
+.zyvora-products-section .zyvora-section-text {
+    opacity: 0.78;
+}
+
+.zyvora-products-section:nth-of-type(even) .zyvora-section-subtitle {
+    background: #ff6600;
+}
+
+.zyvora-products-section:nth-of-type(even) .zyvora-section-text {
+    color: #5f5b50;
+    opacity: 1;
 }
 
 .zyvora-category-card,
@@ -466,7 +546,7 @@ nav[role="navigation"] > div {
     }
 
     .zyvora-main-offset {
-        padding-top: 58px;
+        padding-top: 96px;
     }
 
     .zyvora-premium-left {
@@ -515,11 +595,24 @@ nav[role="navigation"] > div {
         display: none;
     }
 
+    .zyvora-hero-section .zyvora-hero-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
     .zyvora-categories-section,
     .zyvora-products-section,
     .zyvora-promo-section,
     .zyvora-brand-section {
         padding: 30px 0 !important;
+    }
+
+    .zyvora-categories-section > .container,
+    .zyvora-products-section > .container,
+    .zyvora-promo-section > .container,
+    .zyvora-brand-section > .container,
+    .zyvora-newsletter-section > .container {
+        width: min(100% - 24px, 100%);
     }
 
     .zyvora-section-header {

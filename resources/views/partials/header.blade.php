@@ -9,9 +9,31 @@
         ['label' => 'Sport', 'url' => route('categories.show', 'sport')],
         ['label' => 'Lifestyle', 'url' => route('categories.show', 'lifestyle')],
     ];
+    $announcementMessages = [
+        'Free Nationwide Delivery on Orders Over $50',
+        'Fashion, Beauty, Electronics & More - All in One Place',
+        'Discover Trending Products Across Every Category',
+        'Exclusive Deals, New Arrivals & Limited-Time Offers Daily',
+        'New arrivals are live',
+        'Zyvora wishes you a joyful shopping journey filled with premium picks and happy moments',
+    ];
 @endphp
 
 <header class="zyvora-premium-header {{ request()->routeIs('home') ? 'is-home' : 'is-static-light' }}" data-premium-header>
+    <div class="zyvora-announcement-bar" data-announcement-bar>
+        <button type="button" class="zyvora-announcement-control" data-announcement-toggle aria-label="Pause announcement rotation" aria-pressed="false">
+            <i class="bi bi-pause-fill"></i>
+        </button>
+
+        <div class="zyvora-announcement-track">
+            @foreach ($announcementMessages as $message)
+                <p class="zyvora-announcement-message {{ $loop->first ? 'is-active' : '' }}" data-announcement-message>
+                    {{ $message }}
+                </p>
+            @endforeach
+        </div>
+    </div>
+
     <nav class="zyvora-premium-nav" aria-label="Primary navigation">
         <div class="zyvora-premium-left">
             @foreach ($navItems as $item)

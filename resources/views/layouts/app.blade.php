@@ -76,10 +76,13 @@
             align-items:center;
             justify-content:center;
             margin:0;
+            overflow:hidden;
             color:#fff;
             font-size:13px;
             font-weight:700;
             letter-spacing:.02em;
+            text-overflow:ellipsis;
+            white-space:nowrap;
             opacity:0;
             transform:translateY(12px);
             transition:opacity .38s ease, transform .38s ease;
@@ -112,6 +115,24 @@
         .zyvora-announcement-control:hover{
             border-color:#ff6600;
             color:#ff6600;
+        }
+
+        @media(max-width:640px){
+            .zyvora-announcement-bar{
+                min-height:38px;
+                padding:7px 42px;
+            }
+
+            .zyvora-announcement-control{
+                left:10px;
+                width:24px;
+                height:24px;
+                font-size:12px;
+            }
+
+            .zyvora-announcement-message{
+                font-size:11px;
+            }
         }
 
         .main-header{
@@ -2385,17 +2406,27 @@
     @endif
 </div>
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@php
+    $usesPremiumHeader = (! request()->routeIs('admin.*') || request()->routeIs('admin.login*'))
+        && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*')
+        && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin);
+
+    $mainContentClass = request()->routeIs('home')
+        ? 'zyvora-main-overlap'
+        : ($usesPremiumHeader ? 'zyvora-main-offset' : 'zyvora-main-plain');
+@endphp
+
+@if ($usesPremiumHeader)
     @include('partials.header')
 @endif
 
 <div id="zyvora-main-content"
-     class="{{ request()->routeIs('home') ? 'zyvora-main-overlap' : 'zyvora-main-offset' }}"
+     class="{{ $mainContentClass }}"
      tabindex="-1">
     @yield('content')
 </div>
 
-@if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
+@if ($usesPremiumHeader)
     @include('partials.footer')
 @endif
 
