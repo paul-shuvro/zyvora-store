@@ -35,6 +35,8 @@ class Order extends Model
         'notes',
         'subtotal',
         'shipping_amount',
+        'coupon_code',
+        'discount_amount',
         'total',
         'payment_method',
         'payment_status',
@@ -47,6 +49,7 @@ class Order extends Model
         return [
             'subtotal' => 'decimal:2',
             'shipping_amount' => 'decimal:2',
+            'discount_amount' => 'decimal:2',
             'total' => 'decimal:2',
             'placed_at' => 'datetime',
         ];
