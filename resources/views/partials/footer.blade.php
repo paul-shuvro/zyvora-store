@@ -43,6 +43,8 @@
     <a href="{{ route('categories.show', 'electronic') }}">Electronic</a>
     <a href="{{ route('categories.show', 'beauty') }}">Beauty</a>
     <a href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
+    <a href="{{ route('pages.show', 'about') }}">About</a>
+    <a href="{{ route('pages.show', 'contact') }}">Contact</a>
 </div>
 
         </div>
@@ -51,11 +53,11 @@
             <p>&copy; 2026 Zyvora. All Rights Reserved.</p>
 
             <div class="footer-bottom-links">
-                <a href="#">Privacy Policy</a>
-                <a href="#">Terms & Conditions</a>
-                <a href="#">Shipping Policy</a>
-                <a href="#">Return Policy</a>
-                <a href="#">FAQ</a>
+                <a href="{{ route('pages.show', 'privacy') }}">Privacy Policy</a>
+                <a href="{{ route('pages.show', 'terms') }}">Terms & Conditions</a>
+                <a href="{{ route('pages.show', 'shipping') }}">Shipping Policy</a>
+                <a href="{{ route('pages.show', 'returns') }}">Return Policy</a>
+                <a href="{{ route('pages.show', 'faq') }}">FAQ</a>
             </div>
         </div>
 
