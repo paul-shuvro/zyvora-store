@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Coupon;
 use App\Models\Order;
 use App\Models\Product;
 use App\Services\CustomerExperienceService;
@@ -53,6 +54,7 @@ class CheckoutController extends Controller
             'city' => ['required', 'string', 'max:100'],
             'postal_code' => ['nullable', 'string', 'max:30'],
             'notes' => ['nullable', 'string', 'max:1000'],
+            'coupon_code' => ['nullable', 'string', 'max:50'],
             'payment_method' => ['required', 'in:cash_on_delivery,sslcommerz'],
             'save_address' => ['nullable', 'boolean'],
         ]);
@@ -100,18 +102,26 @@ class CheckoutController extends Controller
 
             $subtotal = $items->sum('subtotal');
             $shipping = $this->shippingAmount($subtotal);
+            $coupon = $this->couponFor($validated['coupon_code'] ?? null, $subtotal);
+            $discount = $coupon?->discountFor($subtotal) ?? 0.0;
 
             $order = Order::query()->create([
-                ...collect($validated)->except('save_address')->all(),
+                ...collect($validated)->except('save_address', 'coupon_code')->all(),
                 'user_id' => $request->user()->id,
                 'order_number' => $this->orderNumber(),
                 'subtotal' => $subtotal,
                 'shipping_amount' => $shipping,
-                'total' => $subtotal + $shipping,
+                'coupon_code' => $coupon?->code,
+                'discount_amount' => $discount,
+                'total' => max(0, $subtotal - $discount) + $shipping,
                 'payment_status' => 'pending',
                 'status' => 'pending',
                 'placed_at' => now(),
             ]);
+
+            if ($coupon) {
+                $coupon->increment('used_count');
+            }
 
             foreach ($items as $item) {
                 $product = $item['product'];
@@ -221,6 +231,23 @@ class CheckoutController extends Controller
     private function shippingAmount(float $subtotal): float
     {
         return $subtotal >= 100 ? 0.0 : 10.0;
+    }
+
+    private function couponFor(?string $code, float $subtotal): ?Coupon
+    {
+        if (! $code) {
+            return null;
+        }
+
+        $coupon = Coupon::query()->where('code', strtoupper(trim($code)))->first();
+
+        if (! $coupon || ! $coupon->isAvailableFor($subtotal)) {
+            throw ValidationException::withMessages([
+                'coupon_code' => 'This coupon is not available for this order.',
+            ]);
+        }
+
+        return $coupon;
     }
 
     private function orderNumber(): string
