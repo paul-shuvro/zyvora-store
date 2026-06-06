@@ -664,6 +664,15 @@
             <a href="{{ route('admin.orders.index') }}" class="{{ request()->routeIs('admin.orders.*') ? 'active' : '' }}">
                 <i class="bi bi-bag-check-fill"></i> Orders
             </a>
+            <a href="{{ route('admin.reports.index') }}" class="{{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
+                <i class="bi bi-graph-up-arrow"></i> Reports
+            </a>
+            <a href="{{ route('admin.customers.index') }}" class="{{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
+                <i class="bi bi-people-fill"></i> Customers
+            </a>
+            <a href="{{ route('admin.reviews.index') }}" class="{{ request()->routeIs('admin.reviews.*') ? 'active' : '' }}">
+                <i class="bi bi-star-fill"></i> Reviews
+            </a>
         </nav>
 
         <span class="zyvora-admin-nav-label">Catalog</span>
@@ -676,6 +685,9 @@
             </a>
             <a href="{{ route('admin.categories.edit') }}" class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
                 <i class="bi bi-tags-fill"></i> Categories
+            </a>
+            <a href="{{ route('admin.coupons.index') }}" class="{{ request()->routeIs('admin.coupons.*') ? 'active' : '' }}">
+                <i class="bi bi-ticket-perforated-fill"></i> Coupons
             </a>
         </nav>
 
