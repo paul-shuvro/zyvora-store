@@ -14,12 +14,16 @@
         <div class="zyvora-hero-overlay"></div>
 
         <div class="zyvora-hero-content">
-            <span class="zyvora-hero-badge">Zyvora Editorial 2026</span>
-            <h1>Beyond Shopping</h1>
-            <p>Premium fashion, beauty, sport, kits, electronics, and lifestyle pieces curated for the new everyday.</p>
+            <span class="zyvora-hero-badge">{{ $heroSection->content('badge_text') }}</span>
+            <h1>{{ $heroSection->content('title') }}</h1>
+            <p>{{ $heroSection->content('description') }}</p>
             <div class="zyvora-hero-buttons">
-                <a href="{{ route('products.index') }}" class="zyvora-btn-primary">Shop New</a>
-                <a href="{{ route('categories.show', 'fashion') }}" class="zyvora-btn-light">Explore Fashion</a>
+                <a href="{{ $heroSection->content('primary_button_url') }}" class="zyvora-btn-primary">
+                    {{ $heroSection->content('primary_button_text') }}
+                </a>
+                <a href="{{ $heroSection->content('secondary_button_url') }}" class="zyvora-btn-light">
+                    {{ $heroSection->content('secondary_button_text') }}
+                </a>
             </div>
         </div>
     </div>
