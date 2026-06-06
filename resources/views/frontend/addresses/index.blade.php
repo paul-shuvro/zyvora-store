@@ -33,7 +33,7 @@
         <label>Full Address<textarea name="address" rows="3" required>{{ old('address') }}</textarea></label>
         <label>City<input name="city" value="{{ old('city') }}" required></label>
         <label>Postal Code<input name="postal_code" value="{{ old('postal_code') }}"></label>
-        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="is_default" value="1" style="width:auto" @checked(old('is_default'))> Make default address</label>
+        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="is_default" value="1" class="zyvora-auto-width" @checked(old('is_default'))> Make default address</label>
         @if ($errors->any())<small class="text-danger">{{ $errors->first() }}</small>@endif
         <button class="zyvora-xp-button" type="submit"><i class="bi bi-plus-circle"></i> Save Address</button>
     </form>
@@ -54,12 +54,12 @@
                         <label>Full Address<textarea name="address" rows="3" required>{{ $address->address }}</textarea></label>
                         <label>City<input name="city" value="{{ $address->city }}" required></label>
                         <label>Postal Code<input name="postal_code" value="{{ $address->postal_code }}"></label>
-                        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="is_default" value="1" style="width:auto" @checked($address->is_default)> Make default</label>
+                        <label class="d-flex align-items-center gap-2"><input type="checkbox" name="is_default" value="1" class="zyvora-auto-width" @checked($address->is_default)> Make default</label>
                         <button class="zyvora-xp-button" type="submit">Update Address</button>
                     </form>
                 </details>
                 <div class="zyvora-address-actions">
-                    <form action="{{ route('addresses.destroy', $address) }}" method="POST" onsubmit="return confirm('Remove this saved address?')">
+                    <form action="{{ route('addresses.destroy', $address) }}" method="POST" data-confirm="Remove this saved address?">
                         @csrf @method('DELETE')
                         <button class="zyvora-xp-button is-danger" type="submit"><i class="bi bi-trash3"></i> Remove</button>
                     </form>
