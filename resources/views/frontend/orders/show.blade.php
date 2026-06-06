@@ -25,7 +25,7 @@
                         <div class="zyvora-checkout-product">
                             <div class="zyvora-checkout-product-image">
                                 @if ($item->imageUrl())
-                                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->product_name }}">
+                                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->product_name }}" loading="lazy" decoding="async">
                                 @else
                                     <span>{{ substr($item->product_name, 0, 1) }}</span>
                                 @endif
