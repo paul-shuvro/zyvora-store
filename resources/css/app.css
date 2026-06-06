@@ -117,8 +117,280 @@ nav[role="navigation"] > div {
     justify-content: center;
 }
 
+.zyvora-premium-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+    color: #fff;
+    min-height: 76px;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.34), rgba(0, 0, 0, 0));
+    transition: background 0.22s ease, border-color 0.22s ease, color 0.22s ease, backdrop-filter 0.22s ease;
+}
+
+.zyvora-premium-header.is-home.is-scrolled,
+.zyvora-premium-header.is-home:focus-within {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.72);
+    backdrop-filter: blur(18px);
+}
+
+.zyvora-premium-header.is-static-light {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(42, 41, 30, 0.52), rgba(224, 219, 190, 0.82));
+    backdrop-filter: blur(10px);
+    color: #fff;
+}
+
+.zyvora-premium-header.is-static-light.is-scrolled,
+.zyvora-premium-header.is-static-light:focus-within {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(180deg, rgba(42, 41, 30, 0.52), rgba(224, 219, 190, 0.82));
+    backdrop-filter: blur(10px);
+    color: #fff;
+}
+
+.zyvora-main-offset {
+    padding-top: 76px;
+}
+
+.zyvora-main-overlap {
+    padding-top: 0;
+}
+
+.zyvora-premium-nav {
+    position: relative;
+    min-height: 76px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+    align-items: center;
+    gap: 18px;
+    padding: 0 34px;
+}
+
+.zyvora-premium-left,
+.zyvora-premium-actions {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+.zyvora-premium-left {
+    gap: clamp(14px, 2vw, 28px);
+    overflow: hidden;
+}
+
+.zyvora-premium-left a {
+    flex: 0 0 auto;
+    color: currentColor;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0.92;
+}
+
+.zyvora-premium-brand {
+    justify-self: center;
+    width: 96px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    color: currentColor;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+    line-height: 1;
+    text-shadow: none;
+}
+
+.zyvora-premium-actions {
+    justify-content: flex-end;
+    gap: 20px;
+}
+
+.zyvora-premium-icon {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: currentColor;
+    font-size: 25px;
+    line-height: 1;
+    opacity: 0.95;
+}
+
+.zyvora-premium-icon i {
+    display: block;
+    line-height: 1;
+}
+
+.zyvora-premium-count > span:not(.zyvora-premium-tooltip) {
+    position: absolute;
+    right: -5px;
+    top: -4px;
+    min-width: 16px;
+    height: 16px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    color: #111;
+    font-size: 10px;
+    font-weight: 900;
+}
+
+.zyvora-premium-tooltip {
+    position: absolute;
+    left: 50%;
+    top: calc(100% + 10px);
+    width: max-content;
+    max-width: 180px;
+    padding: 5px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(0, 0, 0, 0.78);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1;
+    text-transform: uppercase;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(-4px);
+    transition: 0.16s ease;
+}
+
+.zyvora-premium-icon:hover .zyvora-premium-tooltip,
+.zyvora-premium-icon:focus-visible .zyvora-premium-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.zyvora-premium-search {
+    position: absolute;
+    left: 50%;
+    top: 82px;
+    width: min(520px, calc(100vw - 32px));
+    display: grid;
+    grid-template-columns: 1fr 44px;
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    background: rgba(0, 0, 0, 0.76);
+    backdrop-filter: blur(16px);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, -8px);
+    transition: 0.2s ease;
+}
+
+.zyvora-premium-search.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+}
+
+.zyvora-premium-search input,
+.zyvora-premium-search button {
+    height: 46px;
+    border: 0;
+    background: transparent;
+    color: #fff;
+}
+
+.zyvora-premium-search input {
+    padding: 0 16px;
+    outline: 0;
+}
+
+.zyvora-premium-search input::placeholder {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.zyvora-premium-search button {
+    font-size: 20px;
+}
+
 .zyvora-hero-section {
-    padding: 34px 0 28px !important;
+    position: relative;
+    padding: 0 !important;
+    background: #000;
+}
+
+.zyvora-hero-section .zyvora-hero-main {
+    width: 100%;
+    min-height: 100svh;
+    overflow: hidden;
+    border-radius: 0 !important;
+    background: #000;
+}
+
+.zyvora-hero-section .zyvora-hero-img {
+    width: 100%;
+    height: 100%;
+    min-height: 100svh;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.78;
+    filter: saturate(0.92) contrast(1.05);
+}
+
+.zyvora-hero-section .zyvora-hero-overlay {
+    background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.08) 34%, rgba(0, 0, 0, 0.72) 100%),
+        radial-gradient(circle at center, rgba(255, 255, 255, 0.08), transparent 42%);
+}
+
+.zyvora-hero-section .zyvora-hero-content {
+    left: 50% !important;
+    right: auto !important;
+    top: auto !important;
+    bottom: 52px !important;
+    width: min(720px, calc(100% - 40px));
+    transform: translateX(-50%) !important;
+    text-align: center;
+}
+
+.zyvora-hero-section .zyvora-hero-badge {
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #fff !important;
+    letter-spacing: 0.18em;
+}
+
+.zyvora-hero-section .zyvora-hero-content h1 {
+    margin-bottom: 14px !important;
+    color: #fff;
+    font-family: Georgia, serif;
+    font-size: clamp(46px, 8vw, 112px) !important;
+    letter-spacing: -0.04em;
+    line-height: 0.9;
+}
+
+.zyvora-hero-section .zyvora-hero-content p {
+    max-width: 620px;
+    margin: 0 auto 24px !important;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: clamp(14px, 1.45vw, 18px);
+}
+
+.zyvora-hero-section .zyvora-btn-primary,
+.zyvora-hero-section .zyvora-btn-light {
+    min-width: 142px;
+    border-radius: 0 !important;
+    padding: 13px 24px !important;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
 }
 
 .zyvora-categories-section,
@@ -183,7 +455,64 @@ nav[role="navigation"] > div {
 
 @media (max-width: 768px) {
     .zyvora-hero-section {
-        padding: 22px 0 24px !important;
+        padding: 0 !important;
+    }
+
+    .zyvora-premium-nav {
+        grid-template-columns: 1fr auto 1fr;
+        gap: 10px;
+        min-height: 68px;
+        padding: 0 14px;
+    }
+
+    .zyvora-main-offset {
+        padding-top: 68px;
+    }
+
+    .zyvora-premium-left {
+        max-width: 42vw;
+        gap: 16px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .zyvora-premium-left::-webkit-scrollbar {
+        display: none;
+    }
+
+    .zyvora-premium-left a {
+        flex: 0 0 auto;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+    }
+
+    .zyvora-premium-brand {
+        width: 78px;
+        height: 28px;
+        font-size: 15px;
+    }
+
+    .zyvora-premium-actions {
+        gap: 8px;
+    }
+
+    .zyvora-premium-icon {
+        width: 26px;
+        height: 26px;
+        font-size: 20px;
+    }
+
+    .zyvora-hero-section .zyvora-hero-main,
+    .zyvora-hero-section .zyvora-hero-img {
+        min-height: 88svh;
+    }
+
+    .zyvora-hero-section .zyvora-hero-content {
+        bottom: 34px !important;
+    }
+
+    .zyvora-hero-section .zyvora-hero-content p {
+        display: none;
     }
 
     .zyvora-categories-section,
