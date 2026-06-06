@@ -116,6 +116,32 @@ document.querySelectorAll('[data-announcement-bar]').forEach((bar) => {
     schedule();
 });
 
+document.querySelectorAll('[data-premium-header]').forEach((header) => {
+    const toggle = header.querySelector('[data-search-toggle]');
+    const search = header.querySelector('[data-premium-search]');
+    const input = search?.querySelector('input');
+    const updateHeader = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    toggle?.addEventListener('click', () => {
+        search?.classList.toggle('is-open');
+
+        if (search?.classList.contains('is-open')) {
+            input?.focus();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            search?.classList.remove('is-open');
+        }
+    });
+});
+
 document.querySelectorAll('[data-confirm]').forEach((form) => {
     form.addEventListener('submit', (event) => {
         if (!window.confirm(form.dataset.confirm)) {
