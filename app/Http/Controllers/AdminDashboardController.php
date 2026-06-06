@@ -15,13 +15,19 @@ class AdminDashboardController extends Controller
     {
         $monthStart = now()->startOfMonth();
         $monthEnd = now()->endOfMonth();
+        $dayExpression = match (DB::connection()->getDriverName()) {
+            'sqlite' => "CAST(strftime('%d', placed_at) AS INTEGER)",
+            'pgsql' => 'EXTRACT(DAY FROM placed_at)',
+            default => 'DAY(placed_at)',
+        };
 
         $salesByDay = Order::query()
             ->whereNotIn('status', ['cancelled'])
             ->whereBetween('placed_at', [$monthStart, $monthEnd])
-            ->get(['placed_at', 'total'])
-            ->groupBy(fn (Order $order) => $order->placed_at->day)
-            ->map(fn ($orders) => (float) $orders->sum('total'));
+            ->selectRaw("{$dayExpression} as day, SUM(total) as revenue")
+            ->groupByRaw($dayExpression)
+            ->pluck('revenue', 'day')
+            ->map(fn ($total) => (float) $total);
 
         $salesChart = collect(range(1, $monthStart->daysInMonth))
             ->map(fn (int $day) => [
