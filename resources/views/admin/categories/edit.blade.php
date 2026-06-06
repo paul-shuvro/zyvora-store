@@ -47,7 +47,7 @@
                 @foreach ($categories as $category)
                     <div class="col-lg-4 col-md-6">
                         <div class="card h-100">
-                            <img src="{{ $category->imageUrl() }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="{{ $category->name }} preview">
+                            <img src="{{ $category->imageUrl() }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="{{ $category->name }} preview" loading="lazy" decoding="async">
 
                             <div class="card-body">
                                 <div class="mb-3">
