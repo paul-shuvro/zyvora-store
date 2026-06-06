@@ -1,20 +1,5 @@
 @extends('layouts.customer')
 
-@push('styles')
-<style>
-    .zyvora-saved-addresses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
-    .zyvora-saved-address{display:block;padding:16px;border:1px solid #e5e1d5;border-radius:8px;background:#fff;cursor:pointer;transition:border-color .2s ease,box-shadow .2s ease}
-    .zyvora-saved-address:hover,.zyvora-saved-address:has(input:checked){border-color:#ff6600;box-shadow:0 8px 24px rgba(255,102,0,.09)}
-    .zyvora-saved-address input{accent-color:#ff6600}
-    .zyvora-saved-address strong,.zyvora-saved-address span{display:block}
-    .zyvora-saved-address strong{margin:7px 0 3px}
-    .zyvora-saved-address span{color:#727982;font-size:12px;line-height:1.55}
-    .zyvora-check-control{display:flex;align-items:center;gap:9px;color:#4f5861;font-size:13px;font-weight:700}
-    .zyvora-check-control input{accent-color:#ff6600}
-    @media(max-width:650px){.zyvora-saved-addresses{grid-template-columns:1fr}}
-</style>
-@endpush
-
 @section('customer_content')
 
 <section class="zyvora-order-page">
@@ -168,7 +153,7 @@
                         <div class="zyvora-checkout-product">
                             <div class="zyvora-checkout-product-image">
                                 @if ($item['product']->imageUrl())
-                                    <img src="{{ $item['product']->imageUrl() }}" alt="{{ $item['product']->name }}">
+                                    <img src="{{ $item['product']->imageUrl() }}" alt="{{ $item['product']->name }}" loading="lazy" decoding="async">
                                 @else
                                     <span>{{ substr($item['product']->name, 0, 1) }}</span>
                                 @endif
@@ -202,18 +187,3 @@
 </section>
 
 @endsection
-
-@push('scripts')
-<script>
-    document.querySelectorAll('[name="saved_address_choice"]').forEach((choice) => {
-        choice.addEventListener('change', () => {
-            const fields = {customer_name: 'name', phone: 'phone', address: 'address', city: 'city', postal_code: 'postal'};
-            Object.entries(fields).forEach(([id, key]) => {
-                const input = document.getElementById(id);
-                if (input) input.value = choice.dataset[key] || '';
-            });
-        });
-        if (choice.checked) choice.dispatchEvent(new Event('change'));
-    });
-</script>
-@endpush
