@@ -99,6 +99,12 @@
                         @error('notes') <small>{{ $message }}</small> @enderror
                     </div>
 
+                    <div class="zyvora-field">
+                        <label for="coupon_code">Coupon Code</label>
+                        <input id="coupon_code" name="coupon_code" value="{{ old('coupon_code') }}" placeholder="Optional discount code">
+                        @error('coupon_code') <small>{{ $message }}</small> @enderror
+                    </div>
+
                     <div class="zyvora-field zyvora-field-wide">
                         <label class="zyvora-check-control">
                             <input type="checkbox" name="save_address" value="1" @checked(old('save_address'))>
@@ -169,6 +175,7 @@
 
                 <div class="zyvora-checkout-totals">
                     <div><span>Subtotal</span><strong>${{ number_format($subtotal, 2) }}</strong></div>
+                    <div><span>Discount</span><strong>Applied after validation</strong></div>
                     <div><span>Shipping</span><strong>{{ $shipping > 0 ? '$'.number_format($shipping, 2) : 'Free' }}</strong></div>
                     <div class="is-total"><span>Total</span><strong>${{ number_format($total, 2) }}</strong></div>
                 </div>
