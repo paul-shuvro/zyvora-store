@@ -94,6 +94,8 @@
                                     <img src="{{ $product->imageUrl() }}"
                                          alt="{{ $product->name }}"
                                          class="rounded object-fit-cover"
+                                         loading="lazy"
+                                         decoding="async"
                                          style="width: 64px; height: 64px;">
                                 @else
                                     <div class="rounded bg-light text-muted d-flex align-items-center justify-content-center text-center small"
@@ -161,7 +163,7 @@
 
                                     <form action="{{ route('admin.products.destroy', $product) }}"
                                           method="POST"
-                                          onsubmit="return confirm('Delete this product?');">
+                                          data-confirm="Delete this product?">
                                         @csrf
                                         @method('DELETE')
 
