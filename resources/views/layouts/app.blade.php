@@ -2389,7 +2389,9 @@
     @include('partials.header')
 @endif
 
-<div id="zyvora-main-content" tabindex="-1">
+<div id="zyvora-main-content"
+     class="{{ request()->routeIs('home') ? 'zyvora-main-overlap' : 'zyvora-main-offset' }}"
+     tabindex="-1">
     @yield('content')
 </div>
 
