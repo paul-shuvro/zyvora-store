@@ -1,0 +1,11 @@
+@extends('layouts.admin')
+
+@section('admin_content')
+<section class="py-4">
+    <h1 class="h3 fw-bold mb-4">Coupons</h1>
+    <form method="POST" action="{{ route('admin.coupons.store') }}" class="card p-3 mb-4 row g-2">@csrf
+        <div class="col-md-2"><input name="code" class="form-control" placeholder="Code" required></div><div class="col-md-2"><select name="type" class="form-select"><option value="fixed">Fixed</option><option value="percent">Percent</option></select></div><div class="col-md-2"><input name="value" type="number" step="0.01" class="form-control" placeholder="Value" required></div><div class="col-md-2"><input name="minimum_order_amount" type="number" step="0.01" class="form-control" placeholder="Minimum"></div><div class="col-md-2"><input name="usage_limit" type="number" class="form-control" placeholder="Usage limit"></div><div class="col-md-2"><label class="form-check"><input type="checkbox" name="status" value="1" checked class="form-check-input"> Active</label><button class="btn btn-dark mt-1">Create</button></div>
+    </form>
+    <div class="card p-3 table-responsive"><table class="table align-middle"><thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Used</th><th>Status</th><th></th></tr></thead><tbody>@forelse($coupons as $coupon)<tr><form method="POST" action="{{ route('admin.coupons.update', $coupon) }}">@csrf @method('PATCH')<td><input name="code" value="{{ $coupon->code }}" class="form-control"></td><td><select name="type" class="form-select"><option value="fixed" @selected($coupon->type==='fixed')>Fixed</option><option value="percent" @selected($coupon->type==='percent')>Percent</option></select></td><td><input name="value" value="{{ $coupon->value }}" type="number" step="0.01" class="form-control"><input type="hidden" name="minimum_order_amount" value="{{ $coupon->minimum_order_amount }}"><input type="hidden" name="usage_limit" value="{{ $coupon->usage_limit }}"></td><td>{{ $coupon->used_count }}{{ $coupon->usage_limit ? ' / '.$coupon->usage_limit : '' }}</td><td><input type="checkbox" name="status" value="1" @checked($coupon->status)></td><td><button class="btn btn-sm btn-dark">Save</button></td></form></tr>@empty<tr><td colspan="6">No coupons yet.</td></tr>@endforelse</tbody></table>{{ $coupons->links() }}</div>
+</section>
+@endsection
