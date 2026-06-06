@@ -61,6 +61,13 @@ class HeroSectionController extends Controller
     public function update(Request $request): RedirectResponse
     {
         $validated = $request->validate([
+            'badge_text' => ['nullable', 'string', 'max:120'],
+            'title' => ['nullable', 'string', 'max:120'],
+            'description' => ['nullable', 'string', 'max:500'],
+            'primary_button_text' => ['nullable', 'string', 'max:60'],
+            'primary_button_url' => ['nullable', 'string', 'max:255'],
+            'secondary_button_text' => ['nullable', 'string', 'max:60'],
+            'secondary_button_url' => ['nullable', 'string', 'max:255'],
             'main_image' => self::IMAGE_RULES,
             'electronics_image' => self::IMAGE_RULES,
             'fashion_image' => self::IMAGE_RULES,
@@ -68,7 +75,13 @@ class HeroSectionController extends Controller
 
         $heroSection = HeroSection::query()->first() ?? new HeroSection;
 
-        foreach (array_keys($validated) as $field) {
+        $heroSection->fill(collect($validated)->except([
+            'main_image',
+            'electronics_image',
+            'fashion_image',
+        ])->all());
+
+        foreach (['main_image', 'electronics_image', 'fashion_image'] as $field) {
             if (! $request->hasFile($field)) {
                 continue;
             }
@@ -82,6 +95,6 @@ class HeroSectionController extends Controller
 
         $heroSection->save();
 
-        return back()->with('success', 'Hero section images updated successfully.');
+        return back()->with('success', 'Hero section updated successfully.');
     }
 }
