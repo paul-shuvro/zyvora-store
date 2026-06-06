@@ -43,6 +43,13 @@ class AdminOrderController extends Controller
         ]);
     }
 
+    public function invoice(Order $order): View
+    {
+        return view('admin.orders.invoice', [
+            'order' => $order->load(['items', 'user']),
+        ]);
+    }
+
     public function update(Request $request, Order $order): RedirectResponse
     {
         $validated = $request->validate([
