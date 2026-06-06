@@ -28,7 +28,7 @@
 
             <div class="zyvora-profile-current-picture">
                 @if ($user->profilePictureUrl())
-                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}">
+                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}" loading="lazy" decoding="async">
                 @else
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 @endif
@@ -59,7 +59,7 @@
                 @foreach ($avatars as $avatar)
                     <label class="zyvora-profile-avatar-option">
                         <input type="radio" name="profile_avatar" value="{{ $avatar }}" @checked(old('profile_avatar', $user->profile_avatar) === $avatar) required>
-                        <span><img src="{{ asset('assets/images/avatars/'.$avatar) }}" alt="3D profile avatar {{ $loop->iteration }}"></span>
+                        <span><img src="{{ asset('assets/images/avatars/'.$avatar) }}" alt="3D profile avatar {{ $loop->iteration }}" loading="lazy" decoding="async"></span>
                         <i class="bi bi-check-circle-fill"></i>
                     </label>
                 @endforeach
@@ -87,7 +87,7 @@
 
             <div class="zyvora-profile-avatar-large">
                 @if ($user->profilePictureUrl())
-                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}">
+                    <img src="{{ $user->profilePictureUrl() }}" alt="{{ $user->name }}" loading="lazy" decoding="async">
                 @else
                     {{ strtoupper(substr($user->name, 0, 1)) }}
                 @endif
