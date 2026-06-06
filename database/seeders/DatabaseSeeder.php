@@ -20,12 +20,14 @@ class DatabaseSeeder extends Seeder
 
         $this->call(AdminUserSeeder::class);
 
-        User::query()->updateOrCreate([
-            'email' => 'test@example.com',
-        ], [
-            'name' => 'Test User',
-            'password' => Hash::make('password'),
-        ]);
+        if (app()->environment(['local', 'testing'])) {
+            User::query()->updateOrCreate([
+                'email' => 'test@example.com',
+            ], [
+                'name' => 'Test User',
+                'password' => Hash::make('password'),
+            ]);
+        }
 
         $this->call(CategorySeeder::class);
         $this->call(ProductSeeder::class);
