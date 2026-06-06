@@ -117,6 +117,29 @@ nav[role="navigation"] > div {
     justify-content: center;
 }
 
+.zyvora-skip-link {
+    position: fixed;
+    left: 16px;
+    top: 16px;
+    z-index: 2000;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #111315;
+    color: #fff;
+    font-weight: 800;
+    transform: translateY(-140%);
+    transition: transform 0.2s ease;
+}
+
+.zyvora-skip-link:focus {
+    color: #fff;
+    transform: translateY(0);
+}
+
+.zyvora-auto-width {
+    width: auto !important;
+}
+
 @media (max-width: 576px) {
     .pagination {
         gap: 6px;
@@ -133,5 +156,349 @@ nav[role="navigation"] > div {
     .page-item:last-child .page-link {
         min-width: 88px;
         padding: 0 14px;
+    }
+}
+
+.zyvora-saved-addresses {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.zyvora-saved-address {
+    display: block;
+    padding: 16px;
+    border: 1px solid #e5e1d5;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zyvora-saved-address:hover,
+.zyvora-saved-address:has(input:checked) {
+    border-color: #ff6600;
+    box-shadow: 0 8px 24px rgba(255, 102, 0, 0.09);
+}
+
+.zyvora-saved-address input,
+.zyvora-check-control input {
+    accent-color: #ff6600;
+}
+
+.zyvora-saved-address strong,
+.zyvora-saved-address span {
+    display: block;
+}
+
+.zyvora-saved-address strong {
+    margin: 7px 0 3px;
+}
+
+.zyvora-saved-address span {
+    color: #727982;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.zyvora-check-control {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #4f5861;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.zyvora-review-wrap {
+    margin-top: 64px;
+    padding-top: 42px;
+    border-top: 1px solid #ddd8c9;
+}
+
+.zyvora-review-grid {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 24px;
+}
+
+.zyvora-review-summary,
+.zyvora-review-card,
+.zyvora-review-form {
+    padding: 22px;
+    border: 1px solid #e5e1d5;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.zyvora-review-score {
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.zyvora-review-list {
+    display: grid;
+    gap: 12px;
+}
+
+.zyvora-review-card header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.zyvora-review-card p {
+    margin: 12px 0 0;
+    color: #606871;
+    line-height: 1.7;
+}
+
+.zyvora-review-stars {
+    color: #ff8a00;
+}
+
+.zyvora-review-form {
+    margin-top: 16px;
+}
+
+.zyvora-review-form-grid {
+    display: grid;
+    grid-template-columns: 140px minmax(0, 1fr);
+    gap: 12px;
+}
+
+.zyvora-review-form textarea {
+    min-height: 110px;
+}
+
+.zyvora-product-gallery {
+    display: grid;
+    grid-template-columns: 76px minmax(0, 560px);
+    justify-content: center;
+    align-items: start;
+    gap: 16px;
+    min-width: 0;
+}
+
+.zyvora-gallery-thumbs {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+}
+
+.zyvora-gallery-thumb {
+    width: 76px;
+    aspect-ratio: 1;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid transparent;
+    border-radius: 7px;
+    background: #fff;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.zyvora-gallery-thumb:hover,
+.zyvora-gallery-thumb.is-active {
+    border-color: #ff6600;
+    box-shadow: 0 5px 18px rgba(255, 102, 0, 0.15);
+}
+
+.zyvora-gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.zyvora-gallery-stage {
+    position: relative;
+    width: min(100%, 560px);
+    aspect-ratio: 1 / 1;
+    justify-self: center;
+    overflow: hidden;
+    border: 1px solid #ded9ca;
+    border-radius: 8px;
+    background: #f2f1ec;
+    box-shadow: 0 12px 35px rgba(32, 28, 18, 0.08);
+    touch-action: pan-y;
+}
+
+.zyvora-gallery-stage > img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: opacity 0.18s ease, transform 0.3s ease;
+}
+
+.zyvora-gallery-stage.is-changing > img {
+    opacity: 0.35;
+    transform: scale(0.985);
+}
+
+.zyvora-gallery-count {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.92);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.zyvora-gallery-arrows {
+    position: absolute;
+    right: 15px;
+    bottom: 15px;
+    display: flex;
+    gap: 8px;
+}
+
+.zyvora-gallery-arrow {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #ddd8c9;
+    border-radius: 50%;
+    background: #fff;
+    color: #171717;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.zyvora-gallery-arrow:hover {
+    background: #171717;
+    color: #fff;
+}
+
+.zyvora-product-image-tall {
+    height: 520px;
+}
+
+.zyvora-confetti-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1040;
+}
+
+@media (max-width: 800px) {
+    .zyvora-review-grid,
+    .zyvora-review-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .zyvora-product-gallery {
+        grid-template-columns: minmax(0, 560px);
+        justify-content: center;
+    }
+
+    .zyvora-gallery-thumbs {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        order: 2;
+    }
+
+    .zyvora-gallery-thumb {
+        width: 100%;
+    }
+}
+
+@media (max-width: 650px) {
+    .zyvora-saved-addresses {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .zyvora-gallery-arrow {
+        width: 42px;
+        height: 42px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zyvora-confetti-canvas {
+        display: none;
+    }
+}
+
+.zyvora-business-page {
+    padding: 72px 0;
+    background: #f3efd9;
+}
+
+.zyvora-business-hero {
+    max-width: 780px;
+    margin-bottom: 28px;
+}
+
+.zyvora-business-hero h1 {
+    margin: 10px 0;
+    color: #171717;
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 900;
+}
+
+.zyvora-business-hero p {
+    margin: 0;
+    color: #61666d;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.zyvora-business-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.zyvora-business-card,
+.zyvora-business-panel {
+    padding: 24px;
+    border: 1px solid #e1dccb;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(32, 28, 18, 0.06);
+}
+
+.zyvora-business-card h2,
+.zyvora-business-panel h2 {
+    margin: 0 0 8px;
+    color: #171717;
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.zyvora-business-card p,
+.zyvora-business-panel p {
+    margin: 0;
+    color: #626b73;
+    line-height: 1.75;
+}
+
+.zyvora-business-panel {
+    margin-top: 18px;
+}
+
+.zyvora-business-panel .zyvora-view-all-btn {
+    margin-top: 18px;
+}
+
+@media (max-width: 700px) {
+    .zyvora-business-page {
+        padding: 46px 0;
+    }
+
+    .zyvora-business-grid {
+        grid-template-columns: 1fr;
     }
 }
