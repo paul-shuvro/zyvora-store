@@ -13,6 +13,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HomepageSectionController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -20,6 +21,11 @@ use App\Http\Controllers\WishlistController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HeroSectionController::class, 'home'])->name('home');
+Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('sitemap');
+Route::post('/newsletter', [PageController::class, 'newsletter'])->middleware('throttle:5,1')->name('newsletter.store');
+Route::get('/{slug}', [PageController::class, 'show'])
+    ->whereIn('slug', PageController::pageRoutes())
+    ->name('pages.show');
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('/search', [ProductController::class, 'search'])->name('products.search');
 Route::get('/products/electronics-{productSlug}', fn (string $productSlug) => redirect()->route('products.show', 'electronic-'.$productSlug));
