@@ -1,148 +1,59 @@
-<!-- Announcement Bar -->
-<div class="zyvora-announcement-bar" data-announcement-bar>
-    <button type="button" class="zyvora-announcement-control" data-announcement-toggle aria-label="Pause announcement rotation" aria-pressed="false">
-        <i class="bi bi-pause-fill" aria-hidden="true"></i>
-    </button>
+@php
+    $cartCount = collect(session('cart', []))->sum();
+    $navItems = [
+        ['label' => 'New', 'url' => route('products.index')],
+        ['label' => 'Fashion', 'url' => route('categories.show', 'fashion')],
+        ['label' => 'Beauty', 'url' => route('categories.show', 'beauty')],
+        ['label' => 'Electronic', 'url' => route('categories.show', 'electronic')],
+        ['label' => 'Kit', 'url' => route('categories.show', 'kit')],
+        ['label' => 'Sport', 'url' => route('categories.show', 'sport')],
+        ['label' => 'Lifestyle', 'url' => route('categories.show', 'lifestyle')],
+    ];
+@endphp
 
-    <div class="zyvora-announcement-track" aria-live="polite">
-        @foreach ([
-            'Free standard shipping on orders over $100',
-            'Get $10 off when you refer a friend',
-            'New arrivals are live',
-            'Premium picks updated weekly',
-            'Secure checkout with Zyvora',
-            'Zyvora wishes you a joyful shopping journey filled with premium picks and happy moments',
-        ] as $index => $message)
-            <p class="zyvora-announcement-message {{ $index === 0 ? 'is-active' : '' }}" data-announcement-message>
-                {{ $message }}
-            </p>
-        @endforeach
-    </div>
-</div>
-
-<!-- Main Header -->
-<div class="main-header">
-    <div class="container">
-        <div class="row align-items-center">
-
-            <!-- Logo -->
-            <div class="col-lg-2">
-                <a href="{{ route('home') }}" class="logo">
-                    <img src="{{ asset('assets/images/zyvora-logo.png') }}" 
-                       alt="Zyvora" 
-                       class="logo-img">
-                </a>
-            </div>
-
-            <!-- Search -->
-            <div class="col-lg-6">
-                <form action="{{ route('products.search') }}" method="GET" class="search-box">
-                          <input type="text"
-                                 name="q"
-                                 value="{{ request('q') }}"
-                                 class="form-control"
-                                 placeholder="Search products...">
-
-                          <button class="search-btn" type="submit" aria-label="Search products">
-                                 <i class="bi bi-search"></i>
-                    </button>
-                </form>
-            </div>
-
-            <!-- Icons -->
-            <div class="col-lg-4 text-end">
-                <div class="header-icons">
-
-                    <a href="{{ auth()->check() ? route('dashboard') : route('login') }}">
-                        <img src="{{ asset('assets/images/account-icon.svg') }}"
-                             alt="Account"
-                             class="header-account-icon">
-                    </a>
-
-                    <a href="{{ auth()->check() && ! auth()->user()->is_admin ? route('wishlist.index') : route('login') }}" class="header-wishlist-link">
-                        <img src="{{ asset('assets/images/wishlist-icon.svg') }}"
-                             alt="Wishlist"
-                             class="header-wishlist-icon">
-
-                        @if (($wishlistCount ?? 0) > 0)
-                            <span class="header-wishlist-count">{{ $wishlistCount }}</span>
-                        @endif
-                    </a>
-
-                    <a href="{{ route('cart.index') }}" class="header-cart-link">
-                        <img src="{{ asset('assets/images/cart-icon.svg') }}"
-                             alt="Cart"
-                             class="header-cart-icon">
-
-                        @php
-                            $cartCount = collect(session('cart', []))->sum();
-                        @endphp
-
-                        @if ($cartCount > 0)
-                            <span class="header-cart-count">{{ $cartCount }}</span>
-                        @endif
-                    </a>
-
-                </div>
-            </div>
-
+<header class="zyvora-premium-header {{ request()->routeIs('home') ? 'is-home' : 'is-static-light' }}" data-premium-header>
+    <nav class="zyvora-premium-nav" aria-label="Primary navigation">
+        <div class="zyvora-premium-left">
+            @foreach ($navItems as $item)
+                <a href="{{ $item['url'] }}">{{ $item['label'] }}</a>
+            @endforeach
         </div>
-    </div>
-</div>
 
-<!-- Navbar -->
-<div class="navbar-area">
-    <div class="container">
+        <a href="{{ route('home') }}" class="zyvora-premium-brand" aria-label="Zyvora home">
+            ZYVORA
+        </a>
 
-        <nav class="navbar navbar-expand-lg">
+        <div class="zyvora-premium-actions">
+            <a href="{{ auth()->check() ? route('dashboard') : route('login') }}" class="zyvora-premium-icon" aria-label="Avatar">
+                <i class="bi bi-person"></i>
+                <span class="zyvora-premium-tooltip">Avatar</span>
+            </a>
 
-            <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#zyvoraMenu">
-
-                <span class="navbar-toggler-icon"></span>
-
+            <button type="button" class="zyvora-premium-icon" data-search-toggle aria-label="Magnifying class">
+                <i class="bi bi-search"></i>
+                <span class="zyvora-premium-tooltip">Magnifying class</span>
             </button>
 
-            <div class="collapse navbar-collapse"
-                 id="zyvoraMenu">
+            <a href="{{ auth()->check() && ! auth()->user()->is_admin ? route('wishlist.index') : route('login') }}" class="zyvora-premium-icon zyvora-premium-count" aria-label="Wishlist">
+                <i class="bi bi-heart"></i>
+                <span class="zyvora-premium-tooltip">Wishlist</span>
+                @if (($wishlistCount ?? 0) > 0)
+                    <span>{{ $wishlistCount }}</span>
+                @endif
+            </a>
 
-                <ul class="navbar-nav mx-auto">
+            <a href="{{ route('cart.index') }}" class="zyvora-premium-icon zyvora-premium-count" aria-label="Cart">
+                <i class="bi bi-bag"></i>
+                <span class="zyvora-premium-tooltip">Bag</span>
+                @if ($cartCount > 0)
+                    <span>{{ $cartCount }}</span>
+                @endif
+            </a>
+        </div>
+    </nav>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('home') }}">Home</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'fashion') }}">Fashion</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'electronic') }}">Electronic</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'beauty') }}">Beauty</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'sport') }}">Sport</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'kit') }}">Kit</a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.show', 'lifestyle') }}">Lifestyle</a>
-                    </li>
-
-                </ul>
-
-            </div>
-
-        </nav>
-
-    </div>
-</div>
+    <form action="{{ route('products.search') }}" method="GET" class="zyvora-premium-search" data-premium-search>
+        <input type="search" name="q" value="{{ request('q') }}" placeholder="Search Zyvora" aria-label="Search products">
+        <button type="submit" aria-label="Submit search"><i class="bi bi-arrow-right"></i></button>
+    </form>
+</header>
