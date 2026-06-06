@@ -42,7 +42,7 @@
             <div class="row g-4">
                 <div class="col-lg-4">
                     <div class="card h-100">
-                        <img src="{{ $heroSection->imageUrl('main_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Main hero preview">
+                        <img src="{{ $heroSection->imageUrl('main_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Main hero preview" loading="lazy" decoding="async">
                         <div class="card-body">
                             <label for="main_image" class="form-label fw-bold">Main Hero Image</label>
                             <input type="file" name="main_image" id="main_image" class="form-control @error('main_image') is-invalid @enderror" accept="image/*">
@@ -55,7 +55,7 @@
 
                 <div class="col-lg-4">
                     <div class="card h-100">
-                        <img src="{{ $heroSection->imageUrl('electronics_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Electronic banner preview">
+                        <img src="{{ $heroSection->imageUrl('electronics_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Electronic banner preview" loading="lazy" decoding="async">
                         <div class="card-body">
                             <label for="electronics_image" class="form-label fw-bold">Electronic Image</label>
                             <input type="file" name="electronics_image" id="electronics_image" class="form-control @error('electronics_image') is-invalid @enderror" accept="image/*">
@@ -68,7 +68,7 @@
 
                 <div class="col-lg-4">
                     <div class="card h-100">
-                        <img src="{{ $heroSection->imageUrl('fashion_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Fashion banner preview">
+                        <img src="{{ $heroSection->imageUrl('fashion_image') }}" class="card-img-top object-fit-cover" style="height: 220px;" alt="Fashion banner preview" loading="lazy" decoding="async">
                         <div class="card-body">
                             <label for="fashion_image" class="form-label fw-bold">Fashion Image</label>
                             <input type="file" name="fashion_image" id="fashion_image" class="form-control @error('fashion_image') is-invalid @enderror" accept="image/*">
