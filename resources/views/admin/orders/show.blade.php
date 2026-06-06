@@ -10,7 +10,10 @@
                 <h1>{{ $order->order_number }}</h1>
                 <p>Placed {{ $order->placed_at->format('M d, Y / h:i A') }}</p>
             </div>
-            <a href="{{ route('admin.orders.index') }}" class="zyvora-order-secondary-btn">Back to Orders</a>
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="{{ route('admin.orders.invoice', $order) }}" class="zyvora-place-order-btn" target="_blank">Print Invoice</a>
+                <a href="{{ route('admin.orders.index') }}" class="zyvora-order-secondary-btn">Back to Orders</a>
+            </div>
         </div>
 
         @if ($errors->any())
@@ -45,6 +48,9 @@
 
                 <div class="zyvora-checkout-totals mt-4">
                     <div><span>Subtotal</span><strong>${{ number_format((float) $order->subtotal, 2) }}</strong></div>
+                    @if ($order->discount_amount > 0)
+                        <div><span>Discount {{ $order->coupon_code ? '('.$order->coupon_code.')' : '' }}</span><strong>-${{ number_format((float) $order->discount_amount, 2) }}</strong></div>
+                    @endif
                     <div><span>Shipping</span><strong>{{ $order->shipping_amount > 0 ? '$'.number_format((float) $order->shipping_amount, 2) : 'Free' }}</strong></div>
                     <div class="is-total"><span>Total</span><strong>${{ number_format((float) $order->total, 2) }}</strong></div>
                 </div>
