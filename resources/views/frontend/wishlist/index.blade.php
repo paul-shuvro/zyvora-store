@@ -23,7 +23,7 @@
             <article class="zyvora-wishlist-card">
                 <a href="{{ route('products.show', $product) }}" class="zyvora-wishlist-image">
                     @if ($product->imageUrl())
-                        <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                        <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" decoding="async">
                     @else
                         <span>{{ $product->name }}</span>
                     @endif
