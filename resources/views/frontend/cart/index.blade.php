@@ -43,7 +43,7 @@
                         <div class="zyvora-cart-item">
                             <a href="{{ route('products.show', $product) }}" class="zyvora-cart-item-image">
                                 @if ($product->imageUrl())
-                                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}">
+                                    <img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy" decoding="async">
                                 @else
                                     <div class="zyvora-product-image-placeholder">
                                         {{ $product->name }}
