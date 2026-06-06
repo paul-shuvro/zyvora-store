@@ -54,6 +54,8 @@
                             <img src="{{ $product->imageUrl() }}"
                                  class="card-img-top object-fit-cover"
                                  style="height: 260px;"
+                                 loading="lazy"
+                                 decoding="async"
                                  alt="{{ $product->name }} preview">
                         @else
                             <div class="card-img-top d-flex align-items-center justify-content-center text-center text-muted bg-light px-3"
@@ -257,7 +259,7 @@
                             <div class="zyvora-admin-gallery-slot">
                                 <div class="zyvora-admin-gallery-preview">
                                     @if ($galleryImage?->imageUrl())
-                                        <img src="{{ $galleryImage->imageUrl() }}" alt="Gallery image {{ $slot }}">
+                                        <img src="{{ $galleryImage->imageUrl() }}" alt="Gallery image {{ $slot }}" loading="lazy" decoding="async">
                                     @else
                                         <span>Gallery slot {{ $slot }}<br>Currently empty</span>
                                     @endif
