@@ -53,6 +53,9 @@
                     <h2>Payment Summary</h2>
                     <div class="zyvora-checkout-totals">
                         <div><span>Subtotal</span><strong>${{ number_format((float) $order->subtotal, 2) }}</strong></div>
+                        @if ($order->discount_amount > 0)
+                            <div><span>Discount {{ $order->coupon_code ? '('.$order->coupon_code.')' : '' }}</span><strong>-${{ number_format((float) $order->discount_amount, 2) }}</strong></div>
+                        @endif
                         <div><span>Shipping</span><strong>{{ $order->shipping_amount > 0 ? '$'.number_format((float) $order->shipping_amount, 2) : 'Free' }}</strong></div>
                         <div class="is-total"><span>Total</span><strong>${{ number_format((float) $order->total, 2) }}</strong></div>
                     </div>
