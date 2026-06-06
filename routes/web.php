@@ -4,6 +4,7 @@ use App\Http\Controllers\AddressController;
 use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminOrderController;
+use App\Http\Controllers\AdminStoreController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
@@ -111,6 +112,15 @@ Route::middleware('admin')->prefix('admin')->group(function (): void {
 
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin.orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('admin.orders.show');
+    Route::get('/orders/{order}/invoice', [AdminOrderController::class, 'invoice'])->name('admin.orders.invoice');
     Route::patch('/orders/{order}', [AdminOrderController::class, 'update'])->name('admin.orders.update');
     Route::patch('/orders/{order}/cancellation-request', [AdminOrderController::class, 'resolveCancellation'])->name('admin.orders.cancellation.resolve');
+
+    Route::get('/reports', [AdminStoreController::class, 'reports'])->name('admin.reports.index');
+    Route::get('/customers', [AdminStoreController::class, 'customers'])->name('admin.customers.index');
+    Route::get('/reviews', [AdminStoreController::class, 'reviews'])->name('admin.reviews.index');
+    Route::patch('/reviews/{review}', [AdminStoreController::class, 'updateReview'])->name('admin.reviews.update');
+    Route::get('/coupons', [AdminStoreController::class, 'coupons'])->name('admin.coupons.index');
+    Route::post('/coupons', [AdminStoreController::class, 'storeCoupon'])->name('admin.coupons.store');
+    Route::patch('/coupons/{coupon}', [AdminStoreController::class, 'updateCoupon'])->name('admin.coupons.update');
 });
