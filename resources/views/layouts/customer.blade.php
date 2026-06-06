@@ -500,7 +500,7 @@
 
     <aside class="zyvora-customer-sidebar">
         <a href="{{ route('dashboard') }}" class="zyvora-customer-brand">
-            <img src="{{ asset('assets/images/zyvora-logo.png') }}" alt="Zyvora logo">
+            <img src="{{ asset('assets/images/zyvora-logo.png') }}" alt="Zyvora logo" decoding="async">
             <span><strong>My Zyvora</strong><small>Customer Account</small></span>
         </a>
 
@@ -529,7 +529,6 @@
             </a>
             <a href="{{ route('notifications.index') }}" class="{{ request()->routeIs('notifications.*') ? 'active' : '' }}">
                 <i class="bi bi-bell-fill"></i> Notifications
-                @php($unreadNotificationCount = auth()->user()->customerNotifications()->whereNull('read_at')->count())
                 @if ($unreadNotificationCount)
                     <span class="zyvora-customer-nav-badge">{{ $unreadNotificationCount > 99 ? '99+' : $unreadNotificationCount }}</span>
                 @endif
@@ -564,7 +563,7 @@
                 <div class="zyvora-customer-topbar-user">
                     <div class="zyvora-customer-user-picture">
                         @if (auth()->user()->profilePictureUrl())
-                            <img src="{{ auth()->user()->profilePictureUrl() }}" alt="{{ auth()->user()->name }}">
+                            <img src="{{ auth()->user()->profilePictureUrl() }}" alt="{{ auth()->user()->name }}" loading="lazy" decoding="async">
                         @else
                             {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
                         @endif
