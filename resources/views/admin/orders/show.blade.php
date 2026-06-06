@@ -29,7 +29,7 @@
                         <div class="zyvora-checkout-product">
                             <div class="zyvora-checkout-product-image">
                                 @if ($item->imageUrl())
-                                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->product_name }}">
+                                    <img src="{{ $item->imageUrl() }}" alt="{{ $item->product_name }}" loading="lazy" decoding="async">
                                 @else
                                     <span>{{ substr($item->product_name, 0, 1) }}</span>
                                 @endif
@@ -78,7 +78,7 @@
                     <form action="{{ route('admin.orders.cancellation.resolve', $order) }}"
                           method="POST"
                           class="zyvora-order-surface"
-                          onsubmit="return confirm('Resolve this cancellation request? Please confirm before changing the customer order.');">
+                          data-confirm="Resolve this cancellation request? Please confirm before changing the customer order.">
                         @csrf @method('PATCH')
                         <h2>Cancellation Request</h2>
                         <p><strong>Status:</strong> {{ ucfirst($order->cancellationRequest->status) }}</p>
@@ -98,7 +98,7 @@
                 <form action="{{ route('admin.orders.update', $order) }}"
                       method="POST"
                       class="zyvora-order-surface zyvora-admin-order-update"
-                      onsubmit="return confirm('Update this order status? This may affect fulfilment and stock.');">
+                      data-confirm="Update this order status? This may affect fulfilment and stock.">
                     @csrf
                     @method('PATCH')
 
