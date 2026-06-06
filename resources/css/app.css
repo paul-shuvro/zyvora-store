@@ -423,20 +423,15 @@ nav[role="navigation"] > div {
 
 .zyvora-products-section {
     background:
-        linear-gradient(180deg, rgba(14, 14, 12, 0.96), rgba(24, 23, 19, 0.98)),
-        #111;
-    color: #fff;
-}
-
-.zyvora-products-section:nth-of-type(even) {
-    background:
         linear-gradient(180deg, rgba(243, 239, 217, 0.98), rgba(236, 230, 198, 0.96)),
         #f3efd9;
     color: #111;
 }
 
 .zyvora-promo-section {
-    background: #0d0d0c;
+    background:
+        linear-gradient(180deg, rgba(236, 230, 198, 0.96), rgba(243, 239, 217, 0.98)),
+        #f3efd9;
 }
 
 .zyvora-brand-section {
@@ -481,27 +476,13 @@ nav[role="navigation"] > div {
     line-height: 1.55 !important;
 }
 
-.zyvora-products-section .zyvora-section-subtitle {
-    background: rgba(255, 102, 0, 0.95);
-    color: #fff;
-}
-
 .zyvora-products-section .zyvora-section-title,
 .zyvora-products-section .zyvora-section-text {
     color: currentColor;
 }
 
 .zyvora-products-section .zyvora-section-text {
-    opacity: 0.78;
-}
-
-.zyvora-products-section:nth-of-type(even) .zyvora-section-subtitle {
-    background: #ff6600;
-}
-
-.zyvora-products-section:nth-of-type(even) .zyvora-section-text {
     color: #5f5b50;
-    opacity: 1;
 }
 
 .zyvora-category-card,
@@ -513,6 +494,21 @@ nav[role="navigation"] > div {
 
 .zyvora-promo-banner {
     padding: 62px 46px !important;
+    border: 1px solid rgba(17, 17, 17, 0.08);
+    background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.62), rgba(231, 222, 188, 0.86)),
+        #eee6c4 !important;
+    color: #111 !important;
+    box-shadow: 0 20px 55px rgba(36, 32, 20, 0.08);
+}
+
+.zyvora-promo-content h2,
+.zyvora-promo-content p {
+    color: #111 !important;
+}
+
+.zyvora-promo-content p {
+    opacity: 0.72;
 }
 
 .zyvora-newsletter-box {
