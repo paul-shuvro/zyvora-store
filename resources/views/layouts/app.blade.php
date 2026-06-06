@@ -3,7 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zyvora - Beyond Shopping</title>
+    @php
+        $metaTitle = $metaTitle ?? 'Zyvora - Beyond Shopping';
+        $metaDescription = $metaDescription ?? 'Zyvora is a modern eCommerce destination for premium fashion, electronics, beauty, sport, home, and lifestyle products.';
+        $metaImage = $metaImage ?? asset('assets/images/zyvora-logo.png');
+        $canonicalUrl = $canonicalUrl ?? url()->current();
+    @endphp
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ $canonicalUrl }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Zyvora">
+    <meta property="og:title" content="{{ $metaTitle }}">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ $canonicalUrl }}">
+    <meta property="og:image" content="{{ $metaImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $metaTitle }}">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $metaImage }}">
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -2351,6 +2369,8 @@
 </head>
 <body class="@yield('body_class')">
 
+<a href="#zyvora-main-content" class="zyvora-skip-link">Skip to content</a>
+
 <div class="zyvora-page-loader" data-page-loader aria-hidden="true">
     <img src="{{ asset('assets/images/refresh-icon.svg') }}" alt="">
 </div>
@@ -2369,70 +2389,14 @@
     @include('partials.header')
 @endif
 
-@yield('content')
+<div id="zyvora-main-content" tabindex="-1">
+    @yield('content')
+</div>
 
 @if ((! request()->routeIs('admin.*') || request()->routeIs('admin.login*')) && ! request()->routeIs('dashboard', 'profile.*', 'wishlist.*', 'orders.*', 'checkout.*', 'payments.*', 'addresses.*', 'notifications.*', 'account-activity.*') && ! (request()->routeIs('cart.index') && auth()->check() && ! auth()->user()->is_admin))
     @include('partials.footer')
 @endif
 
 @stack('scripts')
-<script>
-    document.querySelectorAll('[data-announcement-bar]').forEach((bar) => {
-        const messages = [...bar.querySelectorAll('[data-announcement-message]')];
-        const toggle = bar.querySelector('[data-announcement-toggle]');
-        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        let active = messages.findIndex((message) => message.classList.contains('is-active'));
-        let paused = reduceMotion;
-        let timer = null;
-
-        if (messages.length <= 1) return;
-        if (active < 0) active = 0;
-
-        const show = (index) => {
-            active = (index + messages.length) % messages.length;
-            messages.forEach((message, messageIndex) => {
-                message.classList.toggle('is-active', messageIndex === active);
-            });
-        };
-
-        const stop = () => {
-            if (timer) window.clearInterval(timer);
-            timer = null;
-        };
-
-        const nextDelay = () => (active === messages.length - 1 ? 6000 : 5000);
-
-        const schedule = () => {
-            stop();
-            if (! paused) {
-                timer = window.setTimeout(() => {
-                    show(active + 1);
-                    schedule();
-                }, nextDelay());
-            }
-        };
-
-        const updateToggle = () => {
-            toggle?.setAttribute('aria-pressed', paused ? 'true' : 'false');
-            toggle?.setAttribute('aria-label', paused ? 'Resume announcement rotation' : 'Pause announcement rotation');
-            const icon = toggle?.querySelector('i');
-            if (icon) icon.className = paused ? 'bi bi-play-fill' : 'bi bi-pause-fill';
-        };
-
-        toggle?.addEventListener('click', () => {
-            paused = ! paused;
-            updateToggle();
-            schedule();
-        });
-
-        bar.addEventListener('mouseenter', stop);
-        bar.addEventListener('mouseleave', schedule);
-        bar.addEventListener('focusin', stop);
-        bar.addEventListener('focusout', schedule);
-
-        updateToggle();
-        schedule();
-    });
-</script>
 </body>
 </html>
