@@ -14,6 +14,8 @@
 
                     <img src="{{ $heroSection->imageUrl('main_image') }}"
                          alt="Zyvora Premium Shopping"
+                         fetchpriority="high"
+                         decoding="async"
                          class="zyvora-hero-img">
 
                     <div class="zyvora-hero-overlay"></div>
@@ -51,6 +53,8 @@
                 <div class="zyvora-side-banner mb-4">
                     <img src="{{ $heroSection->imageUrl('electronics_image') }}"
                          alt="Electronic"
+                         loading="lazy"
+                         decoding="async"
                          class="zyvora-side-img">
 
                     <div class="zyvora-side-overlay"></div>
@@ -65,6 +69,8 @@
                 <div class="zyvora-side-banner">
                     <img src="{{ $heroSection->imageUrl('fashion_image') }}"
                          alt="Fashion"
+                         loading="lazy"
+                         decoding="async"
                          class="zyvora-side-img zyvora-side-img-fashion">
 
                     <div class="zyvora-side-overlay"></div>
@@ -115,7 +121,9 @@
                     <div class="zyvora-category-card">
 
                         <img src="{{ $category->imageUrl() }}"
-                             alt="{{ $category->name }}">
+                             alt="{{ $category->name }}"
+                             loading="lazy"
+                             decoding="async">
 
                         <div class="zyvora-category-overlay"></div>
 
@@ -403,9 +411,13 @@
 
                 <div class="col-lg-6">
 
-                    <form class="zyvora-newsletter-form">
+                    <form action="{{ route('newsletter.store') }}" method="POST" class="zyvora-newsletter-form">
+                        @csrf
+                        <input type="hidden" name="source" value="homepage">
 
                         <input type="email"
+                               name="email"
+                               value="{{ old('email') }}"
                                placeholder="Enter your email address">
 
                         <button type="submit">
@@ -413,6 +425,9 @@
                         </button>
 
                     </form>
+                    @error('email')
+                        <small class="text-danger d-block mt-2">{{ $message }}</small>
+                    @enderror
 
                 </div>
 
