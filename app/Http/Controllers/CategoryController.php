@@ -34,6 +34,9 @@ class CategoryController extends Controller
 
         return view('frontend.categories.show', [
             'category' => $category,
+            'metaTitle' => $category->name.' | Zyvora',
+            'metaDescription' => "Shop Zyvora {$category->name} products with curated premium picks and secure checkout.",
+            'metaImage' => $category->imageUrl() ?: asset('assets/images/zyvora-logo.png'),
             'products' => Product::query()
                 ->where('status', true)
                 ->whereIn('category_name', $categoryNames)
