@@ -48,5 +48,23 @@ class AppServiceProvider extends ServiceProvider
                 'wishlistCount' => $wishlistData['count'],
             ]);
         });
+
+        View::composer('layouts.customer', function ($view): void {
+            $request = request();
+            $unreadNotificationCount = $request->attributes->get('zyvora_unread_notifications');
+
+            if ($unreadNotificationCount === null) {
+                $user = Auth::user();
+                $unreadNotificationCount = $user instanceof User && ! $user->is_admin
+                    ? $user->customerNotifications()->whereNull('read_at')->count()
+                    : 0;
+
+                $request->attributes->set('zyvora_unread_notifications', $unreadNotificationCount);
+            }
+
+            $view->with([
+                'unreadNotificationCount' => $unreadNotificationCount,
+            ]);
+        });
     }
 }
