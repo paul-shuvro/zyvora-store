@@ -234,4 +234,8 @@ Last verified locally:
 
 ## License
 
-This project is built on Laravel, which is open-sourced under the MIT license.
+Copyright (c) 2026 Zyvora. All rights reserved.
+
+This project is proprietary. You may not copy, modify, distribute, or use this code without written permission from the owner.
+
+This project is built with Laravel, which is open-sourced under the MIT license.
