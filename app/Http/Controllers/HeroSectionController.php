@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\EditorialShowcase;
 use App\Models\HeroSection;
 use App\Models\HomepageSection;
 use App\Models\Product;
@@ -35,6 +36,13 @@ class HeroSectionController extends Controller
                 ->orderBy('sort_order')
                 ->orderBy('name')
                 ->limit(20)
+                ->get(),
+            'editorialShowcases' => EditorialShowcase::query()
+                ->where('status', true)
+                ->whereNotNull('image')
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->limit(10)
                 ->get(),
             'homepageProductSections' => HomepageSection::query()
                 ->whereIn('slug', ['best-sellers', 'new-arrivals'])
