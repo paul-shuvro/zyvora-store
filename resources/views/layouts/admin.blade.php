@@ -699,6 +699,9 @@
             <a href="{{ route('admin.homepage-sections.edit') }}" class="{{ request()->routeIs('admin.homepage-sections.*') ? 'active' : '' }}">
                 <i class="bi bi-layout-text-window-reverse"></i> Homepage Sections
             </a>
+            <a href="{{ route('admin.editorial-showcases.edit') }}" class="{{ request()->routeIs('admin.editorial-showcases.*') ? 'active' : '' }}">
+                <i class="bi bi-film"></i> Editorial Showcase
+            </a>
         </nav>
 
         <div class="zyvora-admin-sidebar-footer">
