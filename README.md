@@ -23,6 +23,36 @@ Zyvora is a Laravel-powered ecommerce store with a customer storefront, secure c
 - Admin panel with dedicated admin login, dashboard metrics, products, categories, hero content, homepage sections, editorial showcases, announcement messages, orders, reports, customers, reviews, and coupons.
 - Security and reliability basics including route middleware separation, throttled login/register/newsletter routes, safe image upload validation, security headers middleware, sitemap, custom error pages, and automated tests.
 
+## Screenshots
+
+### Homepage Hero Section With Announcement Bar
+
+![Zyvora Homepage Hero Section With Announcement Bar](docs/Sreenshot/Homepage%20Hero%20Section%20with%20Announcement%20bar.png)
+
+### Featured Categories
+
+![Zyvora Featured Categories](docs/Sreenshot/Featured%20Categories.png)
+
+### Trending Products
+
+![Zyvora Trending Products](docs/Sreenshot/Trending%20Products.png)
+
+### Best Sellers
+
+![Zyvora Best Sellers](docs/Sreenshot/Best%20Sellers.png)
+
+### New Arrivals
+
+![Zyvora New Arrivals](docs/Sreenshot/New%20Arrivals.png)
+
+### Editorial Section
+
+![Zyvora Editorial Section](docs/Sreenshot/Editorial%20Section.png)
+
+### Footer
+
+![Zyvora Footer](docs/Sreenshot/Footer.png)
+
 ## Project Structure
 
 ```text
