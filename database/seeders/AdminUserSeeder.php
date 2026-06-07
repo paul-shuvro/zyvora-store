@@ -10,15 +10,22 @@ class AdminUserSeeder extends Seeder
 {
     public function run(): void
     {
-        if (app()->environment('production') && ! env('ADMIN_PASSWORD')) {
-            throw new \RuntimeException('Set ADMIN_PASSWORD before seeding the production admin account.');
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
+
+        if (! $email || ! $password) {
+            if (app()->environment('production')) {
+                throw new \RuntimeException('Set ADMIN_EMAIL and ADMIN_PASSWORD before seeding the production admin account.');
+            }
+
+            return;
         }
 
         User::query()->updateOrCreate([
-            'email' => env('ADMIN_EMAIL', 'admin@zyvora.test'),
+            'email' => $email,
         ], [
             'name' => env('ADMIN_NAME', 'Zyvora Admin'),
-            'password' => Hash::make(env('ADMIN_PASSWORD', 'Admin12345')),
+            'password' => Hash::make($password),
             'is_admin' => true,
         ]);
     }
