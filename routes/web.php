@@ -11,6 +11,7 @@ use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\CustomerExperienceController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EditorialShowcaseController;
 use App\Http\Controllers\HeroSectionController;
 use App\Http\Controllers\HomepageSectionController;
 use App\Http\Controllers\OrderController;
@@ -109,6 +110,8 @@ Route::middleware('admin')->prefix('admin')->group(function (): void {
 
     Route::get('/homepage-sections', [HomepageSectionController::class, 'edit'])->name('admin.homepage-sections.edit');
     Route::post('/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
+    Route::get('/editorial-showcases', [EditorialShowcaseController::class, 'edit'])->name('admin.editorial-showcases.edit');
+    Route::post('/editorial-showcases', [EditorialShowcaseController::class, 'update'])->name('admin.editorial-showcases.update');
 
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin.orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('admin.orders.show');
