@@ -116,6 +116,85 @@ document.querySelectorAll('[data-announcement-bar]').forEach((bar) => {
     schedule();
 });
 
+document.querySelectorAll('[data-editorial-showcase]').forEach((showcase) => {
+    const panels = [...showcase.querySelectorAll('[data-editorial-panel]')];
+    const triggers = [...showcase.querySelectorAll('[data-editorial-trigger]')];
+    const dots = [...showcase.querySelectorAll('[data-editorial-dot]')];
+    const previous = showcase.querySelector('[data-editorial-prev]');
+    const next = showcase.querySelector('[data-editorial-next]');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let active = panels.findIndex((panel) => panel.classList.contains('is-active'));
+    let timer = null;
+
+    if (panels.length <= 1) {
+        return;
+    }
+
+    if (active < 0) {
+        active = 0;
+    }
+
+    const show = (index) => {
+        active = (index + panels.length) % panels.length;
+        panels.forEach((panel, panelIndex) => {
+            panel.classList.toggle('is-active', panelIndex === active);
+        });
+        triggers.forEach((trigger, triggerIndex) => {
+            trigger.classList.toggle('is-active', triggerIndex === active);
+        });
+        dots.forEach((dot, dotIndex) => {
+            dot.classList.toggle('is-active', dotIndex === active);
+        });
+    };
+
+    const stop = () => {
+        if (timer) {
+            window.clearInterval(timer);
+        }
+
+        timer = null;
+    };
+
+    const start = () => {
+        stop();
+
+        if (!reduceMotion) {
+            timer = window.setInterval(() => show(active + 1), 6200);
+        }
+    };
+
+    triggers.forEach((trigger, triggerIndex) => {
+        trigger.addEventListener('click', () => {
+            show(triggerIndex);
+            start();
+        });
+    });
+
+    dots.forEach((dot, dotIndex) => {
+        dot.addEventListener('click', () => {
+            show(dotIndex);
+            start();
+        });
+    });
+
+    previous?.addEventListener('click', () => {
+        show(active - 1);
+        start();
+    });
+
+    next?.addEventListener('click', () => {
+        show(active + 1);
+        start();
+    });
+
+    showcase.addEventListener('mouseenter', stop);
+    showcase.addEventListener('mouseleave', start);
+    showcase.addEventListener('focusin', stop);
+    showcase.addEventListener('focusout', start);
+
+    start();
+});
+
 document.querySelectorAll('[data-premium-header]').forEach((header) => {
     const toggle = header.querySelector('[data-search-toggle]');
     const search = header.querySelector('[data-premium-search]');
