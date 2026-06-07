@@ -702,6 +702,9 @@
             <a href="{{ route('admin.editorial-showcases.edit') }}" class="{{ request()->routeIs('admin.editorial-showcases.*') ? 'active' : '' }}">
                 <i class="bi bi-film"></i> Editorial Showcase
             </a>
+            <a href="{{ route('admin.announcements.edit') }}" class="{{ request()->routeIs('admin.announcements.*') ? 'active' : '' }}">
+                <i class="bi bi-megaphone-fill"></i> Announcements
+            </a>
         </nav>
 
         <div class="zyvora-admin-sidebar-footer">
