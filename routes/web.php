@@ -5,6 +5,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminOrderController;
 use App\Http\Controllers\AdminStoreController;
+use App\Http\Controllers\AnnouncementMessageController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CategoryController;
@@ -112,6 +113,8 @@ Route::middleware('admin')->prefix('admin')->group(function (): void {
     Route::post('/homepage-sections', [HomepageSectionController::class, 'update'])->name('admin.homepage-sections.update');
     Route::get('/editorial-showcases', [EditorialShowcaseController::class, 'edit'])->name('admin.editorial-showcases.edit');
     Route::post('/editorial-showcases', [EditorialShowcaseController::class, 'update'])->name('admin.editorial-showcases.update');
+    Route::get('/announcements', [AnnouncementMessageController::class, 'edit'])->name('admin.announcements.edit');
+    Route::post('/announcements', [AnnouncementMessageController::class, 'update'])->name('admin.announcements.update');
 
     Route::get('/orders', [AdminOrderController::class, 'index'])->name('admin.orders.index');
     Route::get('/orders/{order}', [AdminOrderController::class, 'show'])->name('admin.orders.show');
