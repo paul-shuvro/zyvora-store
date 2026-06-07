@@ -536,6 +536,10 @@ nav[role="navigation"] > div {
     transform: scale(1);
 }
 
+.zyvora-editorial-showcase:hover .zyvora-editorial-panel.is-active img {
+    transform: scale(1.045);
+}
+
 .zyvora-editorial-shade {
     position: absolute;
     inset: 0;
@@ -672,6 +676,12 @@ nav[role="navigation"] > div {
     height: 100%;
     display: block;
     object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.zyvora-editorial-controls button:hover img,
+.zyvora-editorial-controls button.is-active img {
+    transform: scale(1.08);
 }
 
 .zyvora-editorial-controls span {
