@@ -9,7 +9,8 @@
         ['label' => 'Sport', 'url' => route('categories.show', 'sport')],
         ['label' => 'Lifestyle', 'url' => route('categories.show', 'lifestyle')],
     ];
-    $announcementMessages = [
+
+    $fallbackAnnouncementMessages = [
         'Free Nationwide Delivery on Orders Over $50',
         'Fashion, Beauty, Electronics & More - All in One Place',
         'Discover Trending Products Across Every Category',
@@ -17,6 +18,21 @@
         'New arrivals are live',
         'Zyvora wishes you a joyful shopping journey filled with premium picks and happy moments',
     ];
+
+    try {
+        $announcementMessages = \App\Models\AnnouncementMessage::query()
+            ->where('status', true)
+            ->orderBy('sort_order')
+            ->orderBy('id')
+            ->pluck('message')
+            ->all();
+    } catch (\Throwable $exception) {
+        $announcementMessages = $fallbackAnnouncementMessages;
+    }
+
+    if (empty($announcementMessages)) {
+        $announcementMessages = $fallbackAnnouncementMessages;
+    }
 @endphp
 
 <header class="zyvora-premium-header {{ request()->routeIs('home') ? 'is-home' : 'is-static-light' }}" data-premium-header>
