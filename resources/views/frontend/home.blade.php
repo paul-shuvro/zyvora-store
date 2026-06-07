@@ -150,6 +150,13 @@
                          style="object-position: {{ $showcase->image_position }};"
                          loading="lazy"
                          decoding="async">
+                    <span class="zyvora-editorial-preview">
+                        <img src="{{ $showcase->imageUrl() }}"
+                             alt=""
+                             style="object-position: {{ $showcase->image_position }};"
+                             loading="lazy"
+                             decoding="async">
+                    </span>
                     <span>{{ str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT) }}</span>
                 </button>
             @endforeach
