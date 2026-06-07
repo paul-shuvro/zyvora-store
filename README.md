@@ -33,6 +33,10 @@ Zyvora is a Laravel-powered ecommerce store with a customer storefront, secure c
 
 ![Zyvora Featured Categories](docs/Sreenshot/Featured%20Categories.png)
 
+### Editorial Section
+
+![Zyvora Editorial Section](docs/Sreenshot/Editorial%20Section.png)
+
 ### Trending Products
 
 ![Zyvora Trending Products](docs/Sreenshot/Trending%20Products.png)
@@ -44,10 +48,6 @@ Zyvora is a Laravel-powered ecommerce store with a customer storefront, secure c
 ### New Arrivals
 
 ![Zyvora New Arrivals](docs/Sreenshot/New%20Arrivals.png)
-
-### Editorial Section
-
-![Zyvora Editorial Section](docs/Sreenshot/Editorial%20Section.png)
 
 ### Footer
 
