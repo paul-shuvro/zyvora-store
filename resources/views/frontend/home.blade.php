@@ -90,6 +90,84 @@
 
 </section>
 
+@if ($editorialShowcases->isNotEmpty())
+<!-- EDITORIAL SHOWCASE SECTION -->
+<section class="zyvora-editorial-showcase" data-editorial-showcase>
+    <div class="zyvora-editorial-stage">
+        @foreach ($editorialShowcases as $showcase)
+            <article class="zyvora-editorial-panel {{ $loop->first ? 'is-active' : '' }}"
+                     data-editorial-panel
+                     data-editorial-index="{{ $loop->index }}">
+                <img src="{{ $showcase->imageUrl() }}"
+                     alt="{{ $showcase->title }}"
+                     style="object-position: {{ $showcase->image_position }};"
+                     loading="{{ $loop->first ? 'eager' : 'lazy' }}"
+                     decoding="async">
+
+                <div class="zyvora-editorial-shade"></div>
+
+                <div class="zyvora-editorial-copy">
+                    @if ($showcase->subtitle)
+                        <span>{{ $showcase->subtitle }}</span>
+                    @endif
+
+                    <h2>{{ $showcase->title }}</h2>
+
+                    @if ($showcase->description)
+                        <p>{{ $showcase->description }}</p>
+                    @endif
+
+                    <a href="{{ $showcase->button_url }}">{{ $showcase->button_text }}</a>
+                </div>
+            </article>
+        @endforeach
+    </div>
+
+    @if ($editorialShowcases->count() > 1)
+        <button type="button"
+                class="zyvora-editorial-arrow zyvora-editorial-arrow-prev"
+                data-editorial-prev
+                aria-label="Previous editorial image">
+            <i class="bi bi-chevron-left"></i>
+        </button>
+
+        <button type="button"
+                class="zyvora-editorial-arrow zyvora-editorial-arrow-next"
+                data-editorial-next
+                aria-label="Next editorial image">
+            <i class="bi bi-chevron-right"></i>
+        </button>
+
+        <div class="zyvora-editorial-controls" aria-label="Editorial showcase controls">
+            @foreach ($editorialShowcases as $showcase)
+                <button type="button"
+                        class="{{ $loop->first ? 'is-active' : '' }}"
+                        data-editorial-trigger
+                        data-editorial-index="{{ $loop->index }}"
+                        aria-label="Show {{ $showcase->title }}">
+                    <img src="{{ $showcase->imageUrl() }}"
+                         alt=""
+                         style="object-position: {{ $showcase->image_position }};"
+                         loading="lazy"
+                         decoding="async">
+                    <span>{{ str_pad((string) ($loop->iteration), 2, '0', STR_PAD_LEFT) }}</span>
+                </button>
+            @endforeach
+        </div>
+
+        <div class="zyvora-editorial-dots" aria-label="Editorial slider indicators">
+            @foreach ($editorialShowcases as $showcase)
+                <button type="button"
+                        class="{{ $loop->first ? 'is-active' : '' }}"
+                        data-editorial-dot
+                        data-editorial-index="{{ $loop->index }}"
+                        aria-label="Go to {{ $showcase->title }}"></button>
+            @endforeach
+        </div>
+    @endif
+</section>
+@endif
+
 <!-- TRENDING PRODUCTS SECTION -->
 <section class="zyvora-products-section">
 
