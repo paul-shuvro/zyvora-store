@@ -15,6 +15,25 @@ Use this before launch and after any major production change.
 - Set `SESSION_SECURE_COOKIE=true` after HTTPS is active.
 - Keep `SESSION_HTTP_ONLY=true`.
 - Keep `SESSION_SAME_SITE=lax`.
+- Start from `.env.production.example` when preparing the live server, then fill real secrets on the server only.
+- Never commit the live `.env` file or production database backup.
+
+## Hosting, Domain, And SSL
+
+- Point the domain DNS to the hosting server.
+- Set the web root/document root to the Laravel `public` directory, not the project root.
+- Enable HTTPS with a valid SSL certificate before accepting real customer data or payments.
+- Redirect HTTP traffic to HTTPS after SSL is active.
+- Confirm the production domain matches `APP_URL`.
+- Confirm `/storage` is accessible after running `php artisan storage:link`.
+
+## Storage Permissions
+
+- Ensure Laravel can write to `storage`.
+- Ensure Laravel can write to `bootstrap/cache`.
+- Ensure uploaded files are stored under `storage/app/public`.
+- Ensure `public/storage` is linked to `storage/app/public`.
+- Keep uploaded files non-executable.
 
 ## Admin And Customer Security
 
@@ -44,7 +63,7 @@ Use this before launch and after any major production change.
 Suggested local MySQL backup command:
 
 ```powershell
-mysqldump -u root zyvora_store > backups\zyvora_store_backup.sql
+C:\xampp\mysql\bin\mysqldump.exe -u root --result-file=backups\zyvora_store_backup.sql zyvora_store
 ```
 
 Suggested public uploads backup:
@@ -55,13 +74,14 @@ Compress-Archive -Path storage\app\public -DestinationPath backups\zyvora_public
 
 ## Launch Verification
 
+- Run `php artisan optimize:clear`.
 - Run `php artisan migrate --force`.
 - Run `php artisan test`.
 - Run `npm run build`.
-- Run `php artisan optimize:clear`.
 - Run `php artisan config:cache`.
 - Run `php artisan route:cache`.
 - Run `php artisan view:cache`.
+- Run `php artisan about`.
 - Verify `/`, `/products`, `/cart`, `/login`, `/admin/login`, `/checkout`, and `/dashboard`.
 - Verify admin product create/edit/delete.
 - Verify cart, wishlist, checkout, order, payment result, cancellation, review, notification, and profile flows.
