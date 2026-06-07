@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Category;
 use App\Models\NewsletterSubscription;
 use App\Models\Product;
+use App\Models\SitePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -100,7 +101,7 @@ class PageController extends Controller
     public function show(string $slug): View
     {
         abort_unless(array_key_exists($slug, self::PAGES), 404);
-        $page = self::PAGES[$slug];
+        $page = $this->pageData($slug);
 
         return view('frontend.pages.show', [
             'page' => $page,
@@ -155,5 +156,25 @@ class PageController extends Controller
     public static function pageRoutes(): array
     {
         return array_keys(self::PAGES);
+    }
+
+    private function pageData(string $slug): array
+    {
+        $page = SitePage::query()
+            ->where('slug', $slug)
+            ->where('is_active', true)
+            ->first();
+
+        if (! $page) {
+            return self::PAGES[$slug];
+        }
+
+        return [
+            'title' => $page->title,
+            'description' => $page->description,
+            'heading' => $page->heading,
+            'intro' => $page->intro,
+            'sections' => $page->sections ?: [],
+        ];
     }
 }
