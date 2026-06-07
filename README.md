@@ -1,58 +1,207 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Zyvora Store
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Zyvora is a Laravel-powered ecommerce store with a customer storefront, secure checkout flow, SSLCommerz payment integration, and an admin panel for managing products, orders, homepage content, reports, reviews, coupons, and customer activity.
 
-## About Laravel
+## Tech Stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Backend:** PHP 8.3+, Laravel 13
+- **Frontend:** Blade, Bootstrap 5, custom CSS, Vite
+- **Styling:** Bootstrap, Tailwind CSS 4 tooling, custom Zyvora theme styles
+- **Database:** MySQL
+- **Auth:** Laravel session authentication with separate customer and admin flows
+- **Payments:** SSLCommerz integration with success, fail, cancel, retry, and IPN handling
+- **Storage:** Laravel public storage for product, gallery, hero, and profile images
+- **Testing:** PHPUnit feature and unit tests
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Main Features
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Premium storefront homepage with hero, categories, trending products, editorial showcases, announcements, newsletter, and curated homepage sections.
+- Product browsing with product listing, category pages, search, product detail pages, image galleries, related products, and SEO metadata.
+- Customer account system with registration, login, dashboard, profile update, password update, profile picture/avatar selection, saved addresses, notifications, account activity, wishlist, reviews, and order history.
+- Cart and checkout flow with saved-address autofill, coupon support, cash on delivery, online payment flow, order confirmation, payment result page, and payment retry.
+- Order management with order items, order status, payment status, cancellation requests, and invoice view.
+- Admin panel with dedicated admin login, dashboard metrics, products, categories, hero content, homepage sections, editorial showcases, announcement messages, orders, reports, customers, reviews, and coupons.
+- Security and reliability basics including route middleware separation, throttled login/register/newsletter routes, safe image upload validation, security headers middleware, sitemap, custom error pages, and automated tests.
 
-## Learning Laravel
+## Project Structure
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```text
+app/
+  Http/Controllers/     Customer, storefront, payment, and admin controllers
+  Http/Middleware/      Admin/customer guards and security headers
+  Models/               Eloquent models for products, orders, users, payments, coupons, and content
+  Services/             SSLCommerz and customer experience services
+database/
+  migrations/           MySQL schema definitions
+  seeders/              Starter data for admin, categories, products, homepage sections
+resources/
+  css/app.css           Main Zyvora theme styles
+  js/app.js             Bootstrap and storefront interactions
+  views/                Blade templates for frontend, admin, layouts, partials, and errors
+routes/
+  web.php               Web, customer, payment, and admin routes
+docs/
+  SECURITY_AND_DEPLOYMENT_CHECKLIST.md
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Local Setup
 
-## Contributing
+Clone or open the project, then install PHP and Node dependencies:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+composer install
+npm install
+```
 
-## Code of Conduct
+Create the environment file:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+cp .env.example .env
+php artisan key:generate
+```
 
-## Security Vulnerabilities
+For Windows PowerShell:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+Copy-Item .env.example .env
+php artisan key:generate
+```
+
+Configure the database in `.env`:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=zyvora_store
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Run migrations and seeders:
+
+```bash
+php artisan migrate --seed
+```
+
+Create the public storage link:
+
+```bash
+php artisan storage:link
+```
+
+Build frontend assets:
+
+```bash
+npm run build
+```
+
+Start the local app:
+
+```bash
+php artisan serve
+```
+
+For frontend development with hot reload:
+
+```bash
+npm run dev
+```
+
+## Useful Commands
+
+```bash
+php artisan test
+npm run build
+php artisan route:list
+php artisan migrate:status
+php artisan optimize:clear
+```
+
+Production optimization commands:
+
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+npm run build
+```
+
+## Environment Notes
+
+Important local `.env` values:
+
+```env
+APP_NAME=Zyvora
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost
+
+CACHE_STORE=database
+QUEUE_CONNECTION=database
+SESSION_DRIVER=database
+MAIL_MAILER=log
+```
+
+Before production launch:
+
+- Set `APP_ENV=production`.
+- Set `APP_DEBUG=false`.
+- Set `APP_URL` to the real domain.
+- Use a private production database user.
+- Set `SESSION_ENCRYPT=true`.
+- Set `SESSION_SECURE_COOKIE=true` after HTTPS is active.
+- Add real SSLCommerz credentials only in `.env`.
+- Run tests and build assets before deployment.
+
+See [Security And Deployment Checklist](docs/SECURITY_AND_DEPLOYMENT_CHECKLIST.md) before launch.
+
+## SSLCommerz Setup
+
+Keep payment credentials in `.env`:
+
+```env
+SSLCOMMERZ_ENABLED=false
+SSLCOMMERZ_SANDBOX=true
+SSLCOMMERZ_STORE_ID=
+SSLCOMMERZ_STORE_PASSWORD=
+SSLCOMMERZ_CURRENCY=USD
+```
+
+Use sandbox mode until success, fail, cancel, retry, and IPN flows are verified.
+
+## Testing Status
+
+The project includes feature and unit tests for authentication, admin flows, store management, checkout, orders, payments, wishlist, product gallery, product details, customer experience, SEO/business pages, legacy redirects, homepage, profile, security, and reliability.
+
+Run all tests:
+
+```bash
+php artisan test
+```
+
+## Current Health Check
+
+Last verified locally:
+
+- Laravel routes loaded successfully.
+- All migrations were applied.
+- Production route cache completed successfully.
+- Frontend production build completed successfully.
+- Test suite passed.
+- Laravel cache/config/routes/views were safely cleared after verification.
+
+## Launch Checklist
+
+- Verify homepage, products, categories, cart, checkout, login, register, dashboard, and admin login in browser.
+- Verify admin product create, edit, delete, and image gallery upload.
+- Verify customer wishlist, review, address, profile picture, notification, order, and cancellation flows.
+- Verify coupon discount calculations.
+- Verify SSLCommerz sandbox payment success, fail, cancel, retry, and IPN.
+- Back up database before production migration.
+- Back up `storage/app/public` because user and product images live there.
+- Monitor `storage/logs` after launch.
 
 ## License
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+This project is built on Laravel, which is open-sourced under the MIT license.
