@@ -43,7 +43,7 @@ class CheckoutAndOrdersTest extends TestCase
         ]);
     }
 
-    public function test_customer_cannot_view_another_customers_order(): void
+    public function test_customer_is_redirected_from_another_customers_order(): void
     {
         $owner = User::factory()->create();
         $otherCustomer = User::factory()->create();
@@ -51,7 +51,8 @@ class CheckoutAndOrdersTest extends TestCase
 
         $this->actingAs($otherCustomer)
             ->get(route('orders.show', $order))
-            ->assertForbidden();
+            ->assertRedirect(route('orders.index'))
+            ->assertSessionHas('error', 'This order is not available for your account.');
     }
 
     public function test_admin_can_cancel_order_and_stock_is_restored(): void

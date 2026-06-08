@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -19,26 +20,36 @@ class OrderController extends Controller
         ]);
     }
 
-    public function show(Request $request, Order $order): View
+    public function show(Request $request, Order $order): View|RedirectResponse
     {
-        $this->authorizeOwner($request, $order);
+        if ($redirect = $this->redirectIfNotOwner($request, $order)) {
+            return $redirect;
+        }
 
         return view('frontend.orders.show', [
             'order' => $order->load(['items', 'cancellationRequest']),
         ]);
     }
 
-    public function confirmation(Request $request, Order $order): View
+    public function confirmation(Request $request, Order $order): View|RedirectResponse
     {
-        $this->authorizeOwner($request, $order);
+        if ($redirect = $this->redirectIfNotOwner($request, $order)) {
+            return $redirect;
+        }
 
         return view('frontend.orders.confirmation', [
             'order' => $order->load('items'),
         ]);
     }
 
-    private function authorizeOwner(Request $request, Order $order): void
+    private function redirectIfNotOwner(Request $request, Order $order): ?RedirectResponse
     {
-        abort_unless($order->user_id === $request->user()->id, 403);
+        if ($order->user_id === $request->user()->id) {
+            return null;
+        }
+
+        return redirect()
+            ->route('orders.index')
+            ->with('error', 'This order is not available for your account.');
     }
 }
