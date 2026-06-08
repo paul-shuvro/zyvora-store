@@ -17,9 +17,11 @@ class PaymentController extends Controller
 {
     public function __construct(private readonly SslCommerzService $sslCommerz) {}
 
-    public function result(Request $request, Order $order): View
+    public function result(Request $request, Order $order): View|RedirectResponse
     {
-        $this->authorizeOwner($request, $order);
+        if ($redirect = $this->redirectIfNotOwner($request, $order)) {
+            return $redirect;
+        }
 
         return view('frontend.payments.result', [
             'order' => $order->load('latestPaymentTransaction'),
@@ -29,7 +31,9 @@ class PaymentController extends Controller
 
     public function retry(Request $request, Order $order): RedirectResponse
     {
-        $this->authorizeOwner($request, $order);
+        if ($redirect = $this->redirectIfNotOwner($request, $order)) {
+            return $redirect;
+        }
 
         if ($order->payment_method !== 'sslcommerz' || $order->payment_status === 'paid' || $order->status === 'cancelled') {
             return redirect()->route('payments.result', $order)->with('error', 'This order is not eligible for another payment attempt.');
@@ -188,8 +192,14 @@ class PaymentController extends Controller
             ->first();
     }
 
-    private function authorizeOwner(Request $request, Order $order): void
+    private function redirectIfNotOwner(Request $request, Order $order): ?RedirectResponse
     {
-        abort_unless($order->user_id === $request->user()->id, 403);
+        if ($order->user_id === $request->user()->id) {
+            return null;
+        }
+
+        return redirect()
+            ->route('orders.index')
+            ->with('error', 'This payment is not available for your account.');
     }
 }

@@ -17,7 +17,12 @@ class CustomerExperienceController extends Controller
 
     public function requestCancellation(Request $request, Order $order): RedirectResponse
     {
-        abort_unless($order->user_id === $request->user()->id, 403);
+        if ($order->user_id !== $request->user()->id) {
+            return redirect()
+                ->route('orders.index')
+                ->with('error', 'This order is not available for your account.');
+        }
+
         if (! $order->canRequestCancellation()) {
             throw ValidationException::withMessages(['reason' => 'This order is not eligible for a cancellation request.']);
         }
@@ -35,7 +40,13 @@ class CustomerExperienceController extends Controller
             ->where('status', 'delivered')
             ->whereHas('items', fn ($query) => $query->where('product_id', $product->id))
             ->latest('placed_at')->first();
-        abort_unless($deliveredOrder, 403);
+
+        if (! $deliveredOrder) {
+            return redirect()
+                ->route('products.show', $product)
+                ->with('error', 'Only delivered-order customers can review this product.');
+        }
+
         $validated = $request->validate([
             'rating' => ['required', 'integer', 'between:1,5'],
             'title' => ['nullable', 'string', 'max:150'],

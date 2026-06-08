@@ -122,7 +122,7 @@ class PaymentTest extends TestCase
         $this->assertSame('failed', $order->fresh()->payment_status);
     }
 
-    public function test_customer_cannot_view_another_customers_payment_result(): void
+    public function test_customer_is_redirected_from_another_customers_payment_result(): void
     {
         $owner = User::factory()->create();
         $otherCustomer = User::factory()->create();
@@ -130,7 +130,8 @@ class PaymentTest extends TestCase
 
         $this->actingAs($otherCustomer)
             ->get(route('payments.result', $order))
-            ->assertForbidden();
+            ->assertRedirect(route('orders.index'))
+            ->assertSessionHas('error', 'This payment is not available for your account.');
     }
 
     public function test_admin_cannot_manually_mark_online_payment_paid(): void

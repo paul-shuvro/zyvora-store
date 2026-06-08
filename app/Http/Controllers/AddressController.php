@@ -35,7 +35,10 @@ class AddressController extends Controller
 
     public function update(Request $request, Address $address): RedirectResponse
     {
-        $this->authorizeOwner($request, $address);
+        if ($redirect = $this->redirectIfNotOwner($request, $address)) {
+            return $redirect;
+        }
+
         $validated = $request->validate($this->rules());
         DB::transaction(function () use ($request, $address, $validated): void {
             if ($validated['is_default'] ?? false) {
@@ -50,7 +53,10 @@ class AddressController extends Controller
 
     public function destroy(Request $request, Address $address): RedirectResponse
     {
-        $this->authorizeOwner($request, $address);
+        if ($redirect = $this->redirectIfNotOwner($request, $address)) {
+            return $redirect;
+        }
+
         $wasDefault = $address->is_default;
         $address->delete();
         if ($wasDefault) {
@@ -74,8 +80,14 @@ class AddressController extends Controller
         ];
     }
 
-    private function authorizeOwner(Request $request, Address $address): void
+    private function redirectIfNotOwner(Request $request, Address $address): ?RedirectResponse
     {
-        abort_unless($address->user_id === $request->user()->id, 403);
+        if ($address->user_id === $request->user()->id) {
+            return null;
+        }
+
+        return redirect()
+            ->route('addresses.index')
+            ->with('error', 'This address is not available for your account.');
     }
 }

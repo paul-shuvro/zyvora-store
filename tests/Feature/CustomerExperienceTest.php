@@ -21,7 +21,10 @@ class CustomerExperienceTest extends TestCase
         $address = $customer->addresses()->firstOrFail();
 
         $this->assertTrue($address->is_default);
-        $this->actingAs($other)->put(route('addresses.update', $address), $this->addressData(['label' => 'Other']))->assertForbidden();
+        $this->actingAs($other)
+            ->put(route('addresses.update', $address), $this->addressData(['label' => 'Other']))
+            ->assertRedirect(route('addresses.index'))
+            ->assertSessionHas('error', 'This address is not available for your account.');
         $this->actingAs($customer)->delete(route('addresses.destroy', $address))->assertRedirect();
         $this->assertDatabaseMissing('addresses', ['id' => $address->id]);
     }
@@ -74,6 +77,22 @@ class CustomerExperienceTest extends TestCase
         $this->assertDatabaseHas('order_cancellation_requests', ['order_id' => $order->id, 'status' => 'approved']);
     }
 
+    public function test_customer_is_redirected_from_another_customers_cancellation_request(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $order = $this->order($owner);
+
+        $this->actingAs($other)
+            ->post(route('orders.cancellation-request', $order), [
+                'reason' => 'I should not be able to cancel this order.',
+            ])
+            ->assertRedirect(route('orders.index'))
+            ->assertSessionHas('error', 'This order is not available for your account.');
+
+        $this->assertDatabaseMissing('order_cancellation_requests', ['order_id' => $order->id]);
+    }
+
     public function test_only_delivered_order_customer_can_leave_verified_review(): void
     {
         $customer = User::factory()->create();
@@ -86,7 +105,10 @@ class CustomerExperienceTest extends TestCase
         ]);
         $review = ['rating' => 5, 'title' => 'Excellent', 'comment' => 'A genuinely excellent premium product.'];
 
-        $this->actingAs($other)->post(route('products.reviews.store', $product), $review)->assertForbidden();
+        $this->actingAs($other)
+            ->post(route('products.reviews.store', $product), $review)
+            ->assertRedirect(route('products.show', $product))
+            ->assertSessionHas('error', 'Only delivered-order customers can review this product.');
         $this->actingAs($customer)->post(route('products.reviews.store', $product), $review)->assertRedirect();
         $this->assertDatabaseHas('product_reviews', ['user_id' => $customer->id, 'product_id' => $product->id, 'rating' => 5]);
     }
